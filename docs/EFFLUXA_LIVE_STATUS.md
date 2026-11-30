@@ -237,6 +237,16 @@ Postupljeno odmah:
 
 Kumulativno: **36 poslatih, 1 odjava, 0 hard bounce, 0 spam.** Ostalo: talas 4 (6 firmi + 1 kontakt forma), talas 5 (3), i 4 ručne kontakt forme.
 
+## Outreach: pravilo vikenda i talas 5 (30.11.2026)
+
+**Pravilo (vlasnik):** vikendom se ne šalje — niko ne radi subotom i nedeljom. Ugrađeno u `send.py` kao tvrda blokada (`is_weekend_now()`), sa `--allow-weekend` kao jedinim izlazom.
+
+**Brevo IP restrikcija:** javna IP se promenila preko vikenda (`77.243.24.93`), API je vraćao 401. Rešeno odobravanjem nove IP u Brevo security podešavanjima. Preporuka ostaje: isključiti IP restrikciju jer se adresa menja.
+
+**Talas 5** (Singapur ×2, Perth) poslat 30.11. u 10:22 po Beogradu, na zahtev vlasnika. Kod njih je bilo 17:20 — kraj radnog dana, pa deo primalaca verovatno čita ujutru.
+
+Stanje kampanje: **39 poslato**, 6 čeka talas 4 (večeras 22:00), 4 kontakt forme, 1 odjava, 0 hard bounce, 0 spam.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
