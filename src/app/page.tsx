@@ -320,6 +320,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section style={{ borderTop: "1px solid rgba(148,163,184,0.2)" }}>
+        <div style={{ maxWidth: "1100px", margin: "0 auto", padding: "78px 24px" }}>
+          <div className="eyebrow" style={{ color: "#c7d2fe" }}>Free tools, no account</div>
+          <h2 style={{ marginTop: "12px", fontSize: "36px", lineHeight: 1.12, letterSpacing: "-1.2px", fontWeight: 950 }}>
+            Three checks you can run right now
+          </h2>
+          <p style={{ marginTop: "14px", maxWidth: "620px", color: "#cbd5e1", lineHeight: 1.7 }}>
+            Each one runs on a file you already have and answers a single question. Nothing to install, no email required
+            to see the result.
+          </p>
+          <div className="home-tools">
+            {[
+              ["Duplicate invoice finder", "Find exact and near-duplicate invoices in an AP ledger, with the rows behind each match.", "/tools/duplicate-invoice-finder"],
+              ["Vendor price creep checker", "Compare two periods and rank the vendors whose unit price moved, not just the totals.", "/tools/vendor-price-creep-checker"],
+              ["Software overlap scanner", "Spot categories where you pay for two tools, and unused seats in the ones you keep.", "/tools/software-overlap-scanner"],
+            ].map(([title, body, href]) => (
+              <a key={href} href={href} className="home-tool-card">
+                <div className="home-tool-title">{title}</div>
+                <p>{body}</p>
+                <span className="home-tool-link">Open the tool →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" style={{ maxWidth: "1100px", margin: "0 auto", padding: "90px 24px" }}>
         <div style={{ textAlign: "center" }}>
           <div className="eyebrow">Pricing</div>

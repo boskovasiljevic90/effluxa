@@ -32,10 +32,10 @@ export default function PublicHeader() {
       <nav className="public-desktop-nav">
         <Link href="/instant">Free check</Link>
         <Link href="/#how-it-works">How it works</Link>
+        <Link href="/tools">Free tools</Link>
         <Link href="/for-accounting-firms">For Companies</Link>
         <Link href="/resources">Resources</Link>
         <Link href="/#pricing">Pricing</Link>
-        <Link href="/contact">Contact</Link>
         <Link href="/login">Login</Link>
         <Link href={signupHref}>
           <button className="public-primary-cta">
@@ -60,6 +60,7 @@ export default function PublicHeader() {
         <nav id="public-mobile-menu" className="public-mobile-menu" aria-label="Mobile navigation">
           <Link href="/instant" onClick={closeMenu}>Free check</Link>
           <Link href="/#how-it-works" onClick={closeMenu}>How it works</Link>
+          <Link href="/tools" onClick={closeMenu}>Free tools</Link>
           <Link href="/for-accounting-firms" onClick={closeMenu}>For Companies</Link>
           <Link href="/resources" onClick={closeMenu}>Resources</Link>
           <Link href="/#pricing" onClick={closeMenu}>Pricing</Link>

@@ -52,6 +52,9 @@ export default function PublicFooter() {
 
       <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
         <Link href="/tools">Free tools</Link>
+        <Link href="/tools/duplicate-invoice-finder">Duplicate invoice finder</Link>
+        <Link href="/tools/vendor-price-creep-checker">Price creep checker</Link>
+        <Link href="/tools/software-overlap-scanner">Software overlap scanner</Link>
         <Link href="/compare">Comparisons</Link>
         <Link href="/use-cases">Use cases</Link>
         <Link href="/security">Security &amp; DPA</Link>
