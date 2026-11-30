@@ -24,6 +24,12 @@ const tools = [
     tag: "Live · free",
   },
   {
+    href: "/tools/software-overlap-scanner",
+    name: "Software overlap scanner",
+    body: "Find overlapping SaaS tools and unused seats in a subscription export. Runs locally in your browser.",
+    tag: "Live · free",
+  },
+  {
     href: "/instant",
     name: "Financial file leakage check",
     body: "Upload one PDF, CSV or Excel pack and get a real, evidence-linked screen across 32 financial-control rules.",

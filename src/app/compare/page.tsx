@@ -3,6 +3,7 @@ import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { SEO_PAGES } from "@/content/seoPages";
+import { SEO_PAGES_COMPARE_EXTRA } from "@/content/seoPagesCompareExtra";
 
 export const metadata: Metadata = {
   title: "Effluxa compared with audit, spend and reporting tools | Effluxa",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.effluxa.com/compare" },
 };
 
-const pages = SEO_PAGES.filter((page) => page.type === "comparison");
+const pages = [...SEO_PAGES, ...SEO_PAGES_COMPARE_EXTRA].filter((page) => page.type === "comparison");
 
 export default function CompareHub() {
   return (

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SeoPageView from "@/components/SeoPageView";
 import { SEO_PAGES } from "@/content/seoPages";
+import { SEO_PAGES_COMPARE_EXTRA } from "@/content/seoPagesCompareExtra";
 
-const pages = SEO_PAGES.filter((page) => page.type === "comparison");
+const pages = [...SEO_PAGES, ...SEO_PAGES_COMPARE_EXTRA].filter((page) => page.type === "comparison");
 
 export function generateStaticParams() {
   return pages.map((page) => ({ slug: page.slug }));

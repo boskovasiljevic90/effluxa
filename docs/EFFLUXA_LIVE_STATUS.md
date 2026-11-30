@@ -265,6 +265,14 @@ Zakazano:
 
 **Bug nađen i popravljen pre slanja:** u follow-up režimu `--preview` nije bio obrađen, pa je mogao da pošalje mejl umesto da napiše `.eml`. Provera je pokazala da nijedan follow-up nije otišao (`followup1_sent_at` prazan, 0 zahteva u Brevu), a režim je sada izolovan tako da preview fizički ne može da pošalje.
 
+## Distribucija: tri kanala puštena (30.11.2026)
+
+1. **Growth loop na share stranicama** — `ShareGrowthCta` je preusmeren sa `/signup` na besplatan `/instant` (nije potreban nalog); dodat sekundarni link (`/partners` za firme, `/methodology` za klijente). Svaki podeljen izveštaj sada vodi nazad u proizvod sa tracking parametrima.
+2. **Treći besplatni alat** — `/tools/software-overlap-scanner`: CSV izvoz pretplata, detekcija preklapanja po kategoriji, neiskorišćenih licenci i mesečnog iznosa za reviziju. Radi lokalno u browseru, bez uploada. Testirano: 8 pretplata → 3 preklapanja, €460/mo za reviziju, €476 neiskorišćenih licenci.
+3. **Šest comparison stranica + AEO** — vs ChatGPT (invoice audit), Excel, Ramp, BILL, Xelix, MindBridge. Svaka ima `quickAnswer` blok (2–3 rečenice, citabilan odgovor) i FAQ schema; sekcija „When a different tool is the better choice". Sitemap: 48 → **54 URL-a**.
+
+**LinkedIn:** 10 postova za ovu nedelju u `docs/LINKEDIN_10_POSTS.md`, prvi objavljuje vlasnik danas.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).

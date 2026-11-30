@@ -3,7 +3,13 @@ import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import type { SeoPage } from "@/content/seoPages";
 
-export default function SeoPageView({ page, hub }: { page: SeoPage; hub: { href: string; label: string } }) {
+export default function SeoPageView({
+  page,
+  hub,
+}: {
+  page: SeoPage & { quickAnswer?: string };
+  hub: { href: string; label: string };
+}) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -27,6 +33,23 @@ export default function SeoPageView({ page, hub }: { page: SeoPage; hub: { href:
           <h1 className="landing-hero-title" style={{ fontSize: "50px", lineHeight: 1.06, letterSpacing: "-1.8px", fontWeight: 950 }}>
             {page.h1}
           </h1>
+          {page.quickAnswer ? (
+            <div
+              style={{
+                marginTop: "20px",
+                padding: "18px 20px",
+                borderRadius: "14px",
+                background: "rgba(99,102,241,0.12)",
+                border: "1px solid rgba(129,140,248,0.35)",
+                color: "#e2e8f0",
+                lineHeight: 1.7,
+                fontSize: "16px",
+              }}
+            >
+              <strong style={{ color: "#c7d2fe" }}>Short answer: </strong>
+              {page.quickAnswer}
+            </div>
+          ) : null}
           {page.intro.map((paragraph) => (
             <p key={paragraph.slice(0, 40)} style={{ marginTop: "16px", fontSize: "18px", lineHeight: 1.7, color: "#cbd5e1" }}>
               {paragraph}

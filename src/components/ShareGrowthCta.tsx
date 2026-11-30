@@ -10,23 +10,27 @@ type ShareGrowthCtaProps = {
 const copy = {
   report: {
     source: "shared_report",
-    title: "Want to run the same check on your own files?",
+    title: "Want the same check on your own files?",
     description:
-      "Start with one PDF, CSV or Excel export and get a conservative, evidence-backed leakage preview.",
-    event: "shared_report_signup_cta_clicked",
+      "Upload one PDF, CSV or Excel file and get a ranked, evidence-backed preview in about a minute. No account is needed for the first check.",
+    event: "shared_report_free_check_clicked",
+    secondaryLabel: "Do this for clients",
+    secondaryHref: "/partners",
   },
   client_portfolio: {
     source: "shared_client_portfolio",
-    title: "Bring this workflow to your own finance team.",
+    title: "See what this would find in your own accounts.",
     description:
-      "Use Effluxa to review the next reporting period, assign follow-up and keep a visible record of what changed.",
-    event: "shared_client_portfolio_signup_cta_clicked",
+      "Run one free check on a file you already have. The report shows the source evidence behind each finding, and what the analysis cannot decide.",
+    event: "shared_client_portfolio_free_check_clicked",
+    secondaryLabel: "How the audit works",
+    secondaryHref: "/methodology",
   },
 } as const;
 
 export default function ShareGrowthCta({ variant }: ShareGrowthCtaProps) {
   const content = copy[variant];
-  const signupHref = `/signup?utm_source=${content.source}&utm_medium=referral&utm_campaign=shared_financial_audit&utm_content=${variant}`;
+  const checkHref = `/instant?utm_source=${content.source}&utm_medium=referral&utm_campaign=shared_financial_audit&utm_content=${variant}`;
 
   return (
     <section
@@ -47,7 +51,7 @@ export default function ShareGrowthCta({ variant }: ShareGrowthCtaProps) {
         {content.description}
       </p>
       <Link
-        href={signupHref}
+        href={checkHref}
         onClick={() => trackClientEvent(content.event, { acquisition_channel: content.source })}
         style={{
           display: "inline-flex",
@@ -59,7 +63,21 @@ export default function ShareGrowthCta({ variant }: ShareGrowthCtaProps) {
           fontWeight: 900,
         }}
       >
-        Start a free audit
+        Run a free check
+      </Link>
+
+      <Link
+        href={content.secondaryHref}
+        style={{
+          display: "inline-flex",
+          marginTop: "12px",
+          marginLeft: "14px",
+          color: "#c7d2fe",
+          fontWeight: 800,
+          fontSize: "14px",
+        }}
+      >
+        {content.secondaryLabel}
       </Link>
     </section>
   );

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { SEO_PAGES } from "@/content/seoPages";
 import { SEO_PAGES_EXTRA } from "@/content/seoPagesExtra";
+import { SEO_PAGES_COMPARE_EXTRA } from "@/content/seoPagesCompareExtra";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.effluxa.com";
@@ -62,6 +63,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/tools/software-overlap-scanner`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.92,
+    },
+    {
       url: `${baseUrl}/security`,
       lastModified: new Date(),
       changeFrequency: "yearly",
@@ -115,7 +122,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
-    ...[...SEO_PAGES, ...SEO_PAGES_EXTRA].map((page) => ({
+    ...[...SEO_PAGES, ...SEO_PAGES_EXTRA, ...SEO_PAGES_COMPARE_EXTRA].map((page) => ({
       url: `${baseUrl}/${page.type === "comparison" ? "compare" : "use-cases"}/${page.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
