@@ -56,7 +56,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > #audit #AI #finance #accounting #internalcontrols
 
-**Prvi komentar:** `The rule set and evidence standard, published: https://www.effluxa.com/methodology`
+**Prvi komentar:** `A labelled sample report, so you can judge the evidence format: https://www.effluxa.com/sample-audit`
 
 ---
 
@@ -105,7 +105,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > #accountspayable #fraud #finance #controls #accounting
 
-**Prvi komentar:** `How the timing check appears in an audit: https://www.effluxa.com/instant`
+**Prvi komentar:** `Run the free check on one file: https://www.effluxa.com/instant`
 
 
 ---
@@ -130,7 +130,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > #finance #reporting #audit #SME #accounting
 
-**Prvi komentar:** `How recurring comparison works: https://www.effluxa.com/methodology`
+**Prvi komentar:** `How the rule set and comparison work: https://www.effluxa.com/methodology`
 
 ---
 
@@ -179,7 +179,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > #fractionalCFO #finance #accounting #consulting #SME
 
-**Prvi komentar:** `How firms use it across a client book: https://www.effluxa.com/for-accounting-firms`
+**Prvi komentar:** `How fractional CFOs use it across a client book: https://www.effluxa.com/use-cases/financial-leakage-review-for-fractional-cfos`
 
 ---
 
@@ -203,7 +203,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > #AI #audit #testing #finance #accounting
 
-**Prvi komentar:** `The rule set this produced: https://www.effluxa.com/methodology`
+**Prvi komentar:** `The labelled sample this produced: https://www.effluxa.com/sample-audit`
 
 ---
 

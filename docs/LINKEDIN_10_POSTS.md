@@ -37,7 +37,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > The interesting part is not that AI reads invoices. It is that a rule-based pass over the same file finds the same things every month, so the next period is comparable.
 
-**Prvi komentar:** `More on how the rules work and what the audit cannot decide: https://www.effluxa.com/methodology`
+**Prvi komentar:** `See a labelled sample audit with the evidence behind each finding: https://www.effluxa.com/sample-audit`
 
 ---
 
@@ -57,7 +57,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > If you run this and find nothing, you have spent five minutes and gained certainty. That is a good trade.
 
-**Prvi komentar:** `A free tool that does steps 1–3 locally in your browser, no upload: https://www.effluxa.com/tools/duplicate-invoice-finder`
+**Prvi komentar:** `Free tool that does checks 1–3 locally in your browser, no upload: https://www.effluxa.com/tools/duplicate-invoice-finder`
 
 ---
 
@@ -75,7 +75,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > Integration is the right answer once a workflow is proven. It is the wrong first step when the question is simply: is there anything in this file worth chasing?
 
-**Prvi komentar:** `What a file-first audit does and does not cover: https://www.effluxa.com/methodology`
+**Prvi komentar:** `Run the free check on one file you already have: https://www.effluxa.com/instant`
 
 ---
 
@@ -101,7 +101,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > The dullness is the feature. A reviewer can dismiss a false positive in ten seconds if the source row is right there.
 
-**Prvi komentar:** `The full rule set by category: https://www.effluxa.com/methodology`
+**Prvi komentar:** `The rule set by category and the evidence standard: https://www.effluxa.com/methodology`
 
 ---
 
@@ -144,7 +144,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > The trap is comparing totals. A total can stay flat while the unit price rises and the volume falls.
 
-**Prvi komentar:** `Free checker that compares two exports and ranks the increases: https://www.effluxa.com/tools/vendor-price-creep-checker`
+**Prvi komentar:** `Free tool that compares two exports and ranks the increases: https://www.effluxa.com/tools/vendor-price-creep-checker`
 
 ---
 
@@ -184,7 +184,7 @@ Za nalog **Bosko Vasiljevic** (Founder and CEO, Effluxa).
 >
 > The tool does not decide what to cancel. It shows you where to look, and what the number is if you do.
 
-**Prvi komentar:** `Run it here: https://www.effluxa.com/tools/software-overlap-scanner`
+**Prvi komentar:** `Run the software overlap scanner: https://www.effluxa.com/tools/software-overlap-scanner`
 
 ---
 
