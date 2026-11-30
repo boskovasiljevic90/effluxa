@@ -247,6 +247,24 @@ Kumulativno: **36 poslatih, 1 odjava, 0 hard bounce, 0 spam.** Ostalo: talas 4 (
 
 Stanje kampanje: **39 poslato**, 6 čeka talas 4 (večeras 22:00), 4 kontakt forme, 1 odjava, 0 hard bounce, 0 spam.
 
+## Follow-up 1 automatizovan (30.11.2026)
+
+Pošto posle 39 poslatih mejlova nije bilo novih odgovora (samo odjava T2inc), uveden je follow-up 1:
+
+- `send.py --followup --waves N` bira samo `status=sent`, starije od 4 dana, bez odjave, bez već poslatog follow-upa.
+- Follow-up nosi isti potpis, kratak link i unsubscribe; tema je `re: <originalna tema>` da ostane u istom threadu.
+- Kolone `followup1_sent_at` / `followup2_sent_at` dodate u CSV.
+
+Zakazano:
+| Kad | Kome |
+|---|---|
+| 1.12. 15:30 | Kanada i Karibi (talasi 1–2) |
+| 2.12. 10:00 | UK i Irska (talas 3) |
+| 3.12. 22:00 | Australija i NZ (talas 4) |
+| 4.12. 08:00 | Singapur i Perth (talas 5) |
+
+**Bug nađen i popravljen pre slanja:** u follow-up režimu `--preview` nije bio obrađen, pa je mogao da pošalje mejl umesto da napiše `.eml`. Provera je pokazala da nijedan follow-up nije otišao (`followup1_sent_at` prazan, 0 zahteva u Brevu), a režim je sada izolovan tako da preview fizički ne može da pošalje.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
