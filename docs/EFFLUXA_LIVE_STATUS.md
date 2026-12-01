@@ -273,6 +273,16 @@ Zakazano:
 
 **LinkedIn:** 10 postova za ovu nedelju u `docs/LINKEDIN_10_POSTS.md`, prvi objavljuje vlasnik danas.
 
+## Kampanja dovršena: 45 poslatih, prvi klikovi prospecta (1.12.2026)
+
+Talas 4 (6 firmi: Brisbane, Sidnej, NZ) poslat 1.12. ujutru; 6/6 delivered, 0 bounce.
+
+**Ukupno: 45 poslatih, 4 kontakt forme, 1 odjava, 0 hard bounce, 0 spam.**
+
+Prvi klikovi prospecta: **Excellence Singapore** (`enquiry@excellencesg.com`, talas 5) kliknuo je 5 linkova — kratki link `/i/es41`, `/methodology`, `needai.help`, `effluxa.com` i unsubscribe. Nije pokrenuo free check, nije se registrovao, niti potvrdio odjavu (nema suppression reda). Ponašanje ukazuje na razgledanje, ne na odluku.
+
+Follow-up 1 (AU/NZ) premešten na 7.12. 22:00 jer je talas 4 poslat 1.12. — raniji termin 3.12. bio bi pre 4 dana.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
