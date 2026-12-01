@@ -283,6 +283,14 @@ Prvi klikovi prospecta: **Excellence Singapore** (`enquiry@excellencesg.com`, ta
 
 Follow-up 1 (AU/NZ) premešten na 7.12. 22:00 jer je talas 4 poslat 1.12. — raniji termin 3.12. bio bi pre 4 dana.
 
+## Follow-up 1 poslat: Kanada i Karibi (1.12.2026)
+
+Poslato **24 follow-upa** (8 iz talasa 1, 16 iz talasa 2); 22 nose ponudu **FIRSTFREE do 8. decembra**, prva dva (Elevate, Finvo) su otišla pre potvrde koda i nemaju ga.
+
+Deliverabilnost: 32 zahteva, 31 delivered, 1 soft bounce (`info@zhannacpa.ca`, isti kao ranije), 0 hard bounce, 0 spam. 16 jedinstvenih otvaranja, 1 klik.
+
+Sledeći follow-upi: UK/Irska 2.12. 10:00, AU/NZ 7.12. 22:00, Singapur/Perth 8.12. 08:00 (poslednji dan ponude).
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
