@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import OfferStrip from "@/components/OfferStrip";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import ReferralExperience from "@/components/ReferralExperience";
@@ -360,12 +361,14 @@ export default function HomePage() {
 
         </div>
 
+        <OfferStrip variant="pricing" />
+
         <div
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))",
             gap: "22px",
-            marginTop: "44px",
+            marginTop: "32px",
           }}
         >
           <div
