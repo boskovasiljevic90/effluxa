@@ -322,6 +322,14 @@ Partner stranice su bile „siročići" — nijedan link sa sajta nije vodio ka 
 
 Testirano preko 100% Paddle koda: checkout → webhook → 5 kredita na nalogu (event `partner_credits_purchased`).
 
+## Partner outreach: prvih 20 poslato (9.12.2026)
+
+Lista: **100 UK firmi** sa verifikovanim emailovima (40 bookkeeping, 40 general practice, 20 fractional CFO; 66 gradova; 0 duplikata; 0 free-mail; 83 role adrese; svaki email potvrđen na izvoru).
+
+Prvi talas: **20 poslato**, 0 hard bounce, 0 spam; 3 otvaranja. Preostalih 80 zakazano za 10.12. i 11.12. u 09:00 po Beogradu (40 + 40).
+
+Napomena: 8 mejlova iz prvog pokušaja palo je na **401** jer se javna IP menja a Brevo ima IP allowlist; ponovljeni pokušaj je prošao. Sender sada ima automatski retry (3 pokušaja). Preporuka ostaje da se IP restrikcija u Brevu isključi.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
