@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
+import { getReportBranding } from "@/lib/partner";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
@@ -64,6 +65,19 @@ export default async function ReportPage({ params }: Props) {
   if (!report) {
     return <div style={{ padding: "40px" }}>Report not found.</div>;
   }
+
+  const ownerBrandingSource = await prisma.user.findUnique({
+    where: { id: workspace.owner.id },
+    select: {
+      role: true,
+      partnerActive: true,
+      partnerName: true,
+      partnerLogoUrl: true,
+      companyName: true,
+      reportFooter: true,
+    },
+  });
+  const branding = getReportBranding(ownerBrandingSource);
 
   const data = report.parsedData as any;
   const isUnlocked = canAccessFullReport({ report, user, workspace });
@@ -274,7 +288,7 @@ export default async function ReportPage({ params }: Props) {
         <div className="audit-report-header">
           <div>
             <div className="audit-eyebrow">Financial leakage audit</div>
-            <h1 className="audit-report-title">Effluxa AI Financial Leak Audit</h1>
+            <h1 className="audit-report-title">{branding.brandName} AI Financial Leak Audit</h1>
             <div className="audit-report-meta">
               <span>{reportFileName}</span>
               <span>{new Date(report.createdAt).toLocaleString()}</span>
@@ -350,7 +364,7 @@ export default async function ReportPage({ params }: Props) {
 
         <div className="audit-card audit-summary-card">
           <div className="audit-section-kicker">Executive overview</div>
-          <h2>What Effluxa found</h2>
+          <h2>What {branding.brandName} found</h2>
           <p style={{ marginTop: "16px", lineHeight: 1.8 }}>
             {executiveSummary}
           </p>

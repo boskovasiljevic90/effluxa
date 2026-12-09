@@ -14,6 +14,10 @@ export function isProUser(user?: AccessUser | null) {
   return user?.role === "PRO";
 }
 
+export function isPartnerUser(user?: AccessUser | null) {
+  return user?.role === "PARTNER";
+}
+
 export function hasAgencyWorkspaceAccess(workspace?: AccessWorkspace | null) {
   return Boolean(workspace?.hasBusinessAccess);
 }
@@ -25,7 +29,7 @@ export function canUseUnlimitedUploads({
   user?: AccessUser | null;
   workspace?: AccessWorkspace | null;
 }) {
-  return isProUser(user) || hasAgencyWorkspaceAccess(workspace);
+  return isProUser(user) || isPartnerUser(user) || hasAgencyWorkspaceAccess(workspace);
 }
 
 export function canAccessFullReport({
@@ -40,6 +44,7 @@ export function canAccessFullReport({
   return Boolean(
     report?.unlocked ||
       isProUser(user) ||
+      isPartnerUser(user) ||
       hasAgencyWorkspaceAccess(workspace)
   );
 }

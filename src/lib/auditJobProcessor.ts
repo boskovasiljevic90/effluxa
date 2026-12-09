@@ -3,6 +3,7 @@ import { trackEvent } from "@/lib/events";
 import { trackError } from "@/lib/errorTracking";
 import { sendAdminNotificationEmail } from "@/lib/email";
 import { processAuditFile } from "@/lib/auditProcessing";
+import { randomUUID } from "crypto";
 
 const STALE_LOCK_MS = 8 * 60 * 1000;
 
@@ -172,6 +173,13 @@ export async function processAuditJob(jobId: string): Promise<AuditJobResult> {
         ? reportData.report_quality
         : null;
 
+    const ownerAccount = await prisma.user.findUnique({
+      where: { id: job.workspaceOwnerId },
+      select: { role: true, partnerActive: true, partnerCredits: true },
+    });
+    const isPartnerOwner = ownerAccount?.role === "PARTNER" && ownerAccount.partnerActive;
+    const partnerShareToken = isPartnerOwner ? randomUUID().replace(/-/g, "").slice(0, 24) : null;
+
     let clientAuditNumber = 1;
     const upload = await prisma.$transaction(async (tx) => {
       if (job.clientId) {
@@ -191,6 +199,9 @@ export async function processAuditJob(jobId: string): Promise<AuditJobResult> {
           parsedData: result.parsedData,
           summary: "AI financial leak audit generated",
           clientId: job.clientId,
+          shareToken: partnerShareToken,
+          unlocked: isPartnerOwner,
+          unlockedAt: isPartnerOwner ? new Date() : null,
         },
       });
 
@@ -216,6 +227,13 @@ export async function processAuditJob(jobId: string): Promise<AuditJobResult> {
 
       return createdUpload;
     });
+
+    if (isPartnerOwner) {
+      await prisma.user.update({
+        where: { id: job.workspaceOwnerId },
+        data: { partnerCredits: { decrement: 1 } },
+      });
+    }
 
     await trackEvent({
       type: "upload_created",

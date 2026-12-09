@@ -11,6 +11,7 @@ import { getWorkspaceOwner } from "@/lib/workspace";
 import { sendAdminNotificationEmail } from "@/lib/email";
 import { rateLimit } from "@/lib/rateLimit";
 import { canUseUnlimitedUploads } from "@/lib/access";
+import { deductPartnerCredit } from "@/lib/partner";
 import { buildFallbackAuditReport, normalizeAuditReport, shouldUseFallbackReport } from "@/lib/reportQuality";
 import { validateUploadFile } from "@/lib/uploadValidation";
 import { extractText } from "@/lib/fileParser";
@@ -142,6 +143,22 @@ export async function POST(req: NextRequest) {
           error: "You have reached your free audit limit. Upgrade to Effluxa Pro or Agency for unlimited audits.",
         },
         { status: 403 }
+      );
+    }
+
+    // Partner white-label: each client review consumes one prepaid credit.
+    const partnerState = await prisma.user.findUnique({
+      where: { id: workspace.owner.id },
+      select: { role: true, partnerActive: true, partnerCredits: true },
+    });
+
+    if (partnerState?.role === "PARTNER" && partnerState.partnerActive && partnerState.partnerCredits <= 0) {
+      return NextResponse.json(
+        {
+          error: "No review credits left. Top up your partner credits to run another client review.",
+          code: "partner_credits_exhausted",
+        },
+        { status: 402 }
       );
     }
 
@@ -646,6 +663,15 @@ async function legacySynchronousUpload(req: NextRequest) {
         },
       },
     });
+
+    const partnerForDeduction = await prisma.user.findUnique({
+      where: { id: workspace.owner.id },
+      select: { role: true, partnerActive: true },
+    });
+
+    if (partnerForDeduction?.role === "PARTNER" && partnerForDeduction.partnerActive) {
+      await deductPartnerCredit(workspace.owner.id);
+    }
 
     await trackEvent({
       type: "upload_created",

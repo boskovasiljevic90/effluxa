@@ -11,6 +11,7 @@ enum Role {
   FREE
   PRO
   BUSINESS
+  PARTNER
 }
 
 model User {
@@ -36,6 +37,11 @@ model User {
   preferredLanguage                  String    @default("en")
   companyName                        String?
   reportFooter                       String?
+  partnerActive                      Boolean   @default(false)
+  partnerName                        String?
+  partnerLogoUrl                     String?
+  partnerCredits                     Int       @default(0)
+  partnerNotes                       String?
   notificationLastSeenAt             DateTime?
   emailMonthlySummary                Boolean   @default(true)
   emailProductUpdates                Boolean   @default(true)

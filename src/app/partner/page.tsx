@@ -1,0 +1,147 @@
+import Link from "next/link";
+import { cookies } from "next/headers";
+import jwt from "jsonwebtoken";
+import { redirect } from "next/navigation";
+import { prisma } from "@/lib/prisma";
+import PublicHeader from "@/components/PublicHeader";
+import PublicFooter from "@/components/PublicFooter";
+import { PARTNER_PACKS } from "@/lib/partner";
+
+export const dynamic = "force-dynamic";
+
+export const metadata = {
+  title: "Partner workspace | Effluxa",
+  robots: { index: false, follow: false },
+};
+
+async function getUser() {
+  const token = cookies().get("token")?.value;
+  if (!token) return null;
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET!) as { userId: string };
+    return await prisma.user.findUnique({ where: { id: decoded.userId } });
+  } catch {
+    return null;
+  }
+}
+
+export default async function PartnerPage() {
+  const user = await getUser();
+  if (!user) redirect("/login");
+
+  const isPartner = user.role === "PARTNER" && user.partnerActive;
+
+  if (!isPartner) {
+    return (
+      <main className="public-dark-page" style={{ background: "#0b1020", color: "#f8fafc", minHeight: "100vh" }}>
+        <section style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 24px 80px" }}>
+          <PublicHeader />
+          <div style={{ marginTop: "60px" }}>
+            <h1 style={{ fontSize: "40px", fontWeight: 950, letterSpacing: "-1.4px" }}>Partner access is not active on this account</h1>
+            <p style={{ marginTop: "16px", color: "#cbd5e1", lineHeight: 1.7 }}>
+              White-label partner accounts are enabled manually after a short review. Request access and we will reply
+              with the review pack and your credit options.
+            </p>
+            <Link href="/partners/white-label" className="instant-ghost" style={{ marginTop: "22px" }}>
+              See the partner programme
+            </Link>
+          </div>
+        </section>
+        <PublicFooter />
+      </main>
+    );
+  }
+
+  const reviews = await prisma.upload.findMany({
+    where: { userId: user.id },
+    orderBy: { createdAt: "desc" },
+    take: 25,
+    select: { id: true, fileUrl: true, shareToken: true, createdAt: true, summary: true, client: { select: { name: true } } },
+  });
+
+  return (
+    <main className="public-dark-page" style={{ background: "#0b1020", color: "#f8fafc", minHeight: "100vh" }}>
+      <section style={{ maxWidth: "1060px", margin: "0 auto", padding: "32px 24px 80px" }}>
+        <PublicHeader />
+
+        <div style={{ marginTop: "48px", display: "flex", gap: "16px", alignItems: "center", flexWrap: "wrap" }}>
+          {user.partnerLogoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={user.partnerLogoUrl} alt={user.partnerName || "Partner"} style={{ height: "48px", width: "auto", objectFit: "contain", background: "white", borderRadius: "10px", padding: "6px 10px" }} />
+          ) : null}
+          <div>
+            <div className="eyebrow" style={{ color: "#c7d2fe" }}>Partner workspace</div>
+            <h1 style={{ fontSize: "38px", fontWeight: 950, letterSpacing: "-1.2px", marginTop: "8px" }}>
+              {user.partnerName || user.companyName || "Your firm"}
+            </h1>
+            <p style={{ marginTop: "8px", color: "#94a3b8" }}>
+              Client reviews are generated under your brand. Your client never sees Effluxa marketing.
+            </p>
+          </div>
+        </div>
+
+        <div className="dash-upload-grid" style={{ gap: "16px", marginTop: "30px" }}>
+          <div className="dash-card" style={{ background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
+            <div className="audit-section-kicker">Credits left</div>
+            <div style={{ fontSize: "46px", fontWeight: 950, marginTop: "8px" }}>{user.partnerCredits}</div>
+            <p style={{ color: "#94a3b8", marginTop: "6px" }}>One credit = one client review.</p>
+            <Link href="/contact?topic=partner-credits" className="instant-ghost" style={{ marginTop: "16px" }}>
+              Request more credits
+            </Link>
+          </div>
+
+          <div className="dash-card" style={{ background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
+            <div className="audit-section-kicker">Run a review</div>
+            <p style={{ color: "#cbd5e1", lineHeight: 1.7, marginTop: "10px" }}>
+              Upload one client file (PDF, CSV, XLSX). The report is generated automatically and branded with your firm
+              name. Share the link with your client; there is no Effluxa signup on their side.
+            </p>
+            <Link href="/dashboard/upload" className="primary-button" style={{ display: "inline-flex", marginTop: "16px", padding: "14px 20px" }}>
+              Upload a client file
+            </Link>
+          </div>
+        </div>
+
+        <div className="dash-card" style={{ marginTop: "22px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
+          <h2 style={{ fontSize: "20px", fontWeight: 900 }}>Recent reviews</h2>
+          {reviews.length === 0 ? (
+            <p style={{ color: "#94a3b8", marginTop: "10px" }}>No reviews yet. Upload your first client file to generate one.</p>
+          ) : (
+            <div style={{ display: "grid", gap: "10px", marginTop: "14px" }}>
+              {reviews.map((review) => (
+                <div key={review.id} style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "12px 14px", borderRadius: "12px", background: "rgba(255,255,255,0.03)", border: "1px solid rgba(148,163,184,0.14)", flexWrap: "wrap" }}>
+                  <div>
+                    <div style={{ fontWeight: 800 }}>{review.client?.name || review.fileUrl}</div>
+                    <div style={{ color: "#94a3b8", fontSize: "13px", marginTop: "4px" }}>{new Date(review.createdAt).toLocaleString()}</div>
+                  </div>
+                  <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+                    <Link href={`/dashboard/reports/${review.id}`} style={{ color: "#93c5fd", fontWeight: 800, fontSize: "14px" }}>Open report</Link>
+                    {review.shareToken ? (
+                      <Link href={`/share/${review.shareToken}`} style={{ color: "#93c5fd", fontWeight: 800, fontSize: "14px" }}>Client link</Link>
+                    ) : null}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="dash-card" style={{ marginTop: "22px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
+          <h2 style={{ fontSize: "20px", fontWeight: 900 }}>Credit packs</h2>
+          <p style={{ color: "#94a3b8", marginTop: "8px" }}>Credits are invoiced manually for now. Pick a pack and request it.</p>
+          <div className="home-tools" style={{ marginTop: "16px" }}>
+            {PARTNER_PACKS.map((pack) => (
+              <div key={pack.id} className="home-tool-card" style={{ cursor: "default" }}>
+                <div className="home-tool-title">{pack.label}</div>
+                <p>{pack.reviews} client reviews at €{Math.round(pack.priceEur / pack.reviews)} each.</p>
+                <div style={{ fontWeight: 900, fontSize: "20px", color: "#f8fafc" }}>€{pack.priceEur}</div>
+                <Link href={`/contact?topic=partner-${pack.id}`} className="home-tool-link">Request this pack</Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <PublicFooter />
+    </main>
+  );
+}
