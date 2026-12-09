@@ -8,14 +8,18 @@ import {
 export type PaddleProduct =
   | "full_audit_unlock"
   | "pro_subscription"
-  | "agency_subscription";
+  | "agency_subscription"
+  | "partner_pack";
 
 export type PaddlePlan =
   | "full_audit"
   | "pro_monthly"
   | "pro_annual"
   | "agency_monthly"
-  | "agency_annual";
+  | "agency_annual"
+  | "partner_pack_5"
+  | "partner_pack_10"
+  | "partner_pack_25";
 
 const PADDLE_PLANS: PaddlePlan[] = [
   "full_audit",
@@ -23,6 +27,9 @@ const PADDLE_PLANS: PaddlePlan[] = [
   "pro_annual",
   "agency_monthly",
   "agency_annual",
+  "partner_pack_5",
+  "partner_pack_10",
+  "partner_pack_25",
 ];
 
 export type PaddleCustomData = {
@@ -30,6 +37,7 @@ export type PaddleCustomData = {
   product: PaddleProduct;
   plan: PaddlePlan;
   reportId?: string;
+  credits?: number;
 };
 
 let paddleClient: Paddle | null = null;
@@ -65,6 +73,9 @@ export function getPaddlePriceId(plan: PaddlePlan) {
     pro_annual: "PADDLE_PRO_ANNUAL_PRICE_ID",
     agency_monthly: "PADDLE_AGENCY_MONTHLY_PRICE_ID",
     agency_annual: "PADDLE_AGENCY_ANNUAL_PRICE_ID",
+    partner_pack_5: "PADDLE_PARTNER_PACK_5_PRICE_ID",
+    partner_pack_10: "PADDLE_PARTNER_PACK_10_PRICE_ID",
+    partner_pack_25: "PADDLE_PARTNER_PACK_25_PRICE_ID",
   };
 
   return normalizePaddleEnvValue(process.env[priceEnv[plan]]);

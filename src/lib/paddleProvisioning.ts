@@ -107,6 +107,21 @@ export async function provisionPaddleTransaction(transaction: PaddleTransactionL
     }
   }
 
+  if (customData.product === "partner_pack") {
+    const credits = Number((customData as { credits?: number }).credits || 0);
+    if (Number.isFinite(credits) && credits > 0) {
+      await prisma.user.update({
+        where: { id: userId },
+        data: { partnerCredits: { increment: credits } },
+      });
+      await trackEvent({
+        type: "partner_credits_purchased",
+        userId,
+        metadata: { transactionId: transaction.id, credits, provider: "paddle" },
+      });
+    }
+  }
+
   if (transaction.subscriptionId) {
     const subscription = await getPaddle().subscriptions.get(transaction.subscriptionId);
     await syncPaddleSubscription(subscription, userId);

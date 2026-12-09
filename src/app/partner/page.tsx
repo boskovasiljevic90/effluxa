@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { PARTNER_PACKS } from "@/lib/partner";
+import PartnerPackButtons from "./PartnerPackButtons";
 
 export const dynamic = "force-dynamic";
 
@@ -128,17 +129,10 @@ export default async function PartnerPage() {
 
         <div className="dash-card" style={{ marginTop: "22px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
           <h2 style={{ fontSize: "20px", fontWeight: 900 }}>Credit packs</h2>
-          <p style={{ color: "#94a3b8", marginTop: "8px" }}>Credits are invoiced manually for now. Pick a pack and request it.</p>
-          <div className="home-tools" style={{ marginTop: "16px" }}>
-            {PARTNER_PACKS.map((pack) => (
-              <div key={pack.id} className="home-tool-card" style={{ cursor: "default" }}>
-                <div className="home-tool-title">{pack.label}</div>
-                <p>{pack.reviews} client reviews at €{Math.round(pack.priceEur / pack.reviews)} each.</p>
-                <div style={{ fontWeight: 900, fontSize: "20px", color: "#f8fafc" }}>€{pack.priceEur}</div>
-                <Link href={`/contact?topic=partner-${pack.id}`} className="home-tool-link">Request this pack</Link>
-              </div>
-            ))}
-          </div>
+          <p style={{ color: "#94a3b8", marginTop: "8px" }}>
+            Buy credits by card; they are added to your account automatically after payment. Invoices are available on request.
+          </p>
+          <PartnerPackButtons packs={PARTNER_PACKS} />
         </div>
       </section>
       <PublicFooter />

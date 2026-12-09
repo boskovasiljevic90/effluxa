@@ -299,6 +299,18 @@ Sledeći follow-upi: UK/Irska 2.12. 10:00, AU/NZ 7.12. 22:00, Singapur/Perth 8.1
 - Ručna skripta `scripts/make-partner.mjs` ostaje samo kao rezerva.
 - Krediti se za sada dopunjuju ručno (faktura); sledeći korak su Paddle paketi.
 
+## Paddle paketi kredita za partnere (9.12.2026)
+
+U Paddle-u (live) kreiran proizvod **„Partner client review pack"** i tri jednokratne cene:
+
+| Paket | Cena | Paddle price ID |
+|---|---|---|
+| 5 pregleda | €395 | pri_01m9d81nrqn251r4bh24z8yksj |
+| 10 pregleda | €750 | pri_01m9d81ntdk9k3vxtsg643yvdt |
+| 25 pregleda | €1.750 | pri_01m9d81nw3s1c6d8g0bhay9pkn |
+
+Price ID-jevi su dodati u Vercel env (`PADDLE_PARTNER_PACK_5/10/25_PRICE_ID`). Novi endpoint `POST /api/paddle/partner-pack-checkout` kreira Paddle checkout za partnera; webhook na `transaction.completed` automatski dodaje kredite (`partnerCredits += 5/10/25`). Testirano: partner nalog dobija validan checkout URL (`txn_...`). Prava kupovina još nije testirana.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
