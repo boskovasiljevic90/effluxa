@@ -77,7 +77,7 @@ export default async function ReportPage({ params }: Props) {
       reportFooter: true,
     },
   });
-  const branding = getReportBranding(ownerBrandingSource);
+  const branding = getReportBranding(ownerBrandingSource, Boolean(workspace.hasBusinessAccess));
 
   const data = report.parsedData as any;
   const isUnlocked = canAccessFullReport({ report, user, workspace });

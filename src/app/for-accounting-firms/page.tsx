@@ -45,7 +45,7 @@ const faqs = [
 
 export default function AccountingFirmsPage() {
   return (
-    <main style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a" }}>
+    <main className="public-dark-page" style={{ minHeight: "100vh", background: "#0b1020", color: "#f8fafc" }}>
       <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "32px 24px 90px" }}>
         <PublicHeader />
 
@@ -55,10 +55,10 @@ export default function AccountingFirmsPage() {
               display: "inline-flex",
               padding: "10px 18px",
               borderRadius: "999px",
-              background: "#eef2ff",
-              color: "#3730a3",
+              background: "rgba(129,140,248,0.16)",
+              color: "#c7d2fe",
               fontWeight: 850,
-              border: "1px solid #c7d2fe",
+              border: "1px solid rgba(129,140,248,0.36)",
             }}
           >
             For accounting, bookkeeping &amp; fractional-CFO firms
@@ -77,7 +77,7 @@ export default function AccountingFirmsPage() {
             Turn every client file into a repeatable leakage audit.
           </h1>
 
-          <p style={{ marginTop: "28px", maxWidth: "800px", fontSize: "22px", lineHeight: 1.65, color: "#334155" }}>
+          <p style={{ marginTop: "28px", maxWidth: "800px", fontSize: "22px", lineHeight: 1.65, color: "#e2e8f0" }}>
             Effluxa gives finance professionals a fast first-pass over invoices, statements and exports — with source evidence, confidence, practical next actions and a way to compare the next period.
           </p>
 
@@ -90,7 +90,7 @@ export default function AccountingFirmsPage() {
             <Link href="/contact?subject=Partner%20pilot&source=partner_pilot&utm_source=partner_landing&utm_medium=owned&utm_campaign=partner_channel&utm_content=hero_pilot">
               <button
                 className="primary-button"
-                style={{ padding: "16px 24px", fontSize: "16px", background: "white", color: "#0f172a", border: "1px solid #cbd5e1" }}
+                style={{ padding: "16px 24px", fontSize: "16px", background: "rgba(255,255,255,0.055)", color: "#f8fafc", border: "1px solid rgba(148,163,184,0.28)" }}
               >
                 Request a partner pilot
               </button>
@@ -98,7 +98,7 @@ export default function AccountingFirmsPage() {
             <Link href="/sample-audit?utm_source=partner_landing&utm_medium=owned&utm_campaign=partner_channel&utm_content=hero_sample_audit">
               <button
                 className="primary-button"
-                style={{ padding: "16px 24px", fontSize: "16px", background: "transparent", color: "#0f172a", border: "1px solid #cbd5e1" }}
+                style={{ padding: "16px 24px", fontSize: "16px", background: "rgba(255,255,255,0.04)", color: "#f8fafc", border: "1px solid rgba(148,163,184,0.28)" }}
               >
                 View a sample audit
               </button>
@@ -120,9 +120,9 @@ export default function AccountingFirmsPage() {
             ["Repeatable", "Save the client context, assign follow-up and compare the next reporting period."],
             ["Client-safe", "Share a controlled report or export an executive summary without exposing your internal notes."],
           ].map(([title, description]) => (
-            <div key={title} style={{ background: "white", border: "1px solid #e2e8f0", borderRadius: "22px", padding: "26px", boxShadow: "0 12px 35px rgba(15,23,42,0.05)" }}>
+            <div key={title} style={{ background: "rgba(255,255,255,0.055)", border: "1px solid rgba(148,163,184,0.2)", borderRadius: "22px", padding: "26px", boxShadow: "0 20px 50px rgba(2,6,23,0.22)" }}>
               <h2 style={{ fontSize: "22px", fontWeight: 900 }}>{title}</h2>
-              <p style={{ marginTop: "12px", color: "#475569", lineHeight: 1.7 }}>{description}</p>
+              <p style={{ marginTop: "12px", color: "#e2e8f0", lineHeight: 1.7 }}>{description}</p>
             </div>
           ))}
         </div>
@@ -161,7 +161,7 @@ export default function AccountingFirmsPage() {
             <h2 style={{ marginTop: "14px", fontSize: "46px", lineHeight: 1.08, letterSpacing: "-2px", fontWeight: 950 }}>
               Standardise the first financial-leakage review across your portfolio.
             </h2>
-            <p style={{ marginTop: "18px", color: "#475569", lineHeight: 1.8, fontSize: "18px" }}>
+            <p style={{ marginTop: "18px", color: "#e2e8f0", lineHeight: 1.8, fontSize: "18px" }}>
               Your firm keeps the professional judgment. Effluxa gives the team a consistent starting point, traceable evidence and a shared follow-up workflow so each client conversation does not begin from a blank spreadsheet.
             </p>
           </div>
@@ -174,21 +174,21 @@ export default function AccountingFirmsPage() {
               "Track open controls and record verified outcomes separately from estimates.",
               "Return to the next reporting period and see recurring, new and no-longer-detected rule families.",
             ].map((item) => (
-              <div key={item} style={{ display: "flex", gap: "12px", alignItems: "flex-start", padding: "18px 20px", borderRadius: "16px", background: "white", border: "1px solid #e2e8f0" }}>
+              <div key={item} style={{ display: "flex", gap: "12px", alignItems: "flex-start", padding: "18px 20px", borderRadius: "16px", background: "rgba(255,255,255,0.055)", border: "1px solid rgba(148,163,184,0.2)" }}>
                 <span style={{ color: "#16a34a", fontWeight: 950 }}>✓</span>
-                <span style={{ color: "#334155", lineHeight: 1.6 }}>{item}</span>
+                <span style={{ color: "#e2e8f0", lineHeight: 1.6 }}>{item}</span>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: "white", borderTop: "1px solid #e2e8f0", borderBottom: "1px solid #e2e8f0" }}>
+      <section style={{ background: "rgba(255,255,255,0.035)", borderTop: "1px solid rgba(148,163,184,0.2)", borderBottom: "1px solid rgba(148,163,184,0.2)" }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto", padding: "82px 24px" }}>
           <div style={{ textAlign: "center" }}>
             <div className="eyebrow">Built for responsible review</div>
             <h2 style={{ marginTop: "14px", fontSize: "42px", fontWeight: 950 }}>Useful evidence, honest limits.</h2>
-            <p style={{ margin: "16px auto 0", maxWidth: "720px", color: "#475569", lineHeight: 1.8, fontSize: "18px" }}>
+            <p style={{ margin: "16px auto 0", maxWidth: "720px", color: "#e2e8f0", lineHeight: 1.8, fontSize: "18px" }}>
               Effluxa does not call a possible exposure a confirmed loss. It does not turn an estimate into realised savings, and it does not replace the professional who validates the underlying document.
             </p>
           </div>
@@ -200,9 +200,9 @@ export default function AccountingFirmsPage() {
               ["Reviewer feedback", "Mark a finding supported, not supported or unclear."],
               ["Verified outcome", "Record recovered value only after a person confirms what happened."],
             ].map(([title, description]) => (
-              <div key={title} style={{ padding: "22px", borderRadius: "18px", background: "#f8fafc", border: "1px solid #e2e8f0" }}>
+              <div key={title} style={{ padding: "22px", borderRadius: "18px", background: "rgba(255,255,255,0.055)", border: "1px solid rgba(148,163,184,0.2)" }}>
                 <h3 style={{ fontSize: "19px", fontWeight: 900 }}>{title}</h3>
-                <p style={{ marginTop: "9px", color: "#475569", lineHeight: 1.65 }}>{description}</p>
+                <p style={{ marginTop: "9px", color: "#e2e8f0", lineHeight: 1.65 }}>{description}</p>
               </div>
             ))}
           </div>
@@ -213,16 +213,16 @@ export default function AccountingFirmsPage() {
         <h2 style={{ fontSize: "42px", fontWeight: 950, textAlign: "center" }}>Questions finance firms usually ask</h2>
         <div style={{ marginTop: "34px", display: "grid", gap: "14px" }}>
           {faqs.map(([question, answer]) => (
-            <details key={question} style={{ padding: "20px 22px", borderRadius: "16px", background: "white", border: "1px solid #e2e8f0" }}>
+            <details key={question} style={{ padding: "20px 22px", borderRadius: "16px", background: "rgba(255,255,255,0.055)", border: "1px solid rgba(148,163,184,0.2)" }}>
               <summary style={{ cursor: "pointer", fontWeight: 850 }}>{question}</summary>
-              <p style={{ marginTop: "12px", color: "#475569", lineHeight: 1.7 }}>{answer}</p>
+              <p style={{ marginTop: "12px", color: "#e2e8f0", lineHeight: 1.7 }}>{answer}</p>
             </details>
           ))}
         </div>
 
-          <div style={{ marginTop: "48px", padding: "30px", borderRadius: "24px", background: "#eef2ff", border: "1px solid #c7d2fe", textAlign: "center" }}>
+          <div style={{ marginTop: "48px", padding: "30px", borderRadius: "24px", background: "linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.18))", border: "1px solid rgba(129,140,248,0.36)", textAlign: "center" }}>
             <h2 style={{ fontSize: "30px", fontWeight: 950 }}>Start with one client-approved file.</h2>
-          <p style={{ marginTop: "10px", color: "#3730a3", lineHeight: 1.7 }}>
+          <p style={{ marginTop: "10px", color: "#e2e8f0", lineHeight: 1.7 }}>
             Validate the workflow on real evidence before asking your team or client to change systems.
           </p>
           <Link href="/signup?utm_source=partner_landing&utm_medium=owned&utm_campaign=partner_channel&utm_content=workflow_cta">
@@ -231,7 +231,7 @@ export default function AccountingFirmsPage() {
             </button>
           </Link>
           <Link href="/contact?subject=Partner%20pilot&source=partner_pilot&utm_source=partner_landing&utm_medium=owned&utm_campaign=partner_channel&utm_content=workflow_pilot" style={{ display: "inline-block", marginLeft: "12px" }}>
-            <button className="primary-button" style={{ marginTop: "22px", padding: "15px 24px", background: "white", color: "#0f172a", border: "1px solid #cbd5e1" }}>
+            <button className="primary-button" style={{ marginTop: "22px", padding: "15px 24px", background: "rgba(255,255,255,0.055)", color: "#f8fafc", border: "1px solid rgba(148,163,184,0.28)" }}>
               Request a partner pilot
             </button>
           </Link>
@@ -257,6 +257,11 @@ export default function AccountingFirmsPage() {
       />
 
       <PublicFooter />
-    </main>
+            <div style={{ maxWidth: "980px", margin: "0 auto", padding: "0 24px 60px" }}>
+          <a href="/partners/white-label" style={{ color: "#93c5fd", fontWeight: 800 }}>
+            Want to resell these reviews under your firm brand? See the white-label programme →
+          </a>
+        </div>
+</main>
   );
 }

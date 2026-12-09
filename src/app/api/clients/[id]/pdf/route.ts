@@ -70,7 +70,7 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
         reportFooter: true,
       },
     });
-    const branding = getReportBranding(brandingSource);
+    const branding = getReportBranding(brandingSource, Boolean(workspace.hasBusinessAccess));
 
     const pdfDoc = await PDFDocument.create();
     let page = pdfDoc.addPage([595, 842]);

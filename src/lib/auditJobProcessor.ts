@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { hasActiveAgencyAccess } from "@/lib/complimentaryAccess";
 import { trackEvent } from "@/lib/events";
 import { trackError } from "@/lib/errorTracking";
 import { sendAdminNotificationEmail } from "@/lib/email";
@@ -175,10 +176,21 @@ export async function processAuditJob(jobId: string): Promise<AuditJobResult> {
 
     const ownerAccount = await prisma.user.findUnique({
       where: { id: job.workspaceOwnerId },
-      select: { role: true, partnerActive: true, partnerCredits: true },
+      select: {
+        role: true,
+        partnerActive: true,
+        partnerCredits: true,
+        email: true,
+        paddleSubscriptionId: true,
+        subscriptionStatus: true,
+        subscriptionEndDate: true,
+        complimentaryAgencyAccessUntil: true,
+        complimentaryAgencyAccessRevokedAt: true,
+      },
     });
-    const isPartnerOwner = ownerAccount?.role === "PARTNER" && ownerAccount.partnerActive;
-    const partnerShareToken = isPartnerOwner ? randomUUID().replace(/-/g, "").slice(0, 24) : null;
+    const isPartnerOwner = Boolean(ownerAccount?.role === "PARTNER" && ownerAccount.partnerActive);
+    const agencyWhiteLabelOwner = !isPartnerOwner && ownerAccount ? hasActiveAgencyAccess(ownerAccount) : false;
+    const partnerShareToken = isPartnerOwner || agencyWhiteLabelOwner ? randomUUID().replace(/-/g, "").slice(0, 24) : null;
 
     let clientAuditNumber = 1;
     const upload = await prisma.$transaction(async (tx) => {
@@ -200,8 +212,8 @@ export async function processAuditJob(jobId: string): Promise<AuditJobResult> {
           summary: "AI financial leak audit generated",
           clientId: job.clientId,
           shareToken: partnerShareToken,
-          unlocked: isPartnerOwner,
-          unlockedAt: isPartnerOwner ? new Date() : null,
+          unlocked: isPartnerOwner || agencyWhiteLabelOwner,
+          unlockedAt: isPartnerOwner || agencyWhiteLabelOwner ? new Date() : null,
         },
       });
 

@@ -13,6 +13,7 @@ import Link from "next/link";
 import ShareGrowthCta from "@/components/ShareGrowthCta";
 import EffluxaBrand from "@/components/EffluxaBrand";
 import { getReportBranding } from "@/lib/partner";
+import { hasActiveAgencyAccess } from "@/lib/complimentaryAccess";
 
 type ReportData = Record<string, unknown>;
 
@@ -67,6 +68,11 @@ export default async function SharedReportPage({
           partnerLogoUrl: true,
           companyName: true,
           reportFooter: true,
+          paddleSubscriptionId: true,
+          subscriptionStatus: true,
+          subscriptionEndDate: true,
+          complimentaryAgencyAccessUntil: true,
+          complimentaryAgencyAccessRevokedAt: true,
         },
       },
     },
@@ -81,7 +87,8 @@ export default async function SharedReportPage({
     );
   }
 
-  const branding = getReportBranding(report.user);
+  const agencyWhiteLabel = report.user ? hasActiveAgencyAccess(report.user) : false;
+  const branding = getReportBranding(report.user, agencyWhiteLabel);
 
   const data = getReportData(report.parsedData);
   const isLimitedDataReport = isFallbackReport(data);

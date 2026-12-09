@@ -162,6 +162,39 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    // Agency plan includes 10 white-label client reviews per calendar month.
+    if (partnerState?.role !== "PARTNER") {
+      const ownerAccount = await prisma.user.findUnique({
+        where: { id: workspace.owner.id },
+        select: {
+          email: true,
+          paddleSubscriptionId: true,
+          subscriptionStatus: true,
+          subscriptionEndDate: true,
+          complimentaryAgencyAccessUntil: true,
+          complimentaryAgencyAccessRevokedAt: true,
+        },
+      });
+      const { hasActiveAgencyAccess } = await import("@/lib/complimentaryAccess");
+      if (ownerAccount && hasActiveAgencyAccess(ownerAccount)) {
+        const monthStart = new Date();
+        monthStart.setDate(1);
+        monthStart.setHours(0, 0, 0, 0);
+        const monthlyReviews = await prisma.upload.count({
+          where: { userId: workspace.owner.id, createdAt: { gte: monthStart } },
+        });
+        if (monthlyReviews >= 10) {
+          return NextResponse.json(
+            {
+              error: "You have used the 10 white-label reviews included in the Agency plan this month. Buy a partner credit pack or contact support to add more.",
+              code: "agency_quota_exhausted",
+            },
+            { status: 402 }
+          );
+        }
+      }
+    }
+
     const formData = await req.formData();
     const uploadedValue = formData.get("file");
     const file =

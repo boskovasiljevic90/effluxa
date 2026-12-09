@@ -311,6 +311,17 @@ U Paddle-u (live) kreiran proizvod **„Partner client review pack"** i tri jedn
 
 Price ID-jevi su dodati u Vercel env (`PADDLE_PARTNER_PACK_5/10/25_PRICE_ID`). Novi endpoint `POST /api/paddle/partner-pack-checkout` kreira Paddle checkout za partnera; webhook na `transaction.completed` automatski dodaje kredite (`partnerCredits += 5/10/25`). Testirano: partner nalog dobija validan checkout URL (`txn_...`). Prava kupovina još nije testirana.
 
+## Partner vidljivost i Agency white-label (9.12.2026)
+
+Partner stranice su bile „siročići" — nijedan link sa sajta nije vodio ka njima. Dodato:
+- homepage: banner „Run these reviews for your clients, under your own brand" → `/partners/white-label`;
+- footer: link „White-label for firms";
+- `/for-accounting-firms`: link ka white-label programu;
+- Agency plan sada uključuje **10 white-label pregleda mesečno**; white-label brend se primenjuje i na Agency pretplatnike (ime firme iz `companyName`, bez Effluxa marketinga na klijentskom linku);
+- upload guard: Agency preko 10 pregleda u kalendarskom mesecu dobija 402 sa porukom da kupi kredit pack.
+
+Testirano preko 100% Paddle koda: checkout → webhook → 5 kredita na nalogu (event `partner_credits_purchased`).
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).

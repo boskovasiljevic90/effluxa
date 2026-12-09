@@ -30,8 +30,11 @@ export type ReportBranding = {
   showEffluxaCredit: boolean;
 };
 
-export function getReportBranding(owner: BrandingSource): ReportBranding {
-  const isPartner = Boolean(owner && owner.role === "PARTNER" && owner.partnerActive);
+export function getReportBranding(owner: BrandingSource, agencyWhiteLabel = false): ReportBranding {
+  const isPartner = Boolean(
+    (owner && owner.role === "PARTNER" && owner.partnerActive) ||
+      (agencyWhiteLabel && owner)
+  );
   const brandName = isPartner
     ? (owner?.partnerName || owner?.companyName || "Partner").trim()
     : "Effluxa";

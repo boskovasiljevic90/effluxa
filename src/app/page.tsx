@@ -461,6 +461,7 @@ export default function HomePage() {
 
             <ul style={{ marginTop: "22px", lineHeight: 1.9 }}>
               <li>✓ Everything in Pro</li>
+              <li>✓ 10 white-label client reviews / month</li>
               <li>✓ Client workspaces</li>
               <li>✓ Team seats</li>
               <li>✓ Portfolio intelligence</li>
@@ -492,6 +493,20 @@ export default function HomePage() {
           }),
         }}
       />
+
+      <section style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 24px 70px" }}>
+        <div className="dash-card" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(129,140,248,0.4)", borderRadius: "20px", padding: "24px", display: "flex", gap: "18px", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ maxWidth: "680px" }}>
+            <div className="eyebrow" style={{ color: "#c7d2fe" }}>For accounting firms</div>
+            <h3 style={{ fontSize: "24px", fontWeight: 950, marginTop: "8px" }}>Run these reviews for your clients, under your own brand</h3>
+            <p style={{ marginTop: "8px", color: "#cbd5e1", lineHeight: 1.7 }}>
+              Upload a client file, get an evidence-linked review back with your firm name on it, and bill the client
+              yourself. Per-review partner pricing, no subscription required.
+            </p>
+          </div>
+          <a href="/partners/white-label" className="instant-ghost" style={{ whiteSpace: "nowrap" }}>White-label reviews</a>
+        </div>
+      </section>
 
       <section style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 24px 90px" }}>
         <h2 style={{ fontSize: "42px", fontWeight: 950, textAlign: "center", letterSpacing: "-1.5px" }}>
