@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import OfferStrip from "@/components/OfferStrip";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import ReferralExperience from "@/components/ReferralExperience";
@@ -360,8 +359,6 @@ export default function HomePage() {
           </p>
 
         </div>
-
-        <OfferStrip variant="pricing" />
 
         <div
           style={{

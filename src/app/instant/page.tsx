@@ -3,7 +3,6 @@ import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import InstantAuditClient from "./InstantAuditClient";
-import OfferStrip from "@/components/OfferStrip";
 
 export const metadata: Metadata = {
   title: "Free financial file check — duplicate payments & leakage | Effluxa",
@@ -73,8 +72,6 @@ export default function InstantAuditPage() {
             and control exceptions.
           </p>
         </div>
-
-        <OfferStrip variant="instant" />
 
         <div style={{ marginTop: "26px" }}>
           <InstantAuditClient />
