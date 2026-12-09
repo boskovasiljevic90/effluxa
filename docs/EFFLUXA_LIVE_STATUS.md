@@ -291,6 +291,14 @@ Deliverabilnost: 32 zahteva, 31 delivered, 1 soft bounce (`info@zhannacpa.ca`, i
 
 Sledeći follow-upi: UK/Irska 2.12. 10:00, AU/NZ 7.12. 22:00, Singapur/Perth 8.12. 08:00 (poslednji dan ponude).
 
+## White-label partner model (9.12.2026)
+
+- Partner rola + krediti (`partnerCredits`), white-label brend na izveštaju, automatski client link, PDF sa partnerovim imenom.
+- `/partners` white-label stranica + cenovnik (5/10/25 pregleda, Agency).
+- **`/partners/apply` — samostalna registracija partnera**: nalog se aktivira odmah sa 0 kredita, bez ručne skripte. Testirano: novi nalog dobija rolu PARTNER, ime firme i 0 kredita.
+- Ručna skripta `scripts/make-partner.mjs` ostaje samo kao rezerva.
+- Krediti se za sada dopunjuju ručno (faktura); sledeći korak su Paddle paketi.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).

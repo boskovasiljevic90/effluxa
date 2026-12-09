@@ -60,7 +60,7 @@ export default function WhiteLabelPage() {
             ))}
           </div>
           <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "20px" }}>
-            <Link href="/contact?topic=partner-request" className="instant-ghost">Request partner access</Link>
+            <Link href="/partners/apply" className="instant-ghost">Create partner workspace</Link>
             <Link href="/partners" className="instant-ghost">Referral programme instead</Link>
           </div>
         </div>
