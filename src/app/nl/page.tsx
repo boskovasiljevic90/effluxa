@@ -4,14 +4,10 @@ import LocaleLanding, { type LocaleContent } from "@/components/LocaleLanding";
 export const metadata: Metadata = {
   title: "Effluxa — financiële lekken in klantbestanden vinden",
   description:
-    "Upload één klantbestand en krijg een onderbouwde lijst van financiële lekken: dubbele facturen, prijsstijgingen, gewijzigde bankgegevens. Gratis controle, zonder account.",
+    "Upload één klantbestand en krijg een onderbouwde lijst van financiële lekken: dubbele facturen, prijsstijgingen, gewijzigde bankgegevens.",
   alternates: {
     canonical: "https://www.effluxa.com/nl",
-    languages: {
-      en: "https://www.effluxa.com/",
-      de: "https://www.effluxa.com/de",
-      nl: "https://www.effluxa.com/nl",
-    },
+    languages: { en: "https://www.effluxa.com/", de: "https://www.effluxa.com/de", nl: "https://www.effluxa.com/nl" },
   },
 };
 
@@ -20,40 +16,59 @@ const content: LocaleContent = {
   eyebrow: "Voor boekhouders, administratiekantoren en CFO-teams",
   title: "Vind het geld dat uit het klantbestand verdwijnt.",
   lead:
-    "Upload een factuuroverzicht, betalingsrun of managementrapportage. Effluxa geeft een op waarde gesorteerde lijst van mogelijke lekken — dubbele facturen, gesplitste facturen, prijswijzigingen, gewijzigde bankgegevens — met per bevinding de bronregel en de berekening.",
+    "Upload het bestand dat u al heeft: factuuroverzicht, betalingsrun of managementrapportage. Effluxa geeft een op waarde gesorteerde lijst van mogelijke lekken — dubbele facturen, gesplitste facturen, prijswijzigingen, gewijzigde bankgegevens — met per bevinding de bronregel en de berekening.",
   primaryCta: "Gratis controle starten",
   secondaryCta: "Voorbeeldrapport bekijken",
-  secondaryHref: "/sample-audit",
-  sampleLabel: "Voorbeeldrapport: synthetische data, duidelijk gelabeld.",
+  sampleLabel: "Voorbeeldrapport met synthetische data",
+  heroNote: "Gratis controle zonder account. Volledige controle € 149, alleen als het nuttig is.",
+  videoCaption: "40 seconden uitleg: bestand uploaden, bevindingen lezen, bron controleren.",
+  videoSrc: "/video/effluxa-demo-nl.mp4",
+  videoPoster: "/video/effluxa-demo-nl-poster.jpg",
+  facts: [
+    ["32", "Deterministische regels voor dubbele betalingen, prijswijzigingen, cashflow en controle-uitzonderingen"],
+    ["Geen inrichting", "PDF, CSV, XLSX of XLS — precies het bestand dat u al heeft"],
+    ["Per bevinding", "Bron, betrouwbaarheid en rekenwijze"],
+    ["Maandelijks", "Wat nieuw is, terugkomt of niet meer opvalt"],
+  ],
+  howTitle: "Gebouwd voor terugkerende financiële controles",
   steps: [
-    ["1. Bestand uploaden", "PDF, CSV, XLSX of XLS — precies het bestand dat u al heeft. Geen koppeling nodig."],
-    ["2. Controle ontvangen", "Bevindingen op waarde gesorteerd, met bron, betrouwbaarheid en rekenwijze. Meestal binnen enkele minuten."],
-    ["3. Zelf beslissen", "Elke bevinding openen, bevestigen of afwijzen. De beoordeling blijft van u."],
+    ["Bestanden uploaden", "PDF-facturen, CSV-exporten, XLSX-overzichten en declaraties."],
+    ["Lekken opsporen", "Gemiste betalingen, dubbele facturen, leveranciersconcentratie en afwijkingen."],
+    ["Klanten beheren", "Controles aan klanten koppelen en besparingen, risico en trends volgen."],
+    ["Rapporten exporteren", "Gebrande PDF's, CSV-bestanden en klantportfolio's voor belanghebbenden."],
   ],
-  offerTitle: "Wat u krijgt",
-  offerBody:
-    "Een screening met bewijs, geen controleverklaring en geen fiscaal advies. Elke bevinding noemt de bronregel of pagina, de betrouwbaarheid en de rekenwijze, zodat een professional hem in seconden kan bevestigen of afwijzen.",
+  toolsTitle: "Gratis controle-instrumenten",
+  toolsLead: "Elk instrument werkt in de browser. Niets wordt geüpload tenzij u het zelf start.",
+  tools: [
+    ["Dubbele facturen vinden", "Toon dubbele facturen en betalingen in een CSV-bestand.", "/tools/duplicate-invoice-finder"],
+    ["Prijsontwikkeling per leverancier", "Vergelijk twee exporten en zie welke prijzen stegen.", "/tools/vendor-price-creep-checker"],
+    ["Software-overlap", "Dubbele tools en overlappende abonnementen vinden.", "/tools/software-overlap-scanner"],
+    ["Alle instrumenten", "De volledige lijst gratis controles bekijken.", "/tools"],
+  ],
   pricingTitle: "Prijzen",
-  pricingNote: "Alle prijzen in euro. De gratis controle vereist geen account. Gepubliceerde prijzen, december 2026.",
-  prices: [
-    ["Gratis controle", "€ 0", "Eén bestand, drie belangrijkste bevindingen, zonder account."],
-    ["Volledige controle", "€ 149", "Eenmalig, één bestand, volledig rapport met bewijs."],
-    ["Pro", "€ 99 / maand", "Doorlopende controles voor uw eigen klanten."],
-    ["Agency", "€ 399 / maand", "Klantwerkruimtes, 10 white-label controles per maand."],
+  pricingLead: "Begin gratis. Voor een volledige controle betaalt u eenmalig, voor doorlopende controles maandelijks.",
+  freeTitle: "Gratis controle",
+  freeBody: "Eén bestand, de drie belangrijkste bevindingen, zonder account. Daarna beslist u of de volledige controle nuttig is.",
+  freeCta: "Gratis controle starten",
+  plans: [
+    ["Volledige controle", "€ 149", "eenmalig", "Eén bestand, volledig rapport met bewijs, PDF-export."],
+    ["Pro", "€ 99", "per maand", "Doorlopende controles voor uw eigen klanten."],
+    ["Agency", "€ 399", "per maand", "Klantwerkruimtes, 10 white-label controles per maand."],
   ],
-  limitsTitle: "Wat de controle niet is",
-  limits: [
-    "Geen controleverklaring, geen fiscaal of juridisch advies.",
-    "Geen oordeel over contracten die niet in het bestand zitten.",
-    "Geen boekhouding, geen boekingen.",
-    "Sommige beslissingen blijven menselijk: of een prijsstijging is afgesproken of een factuur al is gecrediteerd.",
-  ],
+  pricingNote: "Prijzen in euro, december 2026. Jaarlijkse betaling is voordeliger; belastingen worden bij betaling berekend.",
   partnerTitle: "Voor kantoren: white-label",
   partnerBody:
-    "Dezelfde controle, onder uw kantoornaam. Uw klant ziet onze merknaam niet, u factureert. Vanaf € 79 per controle, zonder abonnement.",
+    "Dezelfde controle onder uw kantoornaam. Uw klant ziet onze merknaam niet, u factureert — vanaf € 79 per controle, zonder abonnement.",
   partnerCta: "White-label programma bekijken",
-  footnote:
-    "Effluxa is een product van NeedAIHelp, Maricka 26, 11000 Belgrado, Servië. Contact: support@effluxa.com. Privacyvoorwaarden en algemene voorwaarden gelden voor alle controles.",
+  faqTitle: "Veelgestelde vragen",
+  faq: [
+    ["Is dit een controleverklaring?", "Nee. Het is een screening met bewijs, geen controleverklaring en geen fiscaal of juridisch advies."],
+    ["Welke bestanden worden ondersteund?", "PDF, CSV, XLSX en XLS. Ook DATEV-exporten en Franse FEC-bestanden worden ingelezen."],
+    ["Wie ziet de data?", "Alleen u en het Effluxa-team dat de verwerking uitvoert. Bestanden worden niet gebruikt om modellen te trainen."],
+    ["Wat als een bevinding niet klopt?", "U kunt hem afwijzen. Elke bevinding bevat de bron, zodat u hem in seconden kunt controleren."],
+  ],
+  disclaimer:
+    "Effluxa is een product van NeedAIHelp, Maricka 26, 11000 Belgrado, Servië. Contact: support@effluxa.com. De analyse is een screening- en beslissingsinstrument; belangrijke bevindingen moeten vóór actie worden gecontroleerd.",
 };
 
 export default function NlPage() {

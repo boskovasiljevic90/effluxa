@@ -5,7 +5,14 @@ import { useEffect, useState } from "react";
 import { normalizeReferralCode } from "@/lib/referrals";
 import EffluxaBrand from "@/components/EffluxaBrand";
 
-export default function PublicHeader() {
+const NAV_COPY = {
+  en: { freeCheck: "Free check", how: "How it works", tools: "Free tools", companies: "For Companies", whiteLabel: "White-label for firms", resources: "Resources", pricing: "Pricing", login: "Login" },
+  de: { freeCheck: "Kostenlose Prüfung", how: "So funktioniert es", tools: "Kostenlose Werkzeuge", companies: "Für Unternehmen", whiteLabel: "White-Label für Kanzleien", resources: "Ressourcen", pricing: "Preise", login: "Anmelden" },
+  nl: { freeCheck: "Gratis controle", how: "Hoe het werkt", tools: "Gratis instrumenten", companies: "Voor bedrijven", whiteLabel: "White-label voor kantoren", resources: "Bronnen", pricing: "Prijzen", login: "Inloggen" },
+} as const;
+
+export default function PublicHeader({ locale = "en" }: { locale?: keyof typeof NAV_COPY }) {
+  const copy = NAV_COPY[locale] || NAV_COPY.en;
   const [menuOpen, setMenuOpen] = useState(false);
   const [signupHref, setSignupHref] = useState("/signup");
 
@@ -30,16 +37,17 @@ export default function PublicHeader() {
       </Link>
 
       <nav className="public-desktop-nav">
-        <Link href="/instant">Free check</Link>
-        <Link href="/#how-it-works">How it works</Link>
-        <Link href="/tools">Free tools</Link>
-        <Link href="/for-accounting-firms">For Companies</Link>
-        <Link href="/resources">Resources</Link>
-        <Link href="/#pricing">Pricing</Link>
-        <Link href="/login">Login</Link>
+        <Link href="/instant">{copy.freeCheck}</Link>
+        <Link href="/#how-it-works">{copy.how}</Link>
+        <Link href="/tools">{copy.tools}</Link>
+        <Link href="/for-accounting-firms">{copy.companies}</Link>
+        <Link href="/partners/white-label">{copy.whiteLabel}</Link>
+        <Link href="/resources">{copy.resources}</Link>
+        <Link href="/#pricing">{copy.pricing}</Link>
+        <Link href="/login">{copy.login}</Link>
         <Link href={signupHref}>
           <button className="public-primary-cta">
-            Free check
+            {copy.freeCheck}
           </button>
         </Link>
       </nav>
@@ -62,6 +70,7 @@ export default function PublicHeader() {
           <Link href="/#how-it-works" onClick={closeMenu}>How it works</Link>
           <Link href="/tools" onClick={closeMenu}>Free tools</Link>
           <Link href="/for-accounting-firms" onClick={closeMenu}>For Companies</Link>
+          <Link href="/partners/white-label" onClick={closeMenu}>White-label for firms</Link>
           <Link href="/resources" onClick={closeMenu}>Resources</Link>
           <Link href="/#pricing" onClick={closeMenu}>Pricing</Link>
           <Link href="/contact" onClick={closeMenu}>Contact</Link>
