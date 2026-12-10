@@ -245,23 +245,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section style={{ maxWidth: "1100px", margin: "0 auto", padding: "0 24px 70px" }}>
-        <a
-          href="/how-it-works"
-          className="dash-card"
-          style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "20px", flexWrap: "wrap", textDecoration: "none", background: "rgba(37,99,235,0.10)", border: "1px solid rgba(129,140,248,0.45)" }}
-        >
-          <div>
-            <div className="eyebrow" style={{ color: "#c7d2fe" }}>Video tutorial · no account needed</div>
-            <h3 style={{ marginTop: "8px", fontSize: "24px", fontWeight: 950, color: "#f8fafc" }}>Watch how every plan works, in 21 minutes</h3>
-            <p style={{ marginTop: "8px", color: "#cbd5e1", lineHeight: 1.65, maxWidth: "640px" }}>
-              A narrated walkthrough of the free check, the full audit, the Pro dashboard, Agency client workspaces and partner white-label credits — in English, German and Dutch.
-            </p>
-          </div>
-          <span className="primary-button" style={{ display: "inline-flex", padding: "14px 20px" }}>Open the tutorial</span>
-        </a>
-      </section>
-
       <section style={{ background: "linear-gradient(135deg, rgba(37,99,235,0.2), rgba(124,58,237,0.18))", borderTop: "1px solid rgba(129,140,248,0.36)", borderBottom: "1px solid rgba(129,140,248,0.36)" }}>
         <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "74px 24px" }}>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: "36px", alignItems: "center" }}>

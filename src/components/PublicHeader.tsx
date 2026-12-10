@@ -38,7 +38,7 @@ export default function PublicHeader({ locale = "en" }: { locale?: keyof typeof 
 
       <nav className="public-desktop-nav">
         <Link href="/instant">{copy.freeCheck}</Link>
-        <Link href="/how-it-works">{copy.how}</Link>
+        <Link href="/#how-it-works">{copy.how}</Link>
         <Link href="/tools">{copy.tools}</Link>
         <Link href="/for-accounting-firms">{copy.companies}</Link>
         <Link href="/partners/white-label">{copy.whiteLabel}</Link>
