@@ -32,6 +32,10 @@ function notificationLabel(type: string, metadata: any, t: (key: string) => stri
   if (type === "monthly_executive_summary_sent") return t("notif.monthlySent");
   if (type === "first_audit_reminder_sent") return t("notif.firstReminder");
   if (type === "team_invite_sent") return t("notif.teamInvite");
+  if (type === "audit_job_created") return t("notif.jobCreated");
+  if (type === "audit_job_started") return t("notif.jobStarted");
+  if (type === "audit_job_completed") return t("notif.jobCompleted");
+  if (type === "audit_job_failed") return t("notif.jobFailed");
   return type.replaceAll("_", " ");
 }
 
@@ -93,7 +97,7 @@ export default async function NotificationsPage() {
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "14px", flexWrap: "wrap" }}>
                     <strong>{notificationLabel(event.type, metadata, (key) => appT(locale, key))}</strong>
-                    {unread && <span style={{ color: "#60a5fa", fontWeight: 900 }}>NEW</span>}
+                    {unread && <span style={{ color: "#60a5fa", fontWeight: 900 }}>{appT(locale, "notif.newBadge")}</span>}
                   </div>
 
                   <div className="gray" style={{ marginTop: "8px", fontSize: "13px" }}>

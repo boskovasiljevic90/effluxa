@@ -327,6 +327,12 @@ const EN: Dict = {
   "tools.howToRead": "How to read the result",
   "tools.duplicateNote": "Runs entirely in your browser. The file is not uploaded, not stored and not sent to an AI model.",
 
+  "notif.newBadge": "NEW",
+  "notif.jobCreated": "Audit started",
+  "notif.jobStarted": "Audit processing",
+  "notif.jobCompleted": "Audit completed",
+  "notif.jobFailed": "Audit failed",
+
 };
 
 const DE: Dict = {
@@ -624,6 +630,12 @@ const DE: Dict = {
   "tools.howToRead": "So lesen Sie das Ergebnis",
   "tools.duplicateNote": "Läuft vollständig im Browser. Die Datei wird nicht hochgeladen, nicht gespeichert und nicht an ein KI-Modell gesendet.",
 
+  "notif.newBadge": "NEU",
+  "notif.jobCreated": "Prüfung gestartet",
+  "notif.jobStarted": "Prüfung wird verarbeitet",
+  "notif.jobCompleted": "Prüfung abgeschlossen",
+  "notif.jobFailed": "Prüfung fehlgeschlagen",
+
 };
 
 const NL: Dict = {
@@ -920,6 +932,12 @@ const NL: Dict = {
   "tools.howToReview": "Zo beoordeelt u het resultaat",
   "tools.howToRead": "Zo leest u het resultaat",
   "tools.duplicateNote": "Werkt volledig in de browser. Het bestand wordt niet geüpload, niet opgeslagen en niet naar een AI-model gestuurd.",
+
+  "notif.newBadge": "NIEUW",
+  "notif.jobCreated": "Controle gestart",
+  "notif.jobStarted": "Controle wordt verwerkt",
+  "notif.jobCompleted": "Controle afgerond",
+  "notif.jobFailed": "Controle mislukt",
 
 };
 

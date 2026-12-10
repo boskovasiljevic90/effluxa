@@ -74,7 +74,7 @@ export default function Page() {
         <div style={{ marginTop: "44px", display: "flex", gap: "14px", flexWrap: "wrap" }}>
           <Link href="/resources/duplicate-invoice-audit" className="instant-ghost">{locale === "de" ? "Vollständige Checkliste für doppelte Rechnungen lesen" : locale === "nl" ? "Volledige checklist dubbele facturen lezen" : "Read the full duplicate-invoice checklist"}</Link>
           <Link href="/instant" className="instant-ghost">
-            Run an AI screen on the whole file
+            {locale === "de" ? "KI-Prüfung für die ganze Datei starten" : locale === "nl" ? "AI-controle op het hele bestand starten" : "Run an AI screen on the whole file"}
           </Link>
         </div>
       </section>
