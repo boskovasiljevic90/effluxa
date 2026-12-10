@@ -530,7 +530,10 @@ export default function HomePage() {
               yourself. Per-review partner pricing, no subscription required.
             </p>
           </div>
-          <a href="/partners/white-label" className="instant-ghost" style={{ whiteSpace: "nowrap" }}>White-label reviews</a>
+          <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+            <a href="/partners/white-label" className="instant-ghost" style={{ whiteSpace: "nowrap" }}>White-label reviews</a>
+            <a href="/contact?source=partner_pilot" className="instant-ghost" style={{ whiteSpace: "nowrap" }}>Free sample review</a>
+          </div>
         </div>
       </section>
 

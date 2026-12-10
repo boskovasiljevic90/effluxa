@@ -68,6 +68,31 @@ export default function WhiteLabelPage() {
           </div>
         </div>
 
+        <div className="dash-card" style={{ marginTop: "26px", background: "rgba(37,99,235,0.10)", border: "1px solid rgba(129,140,248,0.45)" }}>
+          <div style={{ display: "grid", gap: "20px", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", alignItems: "center" }}>
+            <div>
+              <div className="eyebrow" style={{ color: "#c7d2fe" }}>Start with one file</div>
+              <h2 style={{ fontSize: "26px", fontWeight: 950, marginTop: "10px" }}>Request a free sample review</h2>
+              <p style={{ marginTop: "10px", color: "#cbd5e1", lineHeight: 1.7 }}>
+                No account, no card, no call. Tell us your firm and the client file you want tested; we reply with a secure
+                upload link and return the review under your firm name, usually the same working day.
+              </p>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
+                <Link href="/contact?source=partner_pilot" className="primary-button" style={{ display: "inline-flex", padding: "14px 20px" }}>
+                  Request a free sample review
+                </Link>
+                <Link href="/partners/apply" className="instant-ghost">Create a partner workspace</Link>
+              </div>
+            </div>
+            <ul style={{ color: "#cbd5e1", lineHeight: 1.9, paddingLeft: "20px", fontSize: "14.5px" }}>
+              <li>One client file is enough to judge it.</li>
+              <li>Your firm name on the report, not ours.</li>
+              <li>You keep the client relationship and the billing.</li>
+              <li>If it is not useful, tell us and we stop there.</li>
+            </ul>
+          </div>
+        </div>
+
         <div className="dash-card" style={{ marginTop: "26px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
           <h2 style={{ fontSize: "24px", fontWeight: 950 }}>Credit packs</h2>
           <p style={{ marginTop: "8px", color: "#cbd5e1", lineHeight: 1.7 }}>
