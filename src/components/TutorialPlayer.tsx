@@ -62,7 +62,7 @@ export default function TutorialPlayer({
         poster={`/video/tutorial-${lang}-poster.jpg`}
         style={{ display: "block", width: "100%", marginTop: "18px", borderRadius: "20px", border: "1px solid rgba(148,163,184,0.28)", background: "#0f172a" }}
       >
-        <source src={`/video/tutorial-${lang}.mp4`} type="video/mp4" />
+        <source src={`/video/tutorial-${lang}-full.mp4`} type="video/mp4" />
       </video>
 
       <p style={{ marginTop: "12px", color: "#94a3b8", fontSize: "13.5px" }}>{captions.note}</p>
