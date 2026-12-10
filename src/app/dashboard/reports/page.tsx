@@ -197,7 +197,7 @@ export default async function ReportsPage({
           {status !== "all" && <input type="hidden" name="status" value={status} />}
           {clientId && <input type="hidden" name="clientId" value={clientId} />}
           <button className="dash-btn dash-btn-primary" type="submit">
-            Search
+            {appT(locale, "reports.search")}
           </button>
         </form>
 

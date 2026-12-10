@@ -178,6 +178,12 @@ export default async function SettingsPage() {
             defaultMonthlySummary={user.emailMonthlySummary}
             defaultProductUpdates={user.emailProductUpdates}
             defaultAuditReminders={user.emailAuditReminders}
+            labels={{
+              monthly: appT(locale, "settings.prefsMonthly"),
+              reminders: appT(locale, "settings.prefsReminders"),
+              updates: appT(locale, "settings.prefsUpdates"),
+              save: appT(locale, "settings.save"),
+            }}
           />
         </div>
 
