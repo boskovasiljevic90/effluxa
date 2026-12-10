@@ -226,6 +226,33 @@ const EN: Dict = {
   "notif.created": "audit job created",
   "notif.uploaded": "A workspace user uploaded {file}",
 
+  "dash.newAuditBtn": "New audit",
+  "dash.planUsage": "Plan usage",
+  "dash.unlimited": "Unlimited",
+  "dash.viewAll": "View all",
+  "dash.reviewNextTitle": "Review next",
+  "dash.reviewNextMeta": "Actions repeated across your audits",
+  "dash.onboard.client": "Create your first client",
+  "dash.onboard.audit": "Review your first AI audit",
+  "dash.onboard.export": "Export an executive report",
+  "dash.complete": "{percent}% complete",
+  "dash.proHint": "Unlimited audits, full reports, period comparison and exports.",
+  "table.file": "FILE",
+  "table.date": "DATE",
+  "table.score": "SCORE",
+  "table.status": "STATUS",
+  "side.currentPlan": "CURRENT PLAN",
+
+  "dash.table.file": "File",
+  "dash.table.date": "Date",
+  "dash.table.score": "Score",
+  "dash.table.status": "Status",
+  "dash.noAudits": "No audits yet. Upload one financial file and Effluxa will rank what to review first.",
+  "dash.ownFile": "Own file",
+  "dash.clientFile": "Client file",
+  "dash.unlocked": "Unlocked",
+  "dash.previewLabel": "Preview",
+
 };
 
 const DE: Dict = {
@@ -422,6 +449,33 @@ const DE: Dict = {
   "notif.created": "Prüfung erstellt",
   "notif.uploaded": "Ein Nutzer hat {file} hochgeladen",
 
+  "dash.newAuditBtn": "Neue Prüfung",
+  "dash.planUsage": "Tarifnutzung",
+  "dash.unlimited": "Unbegrenzt",
+  "dash.viewAll": "Alle ansehen",
+  "dash.reviewNextTitle": "Als Nächstes prüfen",
+  "dash.reviewNextMeta": "Wiederkehrende Punkte in Ihren Prüfungen",
+  "dash.onboard.client": "Ersten Mandanten anlegen",
+  "dash.onboard.audit": "Erste KI-Prüfung ansehen",
+  "dash.onboard.export": "Management-Bericht exportieren",
+  "dash.complete": "{percent}% abgeschlossen",
+  "dash.proHint": "Unbegrenzte Prüfungen, vollständige Berichte, Periodenvergleich und Exporte.",
+  "table.file": "DATEI",
+  "table.date": "DATUM",
+  "table.score": "SCORE",
+  "table.status": "STATUS",
+  "side.currentPlan": "AKTUELLER TARIF",
+
+  "dash.table.file": "Datei",
+  "dash.table.date": "Datum",
+  "dash.table.score": "Score",
+  "dash.table.status": "Status",
+  "dash.noAudits": "Noch keine Prüfungen. Laden Sie eine Datei hoch, und Effluxa sortiert, was zuerst zu prüfen ist.",
+  "dash.ownFile": "Eigene Datei",
+  "dash.clientFile": "Mandantendatei",
+  "dash.unlocked": "Freigeschaltet",
+  "dash.previewLabel": "Vorschau",
+
 };
 
 const NL: Dict = {
@@ -617,6 +671,33 @@ const NL: Dict = {
   "notif.started": "controle gestart",
   "notif.created": "controle aangemaakt",
   "notif.uploaded": "Een gebruiker heeft {file} geüpload",
+
+  "dash.newAuditBtn": "Nieuwe controle",
+  "dash.planUsage": "Plangebruik",
+  "dash.unlimited": "Onbeperkt",
+  "dash.viewAll": "Alles bekijken",
+  "dash.reviewNextTitle": "Volgende controleren",
+  "dash.reviewNextMeta": "Terugkerende punten in uw controles",
+  "dash.onboard.client": "Eerste klant aanmaken",
+  "dash.onboard.audit": "Eerste AI-controle bekijken",
+  "dash.onboard.export": "Managementrapport exporteren",
+  "dash.complete": "{percent}% voltooid",
+  "dash.proHint": "Onbeperkte controles, volledige rapporten, periodevergelijking en exports.",
+  "table.file": "BESTAND",
+  "table.date": "DATUM",
+  "table.score": "SCORE",
+  "table.status": "STATUS",
+  "side.currentPlan": "HUIDIG PLAN",
+
+  "dash.table.file": "Bestand",
+  "dash.table.date": "Datum",
+  "dash.table.score": "Score",
+  "dash.table.status": "Status",
+  "dash.noAudits": "Nog geen controles. Upload één bestand en Effluxa rangschikt wat u eerst moet controleren.",
+  "dash.ownFile": "Eigen bestand",
+  "dash.clientFile": "Klantbestand",
+  "dash.unlocked": "Ontgrendeld",
+  "dash.previewLabel": "Voorbeeld",
 
 };
 

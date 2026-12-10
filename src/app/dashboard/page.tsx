@@ -189,17 +189,17 @@ export default async function DashboardPage({
       href: "/dashboard/upload",
     },
     {
-      label: "Create your first client",
+      label: appT(appLocale, "dash.onboard.client"),
       done: reports.some((report) => report.clientId),
       href: "/dashboard/clients",
     },
     {
-      label: "Review your first AI audit",
+      label: appT(appLocale, "dash.onboard.audit"),
       done: totalAudits > 0,
       href: "/dashboard/reports",
     },
     {
-      label: "Export an executive report",
+      label: appT(appLocale, "dash.onboard.export"),
       done: workspace.hasBusinessAccess,
       href: "/dashboard/reports",
     },
@@ -305,7 +305,7 @@ export default async function DashboardPage({
         <div className="dash-head-actions">
           <span className="dash-plan">{planLabel}</span>
           <Link href="/dashboard/upload" className="dash-btn dash-btn-primary">
-            New audit
+            {appT(appLocale, "dash.newAuditBtn")}
           </Link>
         </div>
       </div>
@@ -385,7 +385,7 @@ export default async function DashboardPage({
         </div>
         <div className="dash-metric">
           <div className="dash-metric-label">Plan usage</div>
-          <div className="dash-metric-value">{unlimited ? "Unlimited" : `${weeklyUsed}/3`}</div>
+          <div className="dash-metric-value">{unlimited ? appT(appLocale, "dash.unlimited") : `${weeklyUsed}/3`}</div>
           <div className="dash-metric-hint">
             {unlimited ? planLabel : "Free audits this week"}
           </div>
@@ -399,22 +399,22 @@ export default async function DashboardPage({
             <div className="dash-card-head">
               <h2 className="dash-card-title">{appT(appLocale, "dash.recent")}</h2>
               <Link href="/dashboard/reports" className="dash-link">
-                View all
+                {appT(appLocale, "dash.viewAll")}
               </Link>
             </div>
 
             {recentReports.length === 0 ? (
               <div className="dash-empty">
-                No audits yet. Upload one financial file and Effluxa will rank what to review first.
+                {appT(appLocale, "dash.noAudits")}
               </div>
             ) : (
               <table className="dash-table">
                 <thead>
                   <tr>
-                    <th>File</th>
-                    <th>Date</th>
-                    <th>Score</th>
-                    <th>Status</th>
+                    <th>{appT(appLocale, "dash.table.file")}</th>
+                    <th>{appT(appLocale, "dash.table.date")}</th>
+                    <th>{appT(appLocale, "dash.table.score")}</th>
+                    <th>{appT(appLocale, "dash.table.status")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -428,7 +428,7 @@ export default async function DashboardPage({
                         <td>
                           <Link href={`/dashboard/reports/${report.id}`} style={{ textDecoration: "none" }}>
                             <div className="dash-file">{friendlyFileName(report)}</div>
-                            <div className="dash-meta">{report.clientId ? "Client file" : "Own file"}</div>
+                            <div className="dash-meta">{report.clientId ? appT(appLocale, "dash.clientFile") : appT(appLocale, "dash.ownFile")}</div>
                           </Link>
                         </td>
                         <td>{formatDate(report.createdAt)}</td>
@@ -439,7 +439,7 @@ export default async function DashboardPage({
                         </td>
                         <td>
                           <span className={`dash-badge ${unlocked ? "dash-badge-ok" : "dash-badge-wait"}`}>
-                            {unlocked ? "Unlocked" : "Preview"}
+                            {unlocked ? appT(appLocale, "dash.unlocked") : appT(appLocale, "dash.previewLabel")}
                           </span>
                         </td>
                       </tr>
@@ -453,8 +453,8 @@ export default async function DashboardPage({
           {priorityActions.length > 0 && (
             <section className="dash-card">
               <div className="dash-card-head">
-                <h2 className="dash-card-title">Review next</h2>
-                <span className="dash-meta">Actions repeated across your audits</span>
+                <h2 className="dash-card-title">{appT(appLocale, "dash.reviewNextTitle")}</h2>
+                <span className="dash-meta">{appT(appLocale, "dash.reviewNextMeta")}</span>
               </div>
               <div>
                 {priorityActions.slice(0, 5).map((action) => (
@@ -501,7 +501,7 @@ export default async function DashboardPage({
                 <span style={{ fontSize: "13px", fontWeight: 600, color: "#94a3b8" }}> /month</span>
               </div>
               <p className="dash-upgrade-note">
-                Unlimited audits, full reports, period comparison and exports.
+                {appT(appLocale, "dash.proHint")}
               </p>
               <div style={{ marginTop: "16px" }}>
                 <BusinessUpgradeButton
@@ -540,7 +540,7 @@ export default async function DashboardPage({
               />
             </div>
             <div className="dash-progress-text">
-              {Math.round((onboardingCompleted / onboardingSteps.length) * 100)}% complete
+              {appT(appLocale, "dash.complete", { percent: String(Math.round((onboardingCompleted / onboardingSteps.length) * 100)) })}
             </div>
           </section>
 

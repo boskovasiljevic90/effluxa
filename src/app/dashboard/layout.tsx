@@ -120,7 +120,7 @@ export default async function DashboardLayout({
           <SidebarMenu items={navItems} />
 
             <div className="sidebar-plan-card">
-              <div className="sidebar-plan-title">Current Plan</div>
+              <div className="sidebar-plan-title">{t(locale, "side.currentPlan")}</div>
               <div className="sidebar-plan-value">
                 {displayPlan}
               </div>
