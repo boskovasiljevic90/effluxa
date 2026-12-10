@@ -44,6 +44,30 @@ export default function WhiteLabelPage() {
           ))}
         </div>
 
+        <div style={{ marginTop: "26px", display: "grid", gap: "18px", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))" }}>
+          <div>
+            <div className="eyebrow" style={{ color: "#c7d2fe" }}>The report your client receives</div>
+            <a href="/partners/partner-kit.pdf" style={{ display: "block", marginTop: "12px", borderRadius: "16px", overflow: "hidden", border: "1px solid rgba(148,163,184,0.28)" }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/partner-report-preview.jpg" alt="White-label report under a partner firm name" style={{ display: "block", width: "100%", height: "auto" }} loading="lazy" />
+            </a>
+          </div>
+          <div>
+            <div className="eyebrow" style={{ color: "#c7d2fe" }}>A review in 40 seconds</div>
+            <video
+              controls
+              muted
+              loop
+              playsInline
+              poster="/video/effluxa-demo-poster.jpg"
+              style={{ display: "block", marginTop: "12px", width: "100%", borderRadius: "16px", border: "1px solid rgba(148,163,184,0.28)", background: "#0f172a" }}
+            >
+              <source src="/video/effluxa-demo.mp4" type="video/mp4" />
+            </video>
+            <a href="/partners/partner-kit.pdf" className="instant-ghost" style={{ marginTop: "14px" }}>Download the partner kit (PDF)</a>
+          </div>
+        </div>
+
         <div className="dash-card" style={{ marginTop: "26px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
           <h2 style={{ fontSize: "24px", fontWeight: 950 }}>Credit packs</h2>
           <p style={{ marginTop: "8px", color: "#cbd5e1", lineHeight: 1.7 }}>

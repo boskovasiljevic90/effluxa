@@ -102,9 +102,9 @@ export default function HomePage() {
             color: "#e2e8f0",
             maxWidth: "820px",
           }}>
-            Upload an invoice ledger, payment run, bank statement or management pack. Effluxa ranks duplicate
-            payments, vendor overcharging, wasted software spend, vendor concentration and cash-flow pressure —
-            each with source evidence and a confidence level.
+            Upload the file you already have. Get a ranked, evidence-linked list of what is leaking — duplicate
+            payments, vendor overcharging, wasted spend and cash-pressure signals — with the source row behind
+            every finding.
           </p>
 
           <div style={{ marginTop: "42px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
@@ -176,6 +176,32 @@ export default function HomePage() {
 
         <p className="home-facts-note">
           Every finding is a review signal, not a confirmed loss. Effluxa does not guarantee savings.
+        </p>
+      </section>
+
+      <section style={{ maxWidth: "1120px", margin: "0 auto", padding: "0 24px 70px" }}>
+        <a
+          href="/sample-audit"
+          style={{
+            display: "block",
+            borderRadius: "22px",
+            overflow: "hidden",
+            border: "1px solid rgba(148,163,184,0.28)",
+            boxShadow: "0 40px 90px rgba(2,6,23,0.55)",
+            background: "#0f172a",
+          }}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/report-preview.jpg"
+            alt="Effluxa audit report: leakage score, risk level and evidence-linked findings"
+            style={{ display: "block", width: "100%", height: "auto" }}
+            loading="lazy"
+          />
+        </a>
+        <p style={{ marginTop: "14px", textAlign: "center", color: "#94a3b8", fontSize: "13.5px" }}>
+          Illustrative sample report ·{" "}
+          <a href="/sample-audit" style={{ color: "#93c5fd" }}>open the full sample</a>
         </p>
       </section>
 

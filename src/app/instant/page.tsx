@@ -73,6 +73,23 @@ export default function InstantAuditPage() {
           </p>
         </div>
 
+        <div style={{ marginTop: "26px", maxWidth: "860px" }}>
+          <video
+            controls
+            muted
+            loop
+            playsInline
+            poster="/video/effluxa-demo-poster.jpg"
+            style={{ width: "100%", borderRadius: "16px", border: "1px solid rgba(148,163,184,0.28)", background: "#0f172a" }}
+          >
+            <source src="/video/effluxa-demo.mp4" type="video/mp4" />
+            <a href="/sample-audit">See a sample report instead</a>
+          </video>
+          <p style={{ marginTop: "10px", color: "#94a3b8", fontSize: "13px" }}>
+            40-second silent demo: upload one file, read the findings, follow the evidence.
+          </p>
+        </div>
+
         <div style={{ marginTop: "26px" }}>
           <InstantAuditClient />
         </div>

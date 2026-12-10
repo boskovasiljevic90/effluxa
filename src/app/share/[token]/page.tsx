@@ -89,6 +89,8 @@ export default async function SharedReportPage({
 
   const agencyWhiteLabel = report.user ? hasActiveAgencyAccess(report.user) : false;
   const branding = getReportBranding(report.user, agencyWhiteLabel);
+  const brandify = (value: string) =>
+    branding.isPartner ? value.replace(/Effluxa/g, branding.brandName) : value;
 
   const data = getReportData(report.parsedData);
   const isLimitedDataReport = isFallbackReport(data);
@@ -200,7 +202,7 @@ export default async function SharedReportPage({
             >
               <h2 style={{ color: "#713f12" }}>Limited-data report</h2>
               <p style={{ marginTop: "10px", color: "#713f12", lineHeight: 1.7 }}>
-                Effluxa generated a conservative fallback report because the uploaded document
+                {brandify("Effluxa generated a conservative fallback report because the uploaded document")}
                 or AI response could not support a complete structured audit.
               </p>
               {reportQualityReason && (
@@ -214,9 +216,11 @@ export default async function SharedReportPage({
           <section style={{ marginTop: "34px" }}>
             <h2>Executive Summary</h2>
             <p style={{ marginTop: "12px", lineHeight: 1.8 }}>
-              {getText(
-                data.executive_summary,
-                "Effluxa detected financial optimization opportunities in this document."
+              {brandify(
+                getText(
+                  data.executive_summary,
+                  "Effluxa detected financial optimization opportunities in this document."
+                )
               )}
             </p>
           </section>
@@ -271,7 +275,7 @@ export default async function SharedReportPage({
           <section style={{ marginTop: "34px" }}>
             <h2>CFO Summary</h2>
             <p style={{ marginTop: "12px", lineHeight: 1.8 }}>
-              {getText(data.cfo_summary, "Insufficient data")}
+              {brandify(getText(data.cfo_summary, "Insufficient data"))}
             </p>
           </section>
 
