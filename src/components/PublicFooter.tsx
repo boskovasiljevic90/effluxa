@@ -6,19 +6,19 @@ const FOOTER_COPY = {
     whiteLabel: "White-label for firms", tools: "Free tools", duplicate: "Duplicate invoice finder",
     priceCreep: "Price creep checker", overlap: "Software overlap scanner", compare: "Comparisons",
     useCases: "Use cases", security: "Security & DPA", privacy: "Privacy Policy", terms: "Terms of Service",
-    contact: "Contact", login: "Login", legalNote: "",
+    contact: "Contact", login: "Login", legalNote: "", stayConnected: "Stay connected", follow: "Follow Effluxa on LinkedIn", socialNote: "{copy.socialNote}",
   },
   de: {
     whiteLabel: "White-Label für Kanzleien", tools: "Kostenlose Werkzeuge", duplicate: "Doppelte Rechnungen finden",
     priceCreep: "Preisentwicklung prüfen", overlap: "Software-Überschneidungen", compare: "Vergleiche",
     useCases: "Anwendungsfälle", security: "Sicherheit & AVV", privacy: "Datenschutz", terms: "AGB",
-    contact: "Kontakt", login: "Anmelden", legalNote: "Rechtlich verbindlich ist die englische Fassung der Datenschutz- und AGB-Seiten.",
+    contact: "Kontakt", login: "Anmelden", legalNote: "Rechtlich verbindlich ist die englische Fassung der Datenschutz- und AGB-Seiten.", stayConnected: "Verbunden bleiben", follow: "Effluxa auf LinkedIn folgen", socialNote: "Produkt-News, Finanzanalysen und praktische Hinweise.",
   },
   nl: {
     whiteLabel: "White-label voor kantoren", tools: "Gratis instrumenten", duplicate: "Dubbele facturen vinden",
     priceCreep: "Prijsontwikkeling controleren", overlap: "Software-overlap", compare: "Vergelijkingen",
     useCases: "Toepassingen", security: "Beveiliging & AVV", privacy: "Privacybeleid", terms: "Voorwaarden",
-    contact: "Contact", login: "Inloggen", legalNote: "De Engelse versie van de privacy- en voorwaardenpagina's is juridisch bindend.",
+    contact: "Contact", login: "Inloggen", legalNote: "De Engelse versie van de privacy- en voorwaardenpagina's is juridisch bindend.", stayConnected: "Blijf verbonden", follow: "Volg Effluxa op LinkedIn", socialNote: "Productnieuws, financiële inzichten en praktische tips.",
   },
 } as const;
 
@@ -51,13 +51,13 @@ export default function PublicFooter({ locale = "en" }: { locale?: keyof typeof 
       </div>
 
       <div className="public-footer-social">
-        <div className="public-footer-social-label">Stay connected</div>
+        <div className="public-footer-social-label">{copy.stayConnected}</div>
         <a
           className="public-footer-linkedin"
           href="https://www.linkedin.com/showcase/effluxa/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Follow Effluxa on LinkedIn"
+          aria-label={copy.follow}
         >
           <span className="public-footer-linkedin-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" role="presentation" focusable="false">

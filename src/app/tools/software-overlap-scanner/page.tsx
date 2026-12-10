@@ -50,7 +50,7 @@ export default function Page() {
           <Link href="/resources/recurring-software-spend-audit" className="instant-ghost">
             Read the software-spend checklist
           </Link>
-          <Link href="/tools" className="instant-ghost">All free tools</Link>
+          <Link href="/tools" className="instant-ghost">{locale === "de" ? "Alle kostenlosen Werkzeuge" : locale === "nl" ? "Alle gratis instrumenten" : "All free tools"}</Link>
         </div>
       </section>
 
