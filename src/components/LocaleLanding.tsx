@@ -15,6 +15,8 @@ export type LocaleContent = {
   videoCaption: string;
   videoSrc: string;
   videoPoster?: string;
+  sampleHref?: string;
+  reportImage?: string;
   facts: Array<[string, string]>;
   howTitle: string;
   steps: Array<[string, string]>;
@@ -75,7 +77,7 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
               <Link href="/instant" className="primary-button" style={{ display: "inline-flex", padding: "16px 24px" }}>
                 {content.primaryCta}
               </Link>
-              <Link href="/sample-audit" className="instant-ghost">
+              <Link href={content.sampleHref || "/sample-audit"} className="instant-ghost">
                 {content.secondaryCta}
               </Link>
             </div>
@@ -95,7 +97,7 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
 
         <section style={{ maxWidth: "1120px", margin: "0 auto", padding: "0 24px 70px" }}>
           <a
-            href="/sample-audit"
+            href={content.sampleHref || "/sample-audit"}
             style={{
               display: "block",
               borderRadius: "22px",
@@ -107,7 +109,7 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/brand/report-preview.jpg"
+              src={content.reportImage || "/brand/report-preview.jpg"}
               alt={content.secondaryCta}
               style={{ display: "block", width: "100%", height: "auto" }}
               loading="lazy"
@@ -115,7 +117,7 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
           </a>
           <p style={{ marginTop: "14px", textAlign: "center", color: "#94a3b8", fontSize: "13.5px" }}>
             {content.sampleLabel} ·{" "}
-            <a href="/sample-audit" style={{ color: "#93c5fd" }}>{content.secondaryCta}</a>
+            <a href={content.sampleHref || "/sample-audit"} style={{ color: "#93c5fd" }}>{content.secondaryCta}</a>
           </p>
 
           <div style={{ marginTop: "46px", maxWidth: "900px" }}>
@@ -128,7 +130,7 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
               style={{ width: "100%", borderRadius: "18px", border: "1px solid rgba(148,163,184,0.28)", background: "#0f172a" }}
             >
               <source src={content.videoSrc} type="video/mp4" />
-              <a href="/sample-audit">{content.secondaryCta}</a>
+              <a href={content.sampleHref || "/sample-audit"}>{content.secondaryCta}</a>
             </video>
             <p style={{ marginTop: "12px", color: "#94a3b8", fontSize: "13.5px" }}>{content.videoCaption}</p>
           </div>
@@ -229,7 +231,7 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
           </p>
         </section>
 
-        <PublicFooter />
+        <PublicFooter locale={content.lang === "de" ? "de" : content.lang === "nl" ? "nl" : "en"} />
       </main>
     </>
   );

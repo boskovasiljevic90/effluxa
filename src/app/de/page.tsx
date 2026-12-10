@@ -24,6 +24,8 @@ const content: LocaleContent = {
   videoCaption: "40-Sekunden-Überblick mit Erklärung: Datei hochladen, Befunde lesen, Quelle prüfen.",
   videoSrc: "/video/effluxa-demo-de.mp4",
   videoPoster: "/video/effluxa-demo-de-poster.jpg",
+  sampleHref: "/de/sample-audit",
+  reportImage: "/brand/report-preview-de.jpg",
   facts: [
     ["32", "Deterministische Regeln für doppelte Zahlungen, Preisänderungen, Cashflow und Kontrollausnahmen"],
     ["Keine Einrichtung", "PDF, CSV, XLSX oder XLS — genau die Datei, die Sie schon haben"],

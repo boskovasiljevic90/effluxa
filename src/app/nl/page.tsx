@@ -24,6 +24,8 @@ const content: LocaleContent = {
   videoCaption: "40 seconden uitleg: bestand uploaden, bevindingen lezen, bron controleren.",
   videoSrc: "/video/effluxa-demo-nl.mp4",
   videoPoster: "/video/effluxa-demo-nl-poster.jpg",
+  sampleHref: "/nl/sample-audit",
+  reportImage: "/brand/report-preview-nl.jpg",
   facts: [
     ["32", "Deterministische regels voor dubbele betalingen, prijswijzigingen, cashflow en controle-uitzonderingen"],
     ["Geen inrichting", "PDF, CSV, XLSX of XLS — precies het bestand dat u al heeft"],

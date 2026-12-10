@@ -1,7 +1,29 @@
 import Link from "next/link";
 import EffluxaBrand from "@/components/EffluxaBrand";
 
-export default function PublicFooter() {
+const FOOTER_COPY = {
+  en: {
+    whiteLabel: "White-label for firms", tools: "Free tools", duplicate: "Duplicate invoice finder",
+    priceCreep: "Price creep checker", overlap: "Software overlap scanner", compare: "Comparisons",
+    useCases: "Use cases", security: "Security & DPA", privacy: "Privacy Policy", terms: "Terms of Service",
+    contact: "Contact", login: "Login", legalNote: "",
+  },
+  de: {
+    whiteLabel: "White-Label für Kanzleien", tools: "Kostenlose Werkzeuge", duplicate: "Doppelte Rechnungen finden",
+    priceCreep: "Preisentwicklung prüfen", overlap: "Software-Überschneidungen", compare: "Vergleiche",
+    useCases: "Anwendungsfälle", security: "Sicherheit & AVV", privacy: "Datenschutz", terms: "AGB",
+    contact: "Kontakt", login: "Anmelden", legalNote: "Rechtlich verbindlich ist die englische Fassung der Datenschutz- und AGB-Seiten.",
+  },
+  nl: {
+    whiteLabel: "White-label voor kantoren", tools: "Gratis instrumenten", duplicate: "Dubbele facturen vinden",
+    priceCreep: "Prijsontwikkeling controleren", overlap: "Software-overlap", compare: "Vergelijkingen",
+    useCases: "Toepassingen", security: "Beveiliging & AVV", privacy: "Privacybeleid", terms: "Voorwaarden",
+    contact: "Contact", login: "Inloggen", legalNote: "De Engelse versie van de privacy- en voorwaardenpagina's is juridisch bindend.",
+  },
+} as const;
+
+export default function PublicFooter({ locale = "en" }: { locale?: keyof typeof FOOTER_COPY }) {
+  const copy = FOOTER_COPY[locale] || FOOTER_COPY.en;
   return (
     <footer
       style={{
@@ -51,21 +73,27 @@ export default function PublicFooter() {
       </div>
 
       <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
-        <Link href="/partners/white-label">White-label for firms</Link>
-        <Link href="/tools">Free tools</Link>
-        <Link href="/tools/duplicate-invoice-finder">Duplicate invoice finder</Link>
-        <Link href="/tools/vendor-price-creep-checker">Price creep checker</Link>
-        <Link href="/tools/software-overlap-scanner">Software overlap scanner</Link>
-        <Link href="/compare">Comparisons</Link>
-        <Link href="/use-cases">Use cases</Link>
-        <Link href="/security">Security &amp; DPA</Link>
-        <Link href="/privacy">Privacy Policy</Link>
-        <Link href="/terms">Terms of Service</Link>
+        <Link href="/partners/white-label">{copy.whiteLabel}</Link>
+        <Link href="/tools">{copy.tools}</Link>
+        <Link href="/tools/duplicate-invoice-finder">{copy.duplicate}</Link>
+        <Link href="/tools/vendor-price-creep-checker">{copy.priceCreep}</Link>
+        <Link href="/tools/software-overlap-scanner">{copy.overlap}</Link>
+        <Link href="/compare">{copy.compare}</Link>
+        <Link href="/use-cases">{copy.useCases}</Link>
+        <Link href="/security">{copy.security}</Link>
+        <Link href="/privacy">{copy.privacy}</Link>
+        <Link href="/terms">{copy.terms}</Link>
         <Link href="/de">Deutsch</Link>
         <Link href="/nl">Nederlands</Link>
-        <Link href="/contact">Contact</Link>
-        <Link href="/login">Login</Link>
+        <Link href="/contact">{copy.contact}</Link>
+        <Link href="/login">{copy.login}</Link>
       </div>
+
+      {copy.legalNote ? (
+        <div style={{ width: "100%", marginTop: "18px", fontSize: "12.5px", color: "#64748b", lineHeight: 1.6 }}>
+          {copy.legalNote}
+        </div>
+      ) : null}
     </footer>
   );
 }
