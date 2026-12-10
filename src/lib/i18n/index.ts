@@ -333,6 +333,9 @@ const EN: Dict = {
   "notif.jobCompleted": "Audit completed",
   "notif.jobFailed": "Audit failed",
 
+  "settings.deleteMine": "Delete my account",
+  "settings.deleting": "Deleting account...",
+
 };
 
 const DE: Dict = {
@@ -636,6 +639,9 @@ const DE: Dict = {
   "notif.jobCompleted": "Prüfung abgeschlossen",
   "notif.jobFailed": "Prüfung fehlgeschlagen",
 
+  "settings.deleteMine": "Mein Konto löschen",
+  "settings.deleting": "Konto wird gelöscht…",
+
 };
 
 const NL: Dict = {
@@ -938,6 +944,9 @@ const NL: Dict = {
   "notif.jobStarted": "Controle wordt verwerkt",
   "notif.jobCompleted": "Controle afgerond",
   "notif.jobFailed": "Controle mislukt",
+
+  "settings.deleteMine": "Mijn account verwijderen",
+  "settings.deleting": "Account wordt verwijderd…",
 
 };
 

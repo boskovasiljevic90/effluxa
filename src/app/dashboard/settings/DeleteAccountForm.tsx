@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useAppLocale } from "@/lib/i18n/useAppLocale";
+import { t as appT } from "@/lib/i18n";
 
 export default function DeleteAccountForm({ email }: { email: string }) {
+  const locale = useAppLocale();
   const [confirmation, setConfirmation] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -94,7 +97,7 @@ export default function DeleteAccountForm({ email }: { email: string }) {
           cursor: loading ? "not-allowed" : "pointer",
         }}
       >
-        {loading ? "Deleting account..." : "Delete my account"}
+        {loading ? appT(locale, "settings.deleting") : appT(locale, "settings.deleteMine")}
       </button>
     </form>
   );
