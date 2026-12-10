@@ -55,7 +55,7 @@ export default function Page() {
         </div>
 
         <div style={{ marginTop: "36px" }}>
-          <DuplicateInvoiceFinderClient />
+          <DuplicateInvoiceFinderClient locale={locale} />
         </div>
 
         <div style={{ marginTop: "60px" }}>

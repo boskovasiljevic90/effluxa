@@ -1,5 +1,7 @@
 "use client";
 
+import { toolUi } from "@/lib/i18n/toolsUi";
+
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Papa from "papaparse";
@@ -86,7 +88,8 @@ type OverlapGroup = {
   reviewable: number;
 };
 
-export default function SoftwareOverlapScannerClient() {
+export default function SoftwareOverlapScannerClient({ locale = "en" }: { locale?: "en" | "de" | "nl" }) {
+  const ui = toolUi(locale);
   const [fileName, setFileName] = useState("");
   const [headers, setHeaders] = useState<string[]>([]);
   const [rows, setRows] = useState<Row[]>([]);
@@ -212,9 +215,9 @@ export default function SoftwareOverlapScannerClient() {
             onChange={(event) => handleFile(event.target.files?.[0] || null)}
           />
           <div className="upload-drop-icon" aria-hidden="true">↑</div>
-          <div className="upload-drop-title">Drop a software subscription export (CSV)</div>
+          <div className="upload-drop-title">{ui.overlapDrop}</div>
           <div className="upload-drop-hint">
-            Runs entirely in your browser. The file is not uploaded and not sent to an AI model.
+            {ui.browserNote}
           </div>
         </div>
       ) : null}
@@ -225,10 +228,10 @@ export default function SoftwareOverlapScannerClient() {
         <div style={{ marginTop: "24px" }}>
           <div className="dash-upload-grid" style={{ gap: "14px" }}>
             {([
-              ["Tool name column", "name"],
-              ["Monthly cost column", "cost"],
-              ["Seats column", "seats"],
-              ["Active users column", "users"],
+              [ui.toolNameCol, "name"],
+              [ui.monthlyCostCol, "cost"],
+              [ui.seatsCol, "seats"],
+              [ui.activeUsersCol, "users"],
             ] as Array<[string, keyof Mapping]>).map(([label, field]) => (
               <div key={field}>
                 <label className="tool-label" htmlFor={`map-${field}`}>{label}</label>
@@ -238,7 +241,7 @@ export default function SoftwareOverlapScannerClient() {
                   value={mapping[field]}
                   onChange={(event) => setMapping({ ...mapping, [field]: event.target.value })}
                 >
-                  <option value="">{field === "seats" || field === "users" ? "Not in this file" : "Select…"}</option>
+                  <option value="">{field === "seats" || field === "users" ? ui.notInFile : ui.select}</option>
                   {headers.map((header) => (
                     <option key={header} value={header}>{header}</option>
                   ))}
@@ -256,8 +259,8 @@ export default function SoftwareOverlapScannerClient() {
               <div className="instant-stats" style={{ marginTop: "20px" }}>
                 {[
                   ["Monthly spend", money(analysis.monthly)],
-                  ["Overlapping tools", String(analysis.overlaps.length)],
-                  ["Reviewable overlap", money(analysis.overlapMonthly)],
+                  [ui.overlappingTools, String(analysis.overlaps.length)],
+                  [ui.reviewableOverlap, money(analysis.overlapMonthly)],
                   ["Seat waste", analysis.seatMonthly > 0 ? money(analysis.seatMonthly) : "—"],
                 ].map(([label, value]) => (
                   <div key={label} className="instant-stat">
@@ -295,7 +298,7 @@ export default function SoftwareOverlapScannerClient() {
 
               {analysis.seatWaste.length > 0 ? (
                 <div style={{ marginTop: "22px" }}>
-                  <div className="subsection-label">Unused seats</div>
+                  <div className="subsection-label">{ui.unusedSeats}</div>
                   <div className="finding-instance-list">
                     {analysis.seatWaste.slice(0, 8).map((item) => (
                       <div key={item.entry.name} className="finding-instance">
@@ -311,9 +314,9 @@ export default function SoftwareOverlapScannerClient() {
 
           <div className="instant-paywall" style={{ marginTop: "26px" }}>
             <div>
-              <p className="eyebrow" style={{ color: "#c7d2fe" }}>What a spreadsheet cannot see</p>
+              <p className="eyebrow" style={{ color: "#c7d2fe" }}>{ui.cannotSeeSheet}</p>
               <h3 style={{ fontSize: "24px", fontWeight: 950, marginTop: "8px" }}>
-                Overlap is one of 32 leakage patterns
+                {ui.overlapPattern}
               </h3>
               <p style={{ color: "#cbd5e1", marginTop: "10px", lineHeight: 1.7 }}>
                 This tool compares names and categories in one file. Effluxa also checks duplicate invoices, price
@@ -324,12 +327,12 @@ export default function SoftwareOverlapScannerClient() {
             <div className="instant-paywall-actions">
               <Link href="/instant">
                 <button className="primary-button" style={{ width: "100%", padding: "16px 22px" }}>
-                  Run the full free check
+                  {ui.freeCheck}
                 </button>
               </Link>
               <Link href="/signup?plan=full_audit">
                 <button className="primary-button" style={{ width: "100%", padding: "16px 22px", background: "rgba(255,255,255,0.055)", border: "1px solid rgba(148,163,184,0.28)" }}>
-                  Unlock a full audit — €149
+                  {ui.fullAudit}
                 </button>
               </Link>
             </div>
@@ -343,7 +346,7 @@ export default function SoftwareOverlapScannerClient() {
               setRows([]); setHeaders([]); setFileName(""); setScanned(true);
             }}
           >
-            Check another file
+            {ui.checkAnother}
           </button>
         </div>
       ) : null}

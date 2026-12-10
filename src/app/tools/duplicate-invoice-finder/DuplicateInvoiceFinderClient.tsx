@@ -1,5 +1,7 @@
 "use client";
 
+import { toolUi } from "@/lib/i18n/toolsUi";
+
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Papa from "papaparse";
@@ -59,7 +61,8 @@ function money(value: number) {
   }
 }
 
-export default function DuplicateInvoiceFinderClient() {
+export default function DuplicateInvoiceFinderClient({ locale = "en" }: { locale?: "en" | "de" | "nl" }) {
+  const ui = toolUi(locale);
   const [fileName, setFileName] = useState("");
   const [headers, setHeaders] = useState<string[]>([]);
   const [rows, setRows] = useState<Row[]>([]);
@@ -206,13 +209,13 @@ export default function DuplicateInvoiceFinderClient() {
           />
           <div className="instant-drop-body">
             <div className="instant-drop-icon" aria-hidden="true">↑</div>
-            <p style={{ fontSize: "22px", fontWeight: 900 }}>Drop an invoice or payment ledger (CSV)</p>
+            <p style={{ fontSize: "22px", fontWeight: 900 }}>{ui.dropDuplicate}</p>
             <p style={{ color: "#94a3b8", marginTop: "8px", lineHeight: 1.6 }}>
               Runs entirely in your browser. The file is not uploaded, not stored and not sent to an AI model.
             </p>
-            <div className="instant-drop-cta">Choose a CSV file</div>
+            <div className="instant-drop-cta">{ui.chooseCsv}</div>
             <p style={{ color: "#64748b", marginTop: "14px", fontSize: "13px" }}>
-              Needs columns for vendor, amount, and ideally invoice reference and date.
+              {ui.needsColumns}
             </p>
           </div>
         </div>
@@ -224,30 +227,30 @@ export default function DuplicateInvoiceFinderClient() {
         <div style={{ marginTop: "26px" }}>
           <div style={{ display: "flex", gap: "18px", flexWrap: "wrap", alignItems: "flex-end" }}>
             <div style={{ flex: "1 1 200px" }}>
-              <label className="tool-label" htmlFor="vendor-col">Vendor column</label>
+              <label className="tool-label" htmlFor="vendor-col">{ui.vendorCol}</label>
               <select id="vendor-col" className="tool-select" value={mapping.vendor} onChange={(event) => setMapping({ ...mapping, vendor: event.target.value })}>
-                <option value="">Select…</option>
+                <option value="">{ui.select}</option>
                 {headers.map((header) => <option key={header} value={header}>{header}</option>)}
               </select>
             </div>
             <div style={{ flex: "1 1 200px" }}>
-              <label className="tool-label" htmlFor="amount-col">Amount column</label>
+              <label className="tool-label" htmlFor="amount-col">{ui.amountCol}</label>
               <select id="amount-col" className="tool-select" value={mapping.amount} onChange={(event) => setMapping({ ...mapping, amount: event.target.value })}>
-                <option value="">Select…</option>
+                <option value="">{ui.select}</option>
                 {headers.map((header) => <option key={header} value={header}>{header}</option>)}
               </select>
             </div>
             <div style={{ flex: "1 1 200px" }}>
-              <label className="tool-label" htmlFor="invoice-col">Invoice reference</label>
+              <label className="tool-label" htmlFor="invoice-col">{ui.invoiceRef}</label>
               <select id="invoice-col" className="tool-select" value={mapping.invoice} onChange={(event) => setMapping({ ...mapping, invoice: event.target.value })}>
-                <option value="">None</option>
+                <option value="">{ui.none}</option>
                 {headers.map((header) => <option key={header} value={header}>{header}</option>)}
               </select>
             </div>
             <div style={{ flex: "1 1 200px" }}>
-              <label className="tool-label" htmlFor="date-col">Date</label>
+              <label className="tool-label" htmlFor="date-col">{ui.dateCol}</label>
               <select id="date-col" className="tool-select" value={mapping.date} onChange={(event) => setMapping({ ...mapping, date: event.target.value })}>
-                <option value="">None</option>
+                <option value="">{ui.none}</option>
                 {headers.map((header) => <option key={header} value={header}>{header}</option>)}
               </select>
             </div>
@@ -256,9 +259,9 @@ export default function DuplicateInvoiceFinderClient() {
           <div className="instant-stats" style={{ marginTop: "22px" }}>
             {[
               ["Rows scanned", rows.length.toLocaleString("en-GB")],
-              ["Exact duplicates", String(matches.filter((match) => match.kind === "exact").length)],
-              ["Near duplicates", String(matches.filter((match) => match.kind === "near").length)],
-              ["Duplicate value", money(exactTotal + nearTotal)],
+              [ui.exactDuplicates, String(matches.filter((match) => match.kind === "exact").length)],
+              [ui.nearDuplicates, String(matches.filter((match) => match.kind === "near").length)],
+              [ui.duplicateValue, money(exactTotal + nearTotal)],
             ].map(([label, value]) => (
               <div key={label} className="instant-stat">
                 <div className="instant-stat-label">{label}</div>
@@ -296,9 +299,9 @@ export default function DuplicateInvoiceFinderClient() {
 
           <div className="instant-paywall" style={{ marginTop: "30px" }}>
             <div>
-              <p className="eyebrow" style={{ color: "#c7d2fe" }}>What this tool cannot see</p>
+              <p className="eyebrow" style={{ color: "#c7d2fe" }}>{ui.cannotSeeDuplicate}</p>
               <h3 style={{ fontSize: "26px", fontWeight: 950, marginTop: "8px" }}>
-                Duplicates are one of 32 leakage patterns
+                {ui.duplicatePattern}
               </h3>
               <p style={{ color: "#cbd5e1", marginTop: "10px", lineHeight: 1.7 }}>
                 This free tool only compares rows in one file. Effluxa also reviews vendor price changes, split invoices,
@@ -309,19 +312,19 @@ export default function DuplicateInvoiceFinderClient() {
             <div className="instant-paywall-actions">
               <Link href="/instant">
                 <button className="primary-button" style={{ width: "100%", padding: "16px 22px" }}>
-                  Run the full free check
+                  {ui.freeCheck}
                 </button>
               </Link>
               <Link href="/signup?plan=full_audit">
                 <button className="primary-button" style={{ width: "100%", padding: "16px 22px", background: "rgba(255,255,255,0.055)", border: "1px solid rgba(148,163,184,0.28)" }}>
-                  Unlock a full audit — €149
+                  {ui.fullAudit}
                 </button>
               </Link>
             </div>
           </div>
 
           <button type="button" className="instant-ghost" style={{ marginTop: "18px" }} onClick={() => { setRows([]); setHeaders([]); setFileName(""); setScanned(true); }}>
-            Check another file
+            {ui.checkAnother}
           </button>
         </div>
       ) : null}

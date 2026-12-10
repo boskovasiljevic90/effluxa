@@ -1,5 +1,7 @@
 "use client";
 
+import { toolUi } from "@/lib/i18n/toolsUi";
+
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Papa from "papaparse";
@@ -134,7 +136,8 @@ function unitPrice(period: Period, row: Row) {
   return raw;
 }
 
-export default function PriceCreepCheckerClient() {
+export default function PriceCreepCheckerClient({ locale = "en" }: { locale?: "en" | "de" | "nl" }) {
+  const ui = toolUi(locale);
   const [before, setBefore] = useState<Period | null>(null);
   const [after, setAfter] = useState<Period | null>(null);
   const [error, setError] = useState("");
@@ -241,7 +244,7 @@ export default function PriceCreepCheckerClient() {
                 <div style={{ marginTop: "4px", color: "#94a3b8", fontSize: "13px" }}>{slot.period.rows.length} rows</div>
               </>
             ) : (
-              <p style={{ marginTop: "8px", color: "#94a3b8", lineHeight: 1.6 }}>Drop a CSV export with vendor, item and unit price.</p>
+              <p style={{ marginTop: "8px", color: "#94a3b8", lineHeight: 1.6 }}>{ui.priceDrop}</p>
             )}
           </div>
         ))}
@@ -253,9 +256,9 @@ export default function PriceCreepCheckerClient() {
         <div style={{ marginTop: "24px" }}>
           <div style={{ display: "grid", gap: "14px", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))" }}>
             {[
-              ["Vendor column", "vendor", before, setBefore],
-              ["Item column", "item", before, setBefore],
-              ["Price column", "price", before, setBefore],
+              [ui.vendorCol, "vendor", before, setBefore],
+              [ui.itemCol, "item", before, setBefore],
+              [ui.priceCol, "price", before, setBefore],
             ].map(([label, field, period, setter]: any) => (
               <div key={label}>
                 <label className="tool-label" htmlFor={`map-${field}`}>{label}</label>
@@ -268,7 +271,7 @@ export default function PriceCreepCheckerClient() {
                     setter({ ...period, mapping: { ...period.mapping, [field]: value } });
                   }}
                 >
-                  <option value="">Select…</option>
+                  <option value="">{ui.select}</option>
                   {period.headers.map((header: string) => <option key={header} value={header}>{header}</option>)}
                 </select>
               </div>
@@ -282,7 +285,7 @@ export default function PriceCreepCheckerClient() {
             onClick={() => setComparisonRun(true)}
             disabled={!ready}
           >
-            Compare prices
+            {ui.comparePrices}
           </button>
 
           {comparisonRun && results.length === 0 ? (
@@ -296,8 +299,8 @@ export default function PriceCreepCheckerClient() {
             <>
               <div className="instant-stats" style={{ marginTop: "22px" }}>
                 {[
-                  ["Matched items", String(results.length)],
-                  ["Price increases", String(increases.length)],
+                  [ui.matchedItems, String(results.length)],
+                  [ui.priceIncreases, String(increases.length)],
                   ["Largest increase", increases[0] ? `${increases[0].changePct.toFixed(1)}%` : "—"],
                   ["Estimated impact", money(totalImpact)],
                 ].map(([label, value]) => (
@@ -335,9 +338,9 @@ export default function PriceCreepCheckerClient() {
 
       <div className="instant-paywall" style={{ marginTop: "30px" }}>
         <div>
-          <p className="eyebrow" style={{ color: "#c7d2fe" }}>What this tool cannot see</p>
+          <p className="eyebrow" style={{ color: "#c7d2fe" }}>{ui.cannotSeePrice}</p>
           <h3 style={{ fontSize: "24px", fontWeight: 950, marginTop: "8px" }}>
-            A price increase is not automatically overcharging
+            {ui.overchargeNote}
           </h3>
           <p style={{ color: "#cbd5e1", marginTop: "10px", lineHeight: 1.7 }}>
             A justified increase, a scope change or a different quantity can look identical in two exports. Effluxa
@@ -347,11 +350,11 @@ export default function PriceCreepCheckerClient() {
         </div>
         <div className="instant-paywall-actions">
           <Link href="/instant">
-            <button className="primary-button" style={{ width: "100%", padding: "16px 22px" }}>Run the full free check</button>
+            <button className="primary-button" style={{ width: "100%", padding: "16px 22px" }}>{ui.freeCheck}</button>
           </Link>
           <Link href="/signup?plan=full_audit">
             <button className="primary-button" style={{ width: "100%", padding: "16px 22px", background: "rgba(255,255,255,0.055)", border: "1px solid rgba(148,163,184,0.28)" }}>
-              Unlock a full audit — €149
+              {ui.fullAudit}
             </button>
           </Link>
         </div>
@@ -359,7 +362,7 @@ export default function PriceCreepCheckerClient() {
 
       {before || after ? (
         <button type="button" className="instant-ghost" style={{ marginTop: "16px" }} onClick={reset}>
-          Start over
+          {ui.startOver}
         </button>
       ) : null}
     </div>

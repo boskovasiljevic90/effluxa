@@ -54,7 +54,7 @@ export default function Page() {
         </div>
 
         <div style={{ marginTop: "34px" }}>
-          <PriceCreepCheckerClient />
+          <PriceCreepCheckerClient locale={locale} />
         </div>
 
         <div style={{ marginTop: "56px" }}>

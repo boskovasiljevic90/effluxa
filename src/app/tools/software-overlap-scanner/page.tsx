@@ -43,7 +43,7 @@ export default function Page() {
         </div>
 
         <div style={{ marginTop: "34px" }}>
-          <SoftwareOverlapScannerClient />
+          <SoftwareOverlapScannerClient locale={locale} />
         </div>
 
         <div style={{ marginTop: "44px", display: "flex", gap: "14px", flexWrap: "wrap" }}>
