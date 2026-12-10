@@ -83,6 +83,7 @@ export default function WhiteLabelPage() {
                 </Link>
                 <Link href="/partners/apply" className="instant-ghost">Create a partner workspace</Link>
                 <a href="https://www.effluxa.com/share/e9e60440d79f4cb8ad2b2ca4" className="instant-ghost">See a sample white-label client report</a>
+                <a href="/partners/partner-brief.pdf" className="instant-ghost">Partner brief (PDF, one page)</a>
               </div>
             </div>
             <ul style={{ color: "#cbd5e1", lineHeight: 1.9, paddingLeft: "20px", fontSize: "14.5px" }}>
