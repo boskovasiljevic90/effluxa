@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
 import UploadClient from "./UploadClient";
+import { getUiLocale } from "@/lib/locale.server";
 
 export const dynamic = "force-dynamic";
 
@@ -42,8 +43,10 @@ export default async function UploadPage({
     redirect("/login");
   }
 
+  const locale = getUiLocale((user as { preferredLanguage?: string | null } | null)?.preferredLanguage);
   return (
     <UploadClient
+      locale={locale}
       initialClientId={typeof searchParams?.clientId === "string" ? searchParams.clientId : ""}
       repeatAudit={searchParams?.repeat === "1"}
     />

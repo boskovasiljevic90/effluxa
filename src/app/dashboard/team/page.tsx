@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { getUiLocale } from "@/lib/locale.server";
+import { t as appT } from "@/lib/i18n";
 import InviteTeamMemberForm from "./InviteTeamMemberForm";
 import RemoveTeamMemberButton from "./RemoveTeamMemberButton";
 import ResendInviteButton from "./ResendInviteButton";
@@ -33,6 +35,7 @@ function formatDate(date: Date | string | null | undefined) {
 
 export default async function TeamPage() {
   const user = await getUser();
+  const locale = getUiLocale(user?.preferredLanguage);
 
   if (!user) redirect("/login");
 
@@ -41,9 +44,9 @@ export default async function TeamPage() {
   if (!workspace.hasBusinessAccess || !workspace.isOwner) {
     return (
       <>
-        <h1 style={{ fontSize: "42px" }}>Team Seats</h1>
+        <h1 style={{ fontSize: "42px" }}>{appT(locale, "team.title")}</h1>
         <div className="card" style={{ marginTop: "34px" }}>
-          <div className="card-title">Business Feature</div>
+          <div className="card-title">{appT(locale, "team.business")}</div>
           <p className="gray" style={{ marginTop: "12px" }}>
             Team seats are available only for active Business workspace owners.
           </p>
@@ -83,7 +86,7 @@ export default async function TeamPage() {
 
   return (
     <>
-      <h1 style={{ fontSize: "42px" }}>Team Seats</h1>
+      <h1 style={{ fontSize: "42px" }}>{appT(locale, "team.title")}</h1>
 
       <p className="gray" style={{ marginTop: "10px" }}>
         Business plan includes 5 seats total: account owner + 4 invited team members.
@@ -91,22 +94,22 @@ export default async function TeamPage() {
 
       <div className="report-grid" style={{ marginTop: "34px" }}>
         <div className="card">
-          <div className="card-title">Seats Used</div>
+          <div className="card-title">{appT(locale, "team.used")}</div>
           <div className="metric-value">{members.length + 1}/5</div>
         </div>
 
         <div className="card">
-          <div className="card-title">Active Members</div>
+          <div className="card-title">{appT(locale, "team.active")}</div>
           <div className="metric-value green">{activeMembers}</div>
         </div>
 
         <div className="card">
-          <div className="card-title">Invited Members</div>
+          <div className="card-title">{appT(locale, "team.invited")}</div>
           <div className="metric-value">{invitedMembers}</div>
         </div>
 
         <div className="card">
-          <div className="card-title">Account Owner</div>
+          <div className="card-title">{appT(locale, "team.owner")}</div>
           <p className="gray" style={{ marginTop: "12px" }}>
             {workspace.owner.email}
           </p>
@@ -114,7 +117,7 @@ export default async function TeamPage() {
       </div>
 
       <div className="card" style={{ marginTop: "28px" }}>
-        <div className="card-title">Invite Team Member</div>
+        <div className="card-title">{appT(locale, "team.invite")}</div>
         <p className="gray" style={{ marginTop: "12px" }}>
           Add finance, accounting, operations, or external advisor emails.
         </p>

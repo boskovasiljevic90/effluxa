@@ -4,6 +4,8 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { getUiLocale } from "@/lib/locale.server";
+import { t as appT } from "@/lib/i18n";
 import { getWorkspaceOwner } from "@/lib/workspace";
 import CreateClientForm from "./CreateClientForm";
 import DeleteClientButton from "./DeleteClientButton";
@@ -29,6 +31,7 @@ async function getUser() {
 
 export default async function ClientsPage() {
   const user = await getUser();
+  const locale = getUiLocale(user?.preferredLanguage);
 
   if (!user) redirect("/login");
 
@@ -37,10 +40,10 @@ export default async function ClientsPage() {
   if (!workspace.hasBusinessAccess) {
     return (
       <>
-        <h1 style={{ fontSize: "42px" }}>Clients</h1>
+        <h1 style={{ fontSize: "42px" }}>{appT(locale, "clients.title")}</h1>
 
         <div className="card" style={{ marginTop: "34px" }}>
-          <div className="card-title">Business Feature</div>
+          <div className="card-title">{appT(locale, "clients.business")}</div>
           <p className="gray" style={{ marginTop: "12px" }}>
             Client management is available on the Business plan.
           </p>
@@ -63,7 +66,7 @@ export default async function ClientsPage() {
 
   return (
     <>
-      <h1 style={{ fontSize: "42px" }}>Clients</h1>
+      <h1 style={{ fontSize: "42px" }}>{appT(locale, "clients.title")}</h1>
 
       <p className="gray" style={{ marginTop: "10px" }}>
         Organize audit work by client, company, or account.
@@ -71,19 +74,19 @@ export default async function ClientsPage() {
 
       <div className="report-grid" style={{ marginTop: "34px" }}>
         <div className="card">
-          <div className="card-title">Total Clients</div>
+          <div className="card-title">{appT(locale, "clients.total")}</div>
           <div className="metric-value">{clients.length}</div>
         </div>
 
         <div className="card">
-          <div className="card-title">Client Audits</div>
+          <div className="card-title">{appT(locale, "clients.audits")}</div>
           <div className="metric-value">
             {clients.reduce((sum, client) => sum + client.uploads.length, 0)}
           </div>
         </div>
 
         <div className="card">
-          <div className="card-title">Client Savings</div>
+          <div className="card-title">{appT(locale, "clients.savings")}</div>
           <div className="metric-value green">
             €
             {clients
@@ -109,7 +112,7 @@ export default async function ClientsPage() {
       </div>
 
       <div className="card" style={{ marginTop: "28px" }}>
-        <div className="card-title">Create Client</div>
+        <div className="card-title">{appT(locale, "clients.create")}</div>
         <p className="gray" style={{ marginTop: "12px" }}>
           Add a client or company that future audits can be attached to.
         </p>

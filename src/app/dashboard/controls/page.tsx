@@ -5,6 +5,8 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { getUiLocale } from "@/lib/locale.server";
+import { t as appT } from "@/lib/i18n";
 import { getWorkspaceOwner } from "@/lib/workspace";
 import { trackEvent } from "@/lib/events";
 import { isVerifiedControlAction, verifiedRecoveredAmount } from "@/lib/controlVerification";
@@ -60,6 +62,7 @@ export default async function ControlsPage({
   };
 }) {
   const user = await getUser();
+  const locale = getUiLocale(user?.preferredLanguage);
   if (!user) redirect("/login");
 
   const workspace = await getWorkspaceOwner(user);
@@ -187,7 +190,7 @@ export default async function ControlsPage({
 
   return (
     <>
-      <h1 style={{ fontSize: "42px" }}>Control Center</h1>
+      <h1 style={{ fontSize: "42px" }}>{appT(locale, "controls.title")}</h1>
 
       <p className="gray" style={{ marginTop: "10px", lineHeight: 1.7 }}>
         One workspace view for evidence-backed findings that still need review, ownership, or verification.
@@ -203,19 +206,19 @@ export default async function ControlsPage({
           <div className="metric-value">{openCount}</div>
         </div>
         <div className="card">
-          <div className="card-title">In Review</div>
+          <div className="card-title">{appT(locale, "controls.review")}</div>
           <div className="metric-value">{inReviewCount}</div>
         </div>
         <div className="card">
-          <div className="card-title">Overdue</div>
+          <div className="card-title">{appT(locale, "controls.overdue")}</div>
           <div className="metric-value red">{overdueCount}</div>
         </div>
         <div className="card">
-          <div className="card-title">Actioned</div>
+          <div className="card-title">{appT(locale, "controls.actioned")}</div>
           <div className="metric-value green">{actionedCount}</div>
         </div>
         <div className="card full-width">
-          <div className="card-title">Verified Recovered Amount</div>
+          <div className="card-title">{appT(locale, "controls.recovered")}</div>
           <div className="metric-value green">€{verifiedRecovered.toLocaleString()}</div>
           <p className="gray" style={{ marginTop: "8px" }}>
             Only amounts explicitly verified by your team are included.

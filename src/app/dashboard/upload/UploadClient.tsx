@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { t as appT } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { trackClientEvent } from "@/lib/clientAnalytics";
 
@@ -19,9 +20,11 @@ function wait(milliseconds: number) {
 export default function UploadClient({
   initialClientId = "",
   repeatAudit = false,
+  locale = "en",
 }: {
   initialClientId?: string;
   repeatAudit?: boolean;
+  locale?: "en" | "de" | "nl";
 }) {
   const router = useRouter();
 
@@ -202,8 +205,8 @@ export default function UploadClient({
     <div className="dash">
       <div className="dash-head">
         <div>
-          <p className="dash-eyebrow">New audit</p>
-          <h1 className="dash-title">Upload a financial file</h1>
+          <p className="dash-eyebrow">{appT(locale, "upload.eyebrow")}</p>
+          <h1 className="dash-title">{appT(locale, "upload.title")}</h1>
           <p className="dash-sub">
             PDF invoices, bank statements, CSV or Excel exports. Every finding arrives with source evidence.
           </p>
@@ -218,7 +221,7 @@ export default function UploadClient({
       {repeatAudit && (
         <div className="dash-banner">
           <div>
-            <div style={{ fontWeight: 900 }}>Run the next-period audit</div>
+            <div style={{ fontWeight: 900 }}>{appT(locale, "upload.runNext")}</div>
             <p style={{ color: "#cbd5e1", fontSize: "13px", marginTop: "4px", lineHeight: 1.55 }}>
               {selectedClient
                 ? `Upload the equivalent file for ${selectedClient.name} so the recurring comparison stays together.`
@@ -234,7 +237,7 @@ export default function UploadClient({
             <label htmlFor="audit-file" className="upload-drop">
               <div className="upload-drop-icon" aria-hidden="true">+</div>
               <div className="upload-drop-title">
-                {file ? file.name : "Choose a financial file"}
+                {file ? file.name : appT(locale, "upload.choose")}
               </div>
               <div className="upload-drop-hint">
                 {file
@@ -262,7 +265,7 @@ export default function UploadClient({
                   value={clientId}
                   onChange={(e) => setClientId(e.target.value)}
                 >
-                  <option value="">No client</option>
+                  <option value="">{appT(locale, "upload.noClient")}</option>
                   {clients.map((client) => (
                     <option key={client.id} value={client.id}>
                       {client.name}
@@ -287,7 +290,7 @@ export default function UploadClient({
               className="dash-btn dash-btn-primary"
               style={{ width: "100%", marginTop: "16px" }}
             >
-              {loading ? statusMessage || "Analysing..." : "Analyse with Effluxa AI"}
+              {loading ? statusMessage || appT(locale, "upload.analysing") : appT(locale, "upload.analyse")}
             </button>
 
             <p className="dash-meta" style={{ marginTop: "10px" }}>

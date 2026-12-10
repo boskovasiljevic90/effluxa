@@ -5,6 +5,8 @@ import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import { getUiLocale } from "@/lib/locale.server";
+import { t as appT } from "@/lib/i18n";
 import { getWorkspaceOwner } from "@/lib/workspace";
 import MarkNotificationsReadButton from "./MarkNotificationsReadButton";
 
@@ -35,6 +37,7 @@ function notificationLabel(type: string, metadata: any) {
 
 export default async function NotificationsPage() {
   const user = await getUser();
+  const locale = getUiLocale(user?.preferredLanguage);
   if (!user) redirect("/login");
 
   const workspace = await getWorkspaceOwner(user);
@@ -60,7 +63,7 @@ export default async function NotificationsPage() {
     <>
       <div className="topbar">
         <div>
-          <div className="page-title">Notifications</div>
+          <div className="page-title">{appT(locale, "notif.title")}</div>
           <p className="gray" style={{ marginTop: "10px" }}>
             Recent workspace activity, automation events, and account updates.
           </p>
@@ -71,7 +74,7 @@ export default async function NotificationsPage() {
 
       <div className="card">
         {events.length === 0 ? (
-          <p className="gray">No notifications yet.</p>
+          <p className="gray">{appT(locale, "notif.empty")}</p>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
             {events.map((event) => {

@@ -5,6 +5,8 @@ import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
+import { getUiLocale } from "@/lib/locale.server";
+import { t as appT } from "@/lib/i18n";
 import ChangePasswordForm from "./ChangePasswordForm";
 import BillingPortalButton from "./BillingPortalButton";
 import BusinessBrandingForm from "./BusinessBrandingForm";
@@ -35,6 +37,7 @@ async function getUser() {
 
 export default async function SettingsPage() {
   const user = await getUser();
+  const locale = getUiLocale(user?.preferredLanguage);
 
   if (!user) redirect("/login");
 
@@ -52,7 +55,7 @@ export default async function SettingsPage() {
     <>
       <div className="topbar">
         <div>
-          <div className="page-title">Account settings</div>
+          <div className="page-title">{appT(locale, "settings.title")}</div>
           <p className="gray" style={{ marginTop: "8px" }}>
             Manage your Effluxa account, plan, and support access.
           </p>
@@ -61,12 +64,12 @@ export default async function SettingsPage() {
 
       <div className="report-grid" style={{ marginTop: "0" }}>
         <div className="card">
-          <div className="card-title">Account Email</div>
+          <div className="card-title">{appT(locale, "settings.accountEmail")}</div>
           <p className="gray">{user.email}</p>
         </div>
 
         <div className="card">
-          <div className="card-title">Current Plan</div>
+          <div className="card-title">{appT(locale, "settings.currentPlan")}</div>
           <div className="metric-value">{displayPlan}</div>
 
           {complimentaryAgencyAccess && user.complimentaryAgencyAccessUntil && (
@@ -90,7 +93,7 @@ export default async function SettingsPage() {
 
         {user.referralCode && (
           <div className="card full-width">
-            <div className="card-title">Partner Referrals</div>
+            <div className="card-title">{appT(locale, "settings.referrals")}</div>
             <p className="gray" style={{ lineHeight: 1.7, marginTop: "10px" }}>
               Share this link with companies that should try Effluxa. Signups from the link are attributed to your partner account for 30 days.
             </p>
@@ -130,7 +133,7 @@ export default async function SettingsPage() {
         </div>
 
         <div className="card">
-          <div className="card-title">Support</div>
+          <div className="card-title">{appT(locale, "settings.support")}</div>
           <p className="gray" style={{ lineHeight: 1.7 }}>
             Need help with upload, checkout, report access, or billing?
           </p>
@@ -144,7 +147,7 @@ export default async function SettingsPage() {
 
         {hasBusinessAccess && (user.role === "BUSINESS" || permanentAgencyAccount) && (
           <div className="card full-width">
-            <div className="card-title">Report Branding</div>
+            <div className="card-title">{appT(locale, "settings.branding")}</div>
             <p className="gray" style={{ lineHeight: 1.7 }}>
               Customize company name and footer text shown on downloadable audit PDFs.
             </p>
@@ -157,7 +160,7 @@ export default async function SettingsPage() {
 
         {user.role !== "FREE" && user.paddleSubscriptionId && (
           <div className="card full-width">
-            <div className="card-title">Manage Subscription</div>
+            <div className="card-title">{appT(locale, "settings.manage")}</div>
             <p className="gray" style={{ lineHeight: 1.7 }}>
               Update payment method, view invoices, or manage your subscription.
             </p>
@@ -166,7 +169,7 @@ export default async function SettingsPage() {
         )}
 
         <div className="card full-width">
-          <div className="card-title">Email Preferences</div>
+          <div className="card-title">{appT(locale, "settings.preferences")}</div>
           <p className="gray">
             Choose which automated Effluxa emails you want to receive.
           </p>
@@ -179,7 +182,7 @@ export default async function SettingsPage() {
         </div>
 
         <div className="card full-width">
-          <div className="card-title">Change Password</div>
+          <div className="card-title">{appT(locale, "settings.password")}</div>
           <p className="gray">
             Update your account password securely.
           </p>
@@ -187,7 +190,7 @@ export default async function SettingsPage() {
         </div>
 
         <div className="card full-width account-danger-card">
-          <div className="card-title">Delete Account</div>
+          <div className="card-title">{appT(locale, "settings.delete")}</div>
           <p className="gray" style={{ lineHeight: 1.7 }}>
             You can delete individual reports and clients from their respective pages.
             Use the control below to permanently remove the complete Effluxa account.
@@ -200,11 +203,11 @@ export default async function SettingsPage() {
 
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
             <Link href="/privacy">
-              <button className="primary-button">Privacy Policy</button>
+              <button className="primary-button">{appT(locale, "settings.privacy")}</button>
             </Link>
 
             <Link href="/terms">
-              <button className="primary-button">Terms of Service</button>
+              <button className="primary-button">{appT(locale, "settings.terms")}</button>
             </Link>
           </div>
         </div>
