@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import { getUiLocale } from "@/lib/locale.server";
+import { TOOL_COPY } from "@/lib/i18n/tools";
 import PriceCreepCheckerClient from "./VendorPriceCreepCheckerClient";
 
 export const metadata: Metadata = {
@@ -18,17 +20,14 @@ export const metadata: Metadata = {
   },
 };
 
-const steps: Array<[string, string]> = [
-  ["Export two periods", "Use the same vendor and item wording in both exports, ideally one month or one quarter apart."],
-  ["Map three columns", "Vendor, item and price. If your export only has line totals, include a quantity column and the tool derives the unit price."],
-  ["Check each increase", "A price change can be a contract renewal, a scope change or an unnoticed increase. Confirm which before escalating."],
-];
 
 export default function Page() {
+  const locale = getUiLocale();
+  const copy = TOOL_COPY[locale].price;
   return (
     <main className="public-dark-page" style={{ background: "#0b1020", color: "#f8fafc", minHeight: "100vh" }}>
       <section style={{ maxWidth: "1060px", margin: "0 auto", padding: "32px 24px 60px" }}>
-        <PublicHeader />
+        <PublicHeader locale={locale} />
 
         <div style={{ maxWidth: "820px", marginTop: "52px" }}>
           <div
@@ -42,16 +41,15 @@ export default function Page() {
               border: "1px solid rgba(129,140,248,0.42)",
             }}
           >
-            Free tool · runs in your browser · nothing uploaded
+            {copy.badge}
           </div>
 
           <h1 className="landing-hero-title" style={{ marginTop: "22px", fontSize: "54px", lineHeight: 1.04, letterSpacing: "-2px", fontWeight: 950 }}>
-            Which vendor prices increased?
+            {copy.title}
           </h1>
 
           <p style={{ marginTop: "20px", fontSize: "19px", lineHeight: 1.65, color: "#cbd5e1" }}>
-            Upload an earlier and a later export. The tool matches vendor and item, compares unit prices and ranks the
-            increases by estimated impact. No account, no upload, no AI model reading your data.
+            {copy.lead}
           </p>
         </div>
 
@@ -62,7 +60,7 @@ export default function Page() {
         <div style={{ marginTop: "56px" }}>
           <h2 style={{ fontSize: "28px", fontWeight: 950 }}>How to read the result</h2>
           <div style={{ marginTop: "18px", display: "grid", gap: "16px", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
-            {steps.map(([title, body], index) => (
+            {copy.steps.map(([title, body], index) => (
               <div key={title} style={{ padding: "22px", borderRadius: "20px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.2)" }}>
                 <div style={{ fontWeight: 950, color: "#c7d2fe" }}>0{index + 1}</div>
                 <div style={{ fontWeight: 900, marginTop: "8px" }}>{title}</div>
@@ -82,7 +80,7 @@ export default function Page() {
         </div>
       </section>
 
-      <PublicFooter />
+      <PublicFooter locale={locale} />
     </main>
   );
 }
