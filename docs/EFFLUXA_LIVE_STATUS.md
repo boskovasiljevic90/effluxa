@@ -342,6 +342,16 @@ Talas 2: **39 pokušaja, 38 poslato, 1 hard bounce**. Ukupno **58/100** kontakti
 
 Topli lead: `enquiries@cfwaccountants.co.uk` otvorio je i kliknuo white-label stranicu više puta.
 
+## Partneri, lista B i lokalizacija (10.12.2026)
+
+- Poslato **15/20 partner mejlova** (5 ostalo: samo kontakt forme — BGF, Inflexion, Bishopsgate, BTG, Dext). Bishopsgate forma popunjena automatizacijom; ostale traže višekoračne forme.
+- **Druga lista leadova**: 100 novih UK firmi (40 fractional CFO, 40 računovodstvenih 11–50, 10 e-commerce, 10 construction bookkeeping), svi emailovi verifikovani, bez preklapanja sa prvom listom.
+- Zakazano: talas 3 (11.12. 09:00, preostalih 41 sa liste A), talas 4 (14.12. 09:00, 40 sa liste B), talas 5 (15.12. 09:00, 40), talas 6 (16.12. 09:00, 20).
+- Sender podržava `--csv`, pa liste mogu da se smenjuju bez izmena koda.
+- i18n skelet + **/de** i **/nl** landing stranice sa hreflang tagovima; cenovnik, limiti i white-label blok na nemačkom i holandskom.
+- **DATEV i FEC podrška** u parseru: nemački DATEV izvoz i francuski FEC se normalizuju u kanonski format pre determinističke analize (testirano na uzorcima).
+- ACCA direktorijum nije otvoren za scraping: rezultati se pune preko API-ja koji traži client id/secret. Zamena: istraživački agenti prave verifikovane liste (2 × 100 do sada).
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
