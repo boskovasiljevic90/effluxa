@@ -7,9 +7,12 @@ import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import AuthSignalPanel from "@/components/AuthSignalPanel";
 import { trackClientEvent } from "@/lib/clientAnalytics";
+import { useAppLocale } from "@/lib/i18n/useAppLocale";
+import { t as appT } from "@/lib/i18n";
 
 export default function LoginPage() {
   const router = useRouter();
+  const locale = useAppLocale();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -70,7 +73,7 @@ export default function LoginPage() {
         }}
       >
         <div className="auth-hero">
-          <AuthSignalPanel mode="login" />
+          <AuthSignalPanel mode="login" locale={locale} />
         </div>
 
         <div
@@ -99,11 +102,11 @@ export default function LoginPage() {
                 marginBottom: "10px",
               }}
             >
-              Welcome Back
+              {appT(locale, "auth.welcomeBack")}
             </div>
 
             <p className="gray" style={{ marginBottom: "30px" }}>
-              Login to continue using Effluxa AI.
+              {appT(locale, "auth.loginSubtitle")}
             </p>
 
             <form onSubmit={handleLogin}>
@@ -114,7 +117,7 @@ export default function LoginPage() {
                     fontSize: "14px",
                   }}
                 >
-                  Email
+                  {appT(locale, "auth.email")}
                 </div>
 
                 <input
@@ -141,7 +144,7 @@ export default function LoginPage() {
                     fontSize: "14px",
                   }}
                 >
-                  Password
+                  {appT(locale, "auth.password")}
                 </div>
 
                 <input
@@ -171,7 +174,7 @@ export default function LoginPage() {
                   fontSize: "16px",
                 }}
               >
-                {loading ? "Signing in..." : "Login to Effluxa"}
+                {loading ? appT(locale, "auth.signingIn") : appT(locale, "auth.loginButton")}
               </button>
             </form>
 
@@ -185,7 +188,7 @@ export default function LoginPage() {
                   fontWeight: 700,
                 }}
               >
-                Forgot password?
+                {appT(locale, "auth.forgot")}
               </div>
             </Link>
 
@@ -198,7 +201,7 @@ export default function LoginPage() {
                   cursor: "pointer",
                 }}
               >
-                ← Back to homepage
+                {appT(locale, "auth.backHome")}
               </div>
             </Link>
           </div>

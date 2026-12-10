@@ -1,5 +1,6 @@
 type AuthSignalPanelProps = {
   mode: "login" | "signup";
+  locale?: "en" | "de" | "nl";
 };
 
 const copy = {
@@ -17,8 +18,19 @@ const copy = {
   },
 } as const;
 
-export default function AuthSignalPanel({ mode }: AuthSignalPanelProps) {
-  const content = copy[mode];
+const localized = {
+  de: {
+    login: { eyebrow: "WILLKOMMEN ZURÜCK // SIGNALE ONLINE", title: "Sehen Sie, wohin das Geld fließt.", description: "Zurück zu einem klareren Blick auf Ihre Finanzen — mit schnellen, erklärbaren KI-Prüfungen." },
+    signup: { eyebrow: "KOSTENLOS STARTEN // ERSTES SIGNAL IN MINUTEN", title: "Aus Finanzrauschen wird klare Entscheidung.", description: "Laden Sie eine Finanzdatei hoch und Effluxa zeigt Muster, Leckagen und Chancen, die Aufmerksamkeit verdienen." },
+  },
+  nl: {
+    login: { eyebrow: "WELKOM TERUG // SIGNALEN ONLINE", title: "Zie waar het geld naartoe gaat.", description: "Terug naar een helderder beeld van uw financiën met snelle, uitlegbare AI-controles." },
+    signup: { eyebrow: "GRATIS STARTEN // EERSTE SIGNAAL BINNEN MINUTEN", title: "Van financiële ruis naar duidelijke actie.", description: "Upload een financieel bestand en Effluxa toont patronen, lekken en kansen die aandacht verdienen." },
+  },
+} as const;
+
+export default function AuthSignalPanel({ mode, locale = "en" }: AuthSignalPanelProps) {
+  const content = locale === "en" ? copy[mode] : localized[locale][mode];
 
   return (
     <section className={`auth-signal auth-signal-${mode}`} aria-labelledby="auth-signal-title">

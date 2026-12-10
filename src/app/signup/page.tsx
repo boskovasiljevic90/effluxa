@@ -6,6 +6,8 @@ import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import AuthSignalPanel from "@/components/AuthSignalPanel";
 import { trackClientEvent } from "@/lib/clientAnalytics";
+import { useAppLocale } from "@/lib/i18n/useAppLocale";
+import { t as appT } from "@/lib/i18n";
 import { normalizeReferralCode } from "@/lib/referrals";
 import type { SubscriptionPlan } from "@/components/subscription/SubscriptionButton";
 
@@ -24,6 +26,7 @@ const subscriptionPlanLabels: Record<SubscriptionPlan, string> = {
 };
 
 export default function SignupPage() {
+  const locale = useAppLocale();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -115,7 +118,7 @@ export default function SignupPage() {
         }}
       >
         <div className="auth-hero">
-          <AuthSignalPanel mode="signup" />
+          <AuthSignalPanel mode="signup" locale={locale} />
         </div>
 
         <div
@@ -138,11 +141,11 @@ export default function SignupPage() {
                 marginBottom: "10px",
               }}
             >
-              Create Account
+              {appT(locale, "auth.createAccount")}
             </div>
 
             <p className="gray" style={{ marginBottom: "30px" }}>
-              Start free. Unlock full audits only when you need them.
+              {appT(locale, "auth.signupSubtitle")}
             </p>
 
             {selectedPlan && (
@@ -250,11 +253,11 @@ export default function SignupPage() {
                 <span>
                   I agree to Effluxa&apos;s{" "}
                   <Link href="/terms" style={{ color: "#60a5fa" }}>
-                    Terms of Service
+                    {appT(locale, "auth.terms")}
                   </Link>{" "}
                   and{" "}
                   <Link href="/privacy" style={{ color: "#60a5fa" }}>
-                    Privacy Policy
+                    {appT(locale, "auth.privacy")}
                   </Link>
                   .
                 </span>
@@ -269,7 +272,7 @@ export default function SignupPage() {
                     lineHeight: 1.5,
                   }}
                 >
-                  Please accept the Terms of Service and Privacy Policy to create your account.
+                  {appT(locale, "auth.acceptError")}
                 </p>
               )}
 
@@ -297,7 +300,7 @@ export default function SignupPage() {
                   opacity: loading || !termsAccepted ? 0.6 : 1,
                 }}
               >
-                Already have an account? Login
+                {appT(locale, "auth.haveAccount")}
               </div>
             </Link>
           </div>

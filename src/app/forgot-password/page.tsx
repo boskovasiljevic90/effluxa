@@ -1,11 +1,15 @@
 "use client";
 
+import { useAppLocale } from "@/lib/i18n/useAppLocale";
+import { t as appT } from "@/lib/i18n";
+
 import { useState } from "react";
 import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 
 export default function ForgotPasswordPage() {
+  const locale = useAppLocale();
   const [email, setEmail] = useState("");
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -41,11 +45,11 @@ export default function ForgotPasswordPage() {
 
       <main style={{ maxWidth: "520px", margin: "0 auto", padding: "80px 24px" }}>
         <h1 style={{ fontSize: "42px", fontWeight: 900 }}>
-          Reset Password
+          {appT(locale, "auth.resetTitle")}
         </h1>
 
         <p style={{ marginTop: "14px", color: "#475569", lineHeight: 1.7 }}>
-          Enter your email address to receive a password reset link.
+          {appT(locale, "auth.resetSubtitle")}
         </p>
 
         <form
@@ -108,7 +112,7 @@ export default function ForgotPasswordPage() {
               <strong>✅ Password reset email sent.</strong>
 
               <div style={{ marginTop: "8px" }}>
-                Please check your inbox and spam folder.
+                {appT(locale, "auth.checkInbox")}
               </div>
             </div>
           )}
@@ -122,7 +126,7 @@ export default function ForgotPasswordPage() {
               fontWeight: 800,
             }}
           >
-            Back to login
+            {appT(locale, "auth.backToLogin")}
           </div>
         </Link>
       </main>
