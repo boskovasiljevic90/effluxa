@@ -58,7 +58,7 @@ export default function Page() {
         </div>
 
         <div style={{ marginTop: "56px" }}>
-          <h2 style={{ fontSize: "28px", fontWeight: 950 }}>How to read the result</h2>
+          <h2 style={{ fontSize: "28px", fontWeight: 950 }}>{locale === "de" ? "So prüfen Sie das Ergebnis" : locale === "nl" ? "Zo beoordeelt u het resultaat" : "How to read the result"}</h2>
           <div style={{ marginTop: "18px", display: "grid", gap: "16px", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
             {copy.steps.map(([title, body], index) => (
               <div key={title} style={{ padding: "22px", borderRadius: "20px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.2)" }}>
@@ -74,9 +74,7 @@ export default function Page() {
           <Link href="/resources/vendor-price-creep-audit" className="instant-ghost">
             Read the vendor price-creep checklist
           </Link>
-          <Link href="/instant" className="instant-ghost">
-            Run an AI screen on the whole file
-          </Link>
+          <Link href="/instant" className="instant-ghost">{locale === "de" ? "KI-Prüfung für die ganze Datei starten" : locale === "nl" ? "AI-controle op het hele bestand starten" : "Run an AI screen on the whole file"}</Link>
         </div>
       </section>
 

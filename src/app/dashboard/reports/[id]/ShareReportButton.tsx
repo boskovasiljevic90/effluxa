@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function ShareReportButton({ reportId, label = "Share report" }: { reportId: string; label?: string }) {
+export default function ShareReportButton({ reportId, label = "Share report", generateLabel = "Generate Share Link" }: { reportId: string; label?: string; generateLabel?: string }) {
   const [shareUrl, setShareUrl] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -37,7 +37,7 @@ export default function ShareReportButton({ reportId, label = "Share report" }: 
         disabled={loading}
         className="primary-button"
       >
-        {loading ? "Creating..." : "Generate Share Link"}
+        {loading ? "Creating..." : generateLabel}
       </button>
 
       {shareUrl && (

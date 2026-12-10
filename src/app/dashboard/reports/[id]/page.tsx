@@ -392,7 +392,7 @@ export default async function ReportPage({ params }: Props) {
             <div className="audit-section-kicker">{appT(locale, "report.quantifiedMap")}</div>
             <h2>{appT(locale, "report.whatRulesQuantified")}</h2>
             <p className="gray" style={{ marginTop: "10px", lineHeight: 1.7 }}>
-              These figures are exposures and review signals. They are not confirmed loss or realised savings.
+              {appT(locale, "report.exposureNote")}
             </p>
             <div
               style={{
@@ -819,7 +819,7 @@ export default async function ReportPage({ params }: Props) {
               <h2>{appT(locale, "report.savingsTitle")}</h2>
               <p className="savings-value">€{estimatedSavings.toLocaleString()}</p>
               <p style={{ marginTop: "12px", color: "#166534", lineHeight: 1.7 }}>
-                Use this as a prioritisation signal, then validate the underlying transactions before taking action.
+                {appT(locale, "report.validateNote")}
               </p>
             </div>
 
@@ -844,7 +844,7 @@ export default async function ReportPage({ params }: Props) {
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>Anomalies & Duplicate Payment Risks</h2>
+              <h2>{appT(locale, "report.anomaliesTitle")}</h2>
               <ul style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {anomalies.map((item, index) => (
                   <li key={`a-${index}`}>
@@ -915,7 +915,7 @@ export default async function ReportPage({ params }: Props) {
                 </button>
               </a>
 
-              <ShareReportButton reportId={report.id} label={appT(locale, "report.share")} />
+              <ShareReportButton reportId={report.id} label={appT(locale, "report.share")} generateLabel={appT(locale, "report.generateShare")} />
             </div>
 
             {nextAuditHref && (

@@ -65,8 +65,8 @@ export default function PublicFooter({ locale = "en" }: { locale?: keyof typeof 
             </svg>
           </span>
           <span className="public-footer-linkedin-copy">
-            <strong>Follow Effluxa on LinkedIn</strong>
-            <span>Product news, financial insights and practical guidance.</span>
+            <strong>{copy.follow}</strong>
+            <span>{copy.socialNote}</span>
           </span>
           <span className="public-footer-linkedin-arrow" aria-hidden="true">↗</span>
         </a>

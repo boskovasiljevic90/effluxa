@@ -210,9 +210,7 @@ export default function DuplicateInvoiceFinderClient({ locale = "en" }: { locale
           <div className="instant-drop-body">
             <div className="instant-drop-icon" aria-hidden="true">↑</div>
             <p style={{ fontSize: "22px", fontWeight: 900 }}>{ui.dropDuplicate}</p>
-            <p style={{ color: "#94a3b8", marginTop: "8px", lineHeight: 1.6 }}>
-              Runs entirely in your browser. The file is not uploaded, not stored and not sent to an AI model.
-            </p>
+            <p style={{ color: "#94a3b8", marginTop: "8px", lineHeight: 1.6 }}>{ui.duplicateNote}</p>
             <div className="instant-drop-cta">{ui.chooseCsv}</div>
             <p style={{ color: "#64748b", marginTop: "14px", fontSize: "13px" }}>
               {ui.needsColumns}

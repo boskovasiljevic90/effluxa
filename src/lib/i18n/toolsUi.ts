@@ -41,6 +41,7 @@ const EN = {
   overlappingTools: "Overlapping tools",
   reviewableOverlap: "Reviewable overlap",
   overlapCsvError: "The CSV could not be read. Try exporting it as UTF-8 CSV.",
+  duplicateNote: "Runs entirely in your browser. The file is not uploaded, not stored and not sent to an AI model.",
 };
 
 const DE: typeof EN = {
@@ -84,6 +85,7 @@ const DE: typeof EN = {
   overlappingTools: "Überlappende Tools",
   reviewableOverlap: "Prüfbare Überlappung",
   overlapCsvError: "Die CSV konnte nicht gelesen werden. Exportieren Sie sie als UTF-8-CSV.",
+  duplicateNote: "Läuft vollständig im Browser. Die Datei wird nicht hochgeladen, nicht gespeichert und nicht an ein KI-Modell gesendet.",
 };
 
 const NL: typeof EN = {
@@ -127,6 +129,7 @@ const NL: typeof EN = {
   overlappingTools: "Overlappende tools",
   reviewableOverlap: "Beoordeelbare overlap",
   overlapCsvError: "Het CSV-bestand kon niet worden gelezen. Exporteer het als UTF-8 CSV.",
+  duplicateNote: "Werkt volledig in de browser. Het bestand wordt niet geüpload, niet opgeslagen en niet naar een AI-model gestuurd.",
 };
 
 export function toolUi(locale: AppLocale) {

@@ -232,7 +232,7 @@ export default async function ReportsPage({
 
       <section className="dash-card">
         <div className="dash-card-head">
-          <h2 className="dash-card-title">All reports</h2>
+          <h2 className="dash-card-title">{appT(locale, "reports.allReports")}</h2>
           <span className="dash-meta">{appT(locale, "reports.total", { count: String(reports.length) })}</span>
         </div>
 

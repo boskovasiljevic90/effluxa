@@ -22,16 +22,16 @@ async function getUser() {
   }
 }
 
-function notificationLabel(type: string, metadata: any) {
-  if (type === "upload_created") return `${metadata?.uploadedBy || "A workspace user"} uploaded ${metadata?.fileName || "a financial document"}`;
-  if (type === "report_unlocked") return "Audit report unlocked";
-  if (type === "checkout_created") return "Checkout started";
-  if (type === "business_subscription_activated") return "Business subscription activated";
-  if (type === "business_subscription_cancelled") return "Business subscription cancelled";
-  if (type === "business_subscription_payment_failed") return "Business subscription payment failed";
-  if (type === "monthly_executive_summary_sent") return "Monthly executive summary sent";
-  if (type === "first_audit_reminder_sent") return "First audit reminder sent";
-  if (type === "team_invite_sent") return "Team invite sent";
+function notificationLabel(type: string, metadata: any, t: (key: string) => string) {
+  if (type === "upload_created") return `${metadata?.uploadedBy || t("notif.uploadedBy")} ${metadata?.fileName || t("notif.financialDoc")}`;
+  if (type === "report_unlocked") return t("notif.reportUnlocked");
+  if (type === "checkout_created") return t("notif.checkout");
+  if (type === "business_subscription_activated") return t("notif.businessActive");
+  if (type === "business_subscription_cancelled") return t("notif.businessCancelled");
+  if (type === "business_subscription_payment_failed") return t("notif.paymentFailed");
+  if (type === "monthly_executive_summary_sent") return t("notif.monthlySent");
+  if (type === "first_audit_reminder_sent") return t("notif.firstReminder");
+  if (type === "team_invite_sent") return t("notif.teamInvite");
   return type.replaceAll("_", " ");
 }
 
@@ -69,7 +69,7 @@ export default async function NotificationsPage() {
           </p>
         </div>
 
-        <MarkNotificationsReadButton />
+        <MarkNotificationsReadButton label={appT(locale, "notif.markAll")} />
       </div>
 
       <div className="card">
@@ -92,7 +92,7 @@ export default async function NotificationsPage() {
                   }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", gap: "14px", flexWrap: "wrap" }}>
-                    <strong>{notificationLabel(event.type, metadata)}</strong>
+                    <strong>{notificationLabel(event.type, metadata, (key) => appT(locale, key))}</strong>
                     {unread && <span style={{ color: "#60a5fa", fontWeight: 900 }}>NEW</span>}
                   </div>
 

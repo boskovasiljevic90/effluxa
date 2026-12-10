@@ -59,7 +59,7 @@ export default function Page() {
         </div>
 
         <div style={{ marginTop: "60px" }}>
-          <h2 style={{ fontSize: "30px", fontWeight: 950 }}>How to review the result</h2>
+          <h2 style={{ fontSize: "30px", fontWeight: 950 }}>{locale === "de" ? "So prüfen Sie das Ergebnis" : locale === "nl" ? "Zo beoordeelt u het resultaat" : "How to review the result"}</h2>
           <div style={{ marginTop: "20px", display: "grid", gap: "16px", gridTemplateColumns: "repeat(auto-fit,minmax(240px,1fr))" }}>
             {copy.steps.map(([title, body], index) => (
               <div key={title} style={{ padding: "22px", borderRadius: "20px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.2)" }}>
@@ -72,9 +72,7 @@ export default function Page() {
         </div>
 
         <div style={{ marginTop: "44px", display: "flex", gap: "14px", flexWrap: "wrap" }}>
-          <Link href="/resources/duplicate-invoice-audit" className="instant-ghost">
-            Read the full duplicate-invoice checklist
-          </Link>
+          <Link href="/resources/duplicate-invoice-audit" className="instant-ghost">{locale === "de" ? "Vollständige Checkliste für doppelte Rechnungen lesen" : locale === "nl" ? "Volledige checklist dubbele facturen lezen" : "Read the full duplicate-invoice checklist"}</Link>
           <Link href="/instant" className="instant-ghost">
             Run an AI screen on the whole file
           </Link>

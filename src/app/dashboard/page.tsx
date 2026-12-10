@@ -184,7 +184,7 @@ export default async function DashboardPage({
 
   const onboardingSteps = [
     {
-      label: "Upload first financial document",
+      label: appT(appLocale, "dash.onboardUpload"),
       done: totalAudits > 0,
       href: "/dashboard/upload",
     },
@@ -381,7 +381,7 @@ export default async function DashboardPage({
           <div className="dash-metric-value">
             {totalEstimatedSavings > 0 ? eur(Math.round(totalEstimatedSavings)) : "—"}
           </div>
-          <div className="dash-metric-hint">Review estimates, not recovered cash</div>
+          <div className="dash-metric-hint">{appT(appLocale, "dash.reviewHint")}</div>
         </div>
         <div className="dash-metric">
           <div className="dash-metric-label">{appT(appLocale, "dash.planUsage")}</div>
@@ -549,7 +549,7 @@ export default async function DashboardPage({
               <h2 className="dash-card-title">{appT(appLocale, "dash.newAudit")}</h2>
             </div>
             <p className="dash-upgrade-note" style={{ marginTop: 0 }}>
-              Upload an invoice batch, statement, CSV or Excel export. Every finding carries source evidence.
+              {appT(appLocale, "dash.uploadCardBody")}
             </p>
             <div style={{ marginTop: "14px" }}>
               <Link

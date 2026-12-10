@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function MarkNotificationsReadButton() {
+export default function MarkNotificationsReadButton({ label = "Mark All As Read" }: { label?: string }) {
   const [loading, setLoading] = useState(false);
 
   async function markRead() {
@@ -23,7 +23,7 @@ export default function MarkNotificationsReadButton() {
 
   return (
     <button onClick={markRead} disabled={loading} className="primary-button">
-      {loading ? "Saving..." : "Mark All As Read"}
+      {loading ? "Saving..." : label}
     </button>
   );
 }
