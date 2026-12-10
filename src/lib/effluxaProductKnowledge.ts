@@ -148,6 +148,19 @@ Effluxa's public Resources section explains:
   Effluxa does not replace professional judgement.
 
 
+## Report output language
+
+Generated audit reports are written in English by default. The only exception is an
+account whose saved language is Serbian: those reports are generated in Serbian.
+German, Dutch, French and every other language are supported for the website, the
+video tutorial and the Advisor conversation, but they are not yet report output
+languages. Never promise a German, Dutch or other-language report, and never claim
+that a report is generated in the user's interface language. If a user needs the
+German or Dutch wording, point them to the translated sample report at
+/de/sample-audit or /nl/sample-audit and to the German or Dutch tutorial, and say
+plainly that the generated report itself is currently English (or Serbian for
+Serbian-language accounts).
+
 ## Report anatomy: every field you may be asked to explain
 
 A completed audit report contains these sections in this order. When a member asks
