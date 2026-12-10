@@ -77,11 +77,12 @@ export default function WhiteLabelPage() {
                 No account, no card, no call. Tell us your firm and the client file you want tested; we reply with a secure
                 upload link and return the review under your firm name, usually the same working day.
               </p>
-              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
+              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px", alignItems: "center" }}>
                 <Link href="/contact?source=partner_pilot" className="primary-button" style={{ display: "inline-flex", padding: "14px 20px" }}>
                   Request a free sample review
                 </Link>
                 <Link href="/partners/apply" className="instant-ghost">Create a partner workspace</Link>
+                <a href="https://www.effluxa.com/share/e9e60440d79f4cb8ad2b2ca4" className="instant-ghost">See a sample white-label client report</a>
               </div>
             </div>
             <ul style={{ color: "#cbd5e1", lineHeight: 1.9, paddingLeft: "20px", fontSize: "14.5px" }}>
