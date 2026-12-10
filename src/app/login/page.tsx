@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import AuthSignalPanel from "@/components/AuthSignalPanel";
 import { trackClientEvent } from "@/lib/clientAnalytics";
 
 export default function LoginPage() {
@@ -68,78 +69,8 @@ export default function LoginPage() {
           gridTemplateColumns: "1fr 520px",
         }}
       >
-        <div
-          className="auth-hero"
-          style={{
-            padding: "80px",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-          }}
-        >
-          <div
-            className="auth-title"
-            style={{
-              fontSize: "64px",
-              lineHeight: 1.05,
-              fontWeight: 800,
-              maxWidth: "700px",
-            }}
-          >
-            AI Financial Intelligence For Modern Businesses
-          </div>
-
-          <p
-            className="gray"
-            style={{
-              fontSize: "22px",
-              lineHeight: 1.7,
-              marginTop: "30px",
-              maxWidth: "720px",
-            }}
-          >
-            Detect financial leakage, optimize operational spending,
-            and uncover hidden savings opportunities using AI-powered audits.
-          </p>
-
-          <div
-            style={{
-              display: "flex",
-              gap: "18px",
-              marginTop: "40px",
-              flexWrap: "wrap",
-            }}
-          >
-            <div
-              style={{
-                padding: "12px 18px",
-                borderRadius: "999px",
-                background: "rgba(255,255,255,0.08)",
-              }}
-            >
-              AI Financial Audits
-            </div>
-
-            <div
-              style={{
-                padding: "12px 18px",
-                borderRadius: "999px",
-                background: "rgba(255,255,255,0.08)",
-              }}
-            >
-              Leakage Detection
-            </div>
-
-            <div
-              style={{
-                padding: "12px 18px",
-                borderRadius: "999px",
-                background: "rgba(255,255,255,0.08)",
-              }}
-            >
-              Executive Reports
-            </div>
-          </div>
+        <div className="auth-hero">
+          <AuthSignalPanel mode="login" />
         </div>
 
         <div

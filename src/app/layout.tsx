@@ -4,6 +4,7 @@ import AnalyticsScripts from "@/components/analytics/AnalyticsScripts";
 import CookieConsent from "@/components/analytics/CookieConsent";
 import ReferralCapture from "@/components/ReferralCapture";
 import AcquisitionCapture from "@/components/AcquisitionCapture";
+import EffluxaAdvisor from "@/components/EffluxaAdvisorGlobal";
 
 export const metadata: Metadata = {
   title: "Effluxa — AI Financial Leak Audit",
@@ -45,6 +46,7 @@ export default function RootLayout({
         <ReferralCapture />
         <AcquisitionCapture />
         {children}
+        <EffluxaAdvisor />
         <CookieConsent />
       </body>
     </html>

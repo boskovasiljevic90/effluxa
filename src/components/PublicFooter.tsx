@@ -74,6 +74,7 @@ export default function PublicFooter({ locale = "en" }: { locale?: keyof typeof 
 
       <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
         <Link href="/partners/white-label">{copy.whiteLabel}</Link>
+        <Link href="/how-it-works">Video tutorial</Link>
         <Link href="/tools">{copy.tools}</Link>
         <Link href="/tools/duplicate-invoice-finder">{copy.duplicate}</Link>
         <Link href="/tools/vendor-price-creep-checker">{copy.priceCreep}</Link>

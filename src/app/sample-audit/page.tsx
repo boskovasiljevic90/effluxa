@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 export default function SampleAuditPage() {
   return (
-    <main style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a" }}>
+    <main className="public-dark-page" style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a" }}>
       <section style={{ maxWidth: "1100px", margin: "0 auto", padding: "32px 24px 90px" }}>
         <PublicHeader />
 

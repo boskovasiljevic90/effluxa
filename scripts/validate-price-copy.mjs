@@ -25,7 +25,9 @@ const SCOPE = [
 ];
 
 // Non-price amounts that are allowed to appear in UI copy.
-const EXTRA_ALLOWED = new Set([0, 199, 18.7]); // free tier, partner wholesale, illustrative sample
+// Partner credit packs from src/lib/partner.ts (PARTNER_PACKS): 5/10/25 reviews
+// at €395/€750/€1,750, i.e. about €79/€75/€70 per review.
+const EXTRA_ALLOWED = new Set([0, 199, 18.7, 395, 750, 1750, 79, 75, 70]);
 
 const displaySource = readFileSync(join(ROOT, "src/lib/pricingDisplay.ts"), "utf8");
 const allowed = new Set(EXTRA_ALLOWED);

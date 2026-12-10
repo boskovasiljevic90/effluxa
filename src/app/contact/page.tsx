@@ -84,7 +84,7 @@ export default function ContactPage() {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a" }}>
+    <div className="public-dark-page" style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a" }}>
       <PublicHeader />
 
       <main style={{ maxWidth: "1100px", margin: "0 auto", padding: "80px 24px" }}>

@@ -28,7 +28,7 @@ export default async function PublicClientSharePage({
 
   if (!client) {
     return (
-      <main style={{ minHeight: "100vh", padding: "48px", background: "#f8fafc", color: "#0f172a" }}>
+      <main className="public-dark-page" style={{ minHeight: "100vh", padding: "48px", background: "#f8fafc", color: "#0f172a" }}>
         <h1>Client portfolio not found.</h1>
       </main>
     );
@@ -53,7 +53,7 @@ export default async function PublicClientSharePage({
   const highestRisk = leakageScores.length > 0 ? Math.max(...leakageScores) : 0;
 
   return (
-    <main style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a", padding: "48px 24px" }}>
+    <main className="public-dark-page" style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a", padding: "48px 24px" }}>
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <div style={{ marginBottom: "28px" }}>
           <div style={{ fontWeight: 900, fontSize: "24px" }}>

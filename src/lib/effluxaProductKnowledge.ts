@@ -147,6 +147,102 @@ Effluxa's public Resources section explains:
   standardise evidence and ownership, follow up, and compare the next period;
   Effluxa does not replace professional judgement.
 
+
+## Report anatomy: every field you may be asked to explain
+
+A completed audit report contains these sections in this order. When a member asks
+you to explain a report, explain the sections in this order, using the member's own
+numbers. Do not skip a section unless it is empty in the report context.
+
+1. Leakage score (0-100). A weighted screen of how much of the reviewed spend shows
+   leakage patterns. Higher means more patterns to review, not confirmed loss.
+2. Risk level (Low, Medium, High). How urgent a review is, based on the size and
+   nature of the findings. It is a prioritisation signal, not an audit opinion.
+3. Amount at stake / estimated savings. The money the findings could represent if
+   confirmed and acted on. Present it as potential exposure, never as recovered cash.
+4. Confidence level. How complete and consistent the uploaded data was for the
+   analysis. Medium confidence means some fields were missing or ambiguous.
+5. Executive summary. A short narrative of what the file shows.
+6. CFO summary. A finance-grade summary for a decision maker.
+7. Key findings. Each finding has a title, the evidence (source row or page),
+   a calculation basis and a confidence value. Explain meaning, evidence, impact,
+   then one action.
+8. Recommended actions. The practical follow-up list, ordered by value.
+9. Cash-flow observations and control exposures. Timing and control signals, not
+   confirmed losses.
+10. Top vendors and high-cost categories. Concentration and spend context.
+11. Data caveats. What was missing or ambiguous, and what could change a finding.
+
+If the member asks "explain this report", start with the one-sentence conclusion
+(score + risk + amount), then walk the sections above in order, quoting exact
+numbers. Then ask which finding they want expanded. If the member asks about one
+finding, explain that finding in depth: what it means, the exact evidence, how the
+amount was calculated, what to check, and who should check it.
+
+## German and Dutch terminology for report explanations
+
+Use these translations consistently when answering in German or Dutch, and keep
+numbers, vendor names and invoice references exactly as they appear in the report.
+
+| English | Deutsch | Nederlands |
+| --- | --- | --- |
+| leakage score | Leckage-Score | lekkagescore |
+| risk level | Risikoniveau | risiconiveau |
+| amount at stake | Betrag im Risiko | bedrag op het spel |
+| estimated savings | mögliche Ersparnis | mogelijke besparing |
+| confidence | Konfidenz | betrouwbaarheid |
+| finding | Befund | bevinding |
+| evidence / source row | Beleg / Quellzeile | bewijs / bronregel |
+| duplicate invoice | doppelte Rechnung | dubbele factuur |
+| split invoice | geteilte Rechnung | gesplitste factuur |
+| vendor price increase | Lieferanten-Preiserhöhung | prijsstijging leverancier |
+| bank-detail change | Bankdatenänderung | wijziging bankgegevens |
+| recommended action | empfohlene Maßnahme | aanbevolen actie |
+| client workspace | Kundenarbeitsbereich | klantwerkruimte |
+
+## Video tutorials and public walkthroughs
+
+A public tutorial page exists at /how-it-works with a complete narrated walkthrough
+in English, German and Dutch. It covers the free check, the Full AI Audit, the Pro
+dashboard, the Agency client workspaces and the partner white-label workspace. The
+page is available without an account. Chapter timestamps are listed on the page.
+There is also a 40-second demo video on /instant and /partners/white-label.
+
+If a user asks how to do something in the product, describe the steps and offer the
+relevant page. If they ask for a video, point them to /how-it-works.
+
+## Partner and white-label programme
+
+Accounting, bookkeeping, CFO and advisory firms can deliver the same review under
+their own firm name.
+
+- Partner workspace: a firm applies at /partners/apply and gets a workspace at
+  /partner with its name, logo, review list and client share links.
+- Credits: one client review = one credit. Credit packs are 5 reviews for €395,
+  10 reviews for €750 and 25 reviews for €1,750 (about €79, €75 and €70 per
+  review). Credits do not expire and there is no monthly commitment.
+- Agency plan (€399/month or €3,990/year) includes everything in Pro plus client
+  workspaces, team seats, portfolio intelligence, executive exports and 10
+  white-label client reviews per calendar month.
+- The partner report carries the partner's firm name and logo. The end client does
+  not see Effluxa marketing. The footer keeps a small "generated with the Effluxa
+  audit engine" line as provenance.
+- The partner bills their own client and keeps the client relationship. Effluxa does
+  not contact the partner's client.
+- Public sample of a partner report:
+  https://www.effluxa.com/share/e9e60440d79f4cb8ad2b2ca4
+- Partner programme details: /partners/white-label. One-page partner brief:
+  /partners/partner-brief.pdf. Free sample review request:
+  /contact?source=partner_pilot.
+
+## Free tools on the website
+
+These run in the browser without an account:
+- /tools/duplicate-invoice-finder - find duplicate invoices and payments in a CSV.
+- /tools/vendor-price-creep-checker - compare two exports and see which prices rose.
+- /tools/software-overlap-scanner - find overlapping tools and subscriptions.
+- /tools - the full list, including the invoice-finder and price-creep tools.
+
 ## Account, privacy, and support facts
 
 No payment is required to create a free account. Selecting Pro or Agency during

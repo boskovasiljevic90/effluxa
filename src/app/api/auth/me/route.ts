@@ -27,6 +27,7 @@ export async function GET(req: NextRequest) {
         id: true,
         email: true,
         role: true,
+        preferredLanguage: true,
         weeklyUploadCount: true,
         createdAt: true,
       },

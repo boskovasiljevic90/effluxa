@@ -53,3 +53,6 @@ production-qa-reports/
 
 # Outreach credentials
 .env.outreach
+
+# Mailbox credentials for reply monitoring
+.env.mail

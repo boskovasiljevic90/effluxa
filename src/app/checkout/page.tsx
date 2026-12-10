@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import EffluxaBrand from "@/components/EffluxaBrand";
 
 type PaddleCheckoutEvent = {
   name?: string;
@@ -111,7 +112,7 @@ export default function CheckoutPage() {
   }, [error]);
 
   return (
-    <main style={{ minHeight: "100vh", padding: "48px 24px", background: "#f8fafc" }}>
+    <main className="public-dark-page" style={{ minHeight: "100vh", padding: "48px 24px", background: "#f8fafc" }}>
       <Script
         src="https://cdn.paddle.com/paddle/v2/paddle.js"
         strategy="afterInteractive"
@@ -120,7 +121,7 @@ export default function CheckoutPage() {
       />
 
       <div style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center" }}>
-        <img src="/brand/effluxa-wordmark-light.svg" alt="Effluxa" style={{ width: "170px", height: "auto", margin: "0 auto 18px" }} />
+        <EffluxaBrand className="checkout-brand" />
         <p style={{ color: "#2563eb", fontWeight: 700 }}>Secure checkout</p>
         <h1 style={{ fontSize: "40px", margin: "16px 0" }}>Complete your payment</h1>
         <p style={{ color: "#475569", lineHeight: 1.7 }}>

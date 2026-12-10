@@ -4980,3 +4980,11 @@ select {
   font-size: 13.5px;
   font-weight: 800;
 }
+
+/* Tutorial chapter buttons: neutral, not the site's primary gradient */
+button.tutorial-chapter,
+button.tutorial-chapter:hover {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #e2e8f0 !important;
+  box-shadow: none !important;
+}

@@ -28,7 +28,9 @@ export default function PartnerAccessForm() {
       setReferralUrl(action === "grant" ? data.referralUrl || "" : "");
       setMessage(
         action === "grant"
-          ? "Agency partner access granted for 365 days."
+          ? data.permanent
+            ? "Permanent free Agency access is active for the Effluxa support account."
+            : "Agency partner access granted for 365 days."
           : "Agency partner access revoked."
       );
     } catch {
@@ -42,7 +44,7 @@ export default function PartnerAccessForm() {
     <div className="card" style={{ marginTop: "40px" }}>
       <div className="card-title">Complimentary Agency Partner Access</div>
       <p className="gray" style={{ marginTop: "10px", lineHeight: 1.7 }}>
-        Grant or revoke 365-day Agency access without creating a Paddle charge.
+        Grant or revoke 365-day Agency access without creating a Paddle charge. The Effluxa support account is protected as permanent free Agency access.
       </p>
 
       <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "18px" }}>
