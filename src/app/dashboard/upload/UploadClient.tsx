@@ -213,7 +213,7 @@ export default function UploadClient({
         </div>
         <div className="dash-head-actions">
           <Link href="/dashboard/reports" className="dash-btn dash-btn-ghost">
-            View reports
+            {appT(locale, "upload.viewReports")}
           </Link>
         </div>
       </div>
@@ -294,7 +294,7 @@ export default function UploadClient({
             </button>
 
             <p className="dash-meta" style={{ marginTop: "10px" }}>
-              The audit runs in the background. You can leave this page.
+              {appT(locale, "upload.backgroundNote")}
             </p>
           </div>
         </div>

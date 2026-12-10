@@ -214,9 +214,6 @@ const EN: Dict = {
   "settings.billingHelp": "Update payment method, view invoices, or manage your subscription.",
   "settings.manageBilling": "Manage Billing",
   "settings.prefsHelp": "Choose which automated Effluxa emails you want to receive.",
-  "settings.prefsMonthly": "Monthly executive summaries",
-  "settings.prefsReminders": "Audit reminders",
-  "settings.prefsUpdates": "Product updates",
   "settings.savePrefs": "Save Email Preferences",
   "settings.passwordHelp": "Update your account password securely.",
   "notif.subtitle": "Recent workspace activity, automation events, and account updates.",
@@ -252,6 +249,23 @@ const EN: Dict = {
   "dash.clientFile": "Client file",
   "dash.unlocked": "Unlocked",
   "dash.previewLabel": "Preview",
+
+  "share.file": "File",
+  "share.confidence": "Confidence",
+  "share.ctaTitle": "Want the same check on your own files?",
+  "share.ctaBody": "Upload one PDF, CSV or Excel file and get a ranked, evidence-backed preview in about a minute. No account is needed for the first check.",
+  "share.ctaPrimary": "Run a free check",
+  "share.ctaClients": "Do this for clients",
+  "settings.planUsage": "{plan} Usage",
+  "settings.openBilling": "Manage Billing",
+  "settings.opening": "Opening...",
+  "settings.prefsMonthly": "Monthly executive summaries",
+  "settings.prefsReminders": "Audit reminders",
+  "settings.prefsUpdates": "Product updates",
+  "settings.save": "Save Email Preferences",
+  "upload.viewReports": "View reports",
+  "upload.backgroundNote": "The audit runs in the background. You can leave this page.",
+  "reports.searchPlaceholder": "Search reports by file name",
 
 };
 
@@ -437,9 +451,6 @@ const DE: Dict = {
   "settings.billingHelp": "Zahlungsmethode ändern, Rechnungen ansehen oder Abo verwalten.",
   "settings.manageBilling": "Abrechnung verwalten",
   "settings.prefsHelp": "Wählen Sie, welche automatischen Effluxa-E-Mails Sie erhalten.",
-  "settings.prefsMonthly": "Monatliche Zusammenfassungen",
-  "settings.prefsReminders": "Prüfungserinnerungen",
-  "settings.prefsUpdates": "Produkt-Updates",
   "settings.savePrefs": "E-Mail-Einstellungen speichern",
   "settings.passwordHelp": "Passwort des Kontos sicher ändern.",
   "notif.subtitle": "Aktuelle Aktivitäten im Arbeitsbereich, Automatisierungen und Kontoänderungen.",
@@ -475,6 +486,23 @@ const DE: Dict = {
   "dash.clientFile": "Mandantendatei",
   "dash.unlocked": "Freigeschaltet",
   "dash.previewLabel": "Vorschau",
+
+  "share.file": "Datei",
+  "share.confidence": "Konfidenz",
+  "share.ctaTitle": "Dieselbe Prüfung für Ihre eigenen Dateien?",
+  "share.ctaBody": "Laden Sie eine PDF-, CSV- oder Excel-Datei hoch und erhalten Sie in etwa einer Minute eine belegte Vorschau. Für die erste Prüfung ist kein Konto nötig.",
+  "share.ctaPrimary": "Kostenlose Prüfung starten",
+  "share.ctaClients": "Das für Mandanten anbieten",
+  "settings.planUsage": "{plan}-Nutzung",
+  "settings.openBilling": "Abrechnung verwalten",
+  "settings.opening": "Wird geöffnet…",
+  "settings.prefsMonthly": "Monatliche Zusammenfassungen",
+  "settings.prefsReminders": "Prüfungserinnerungen",
+  "settings.prefsUpdates": "Produkt-Updates",
+  "settings.save": "E-Mail-Einstellungen speichern",
+  "upload.viewReports": "Berichte ansehen",
+  "upload.backgroundNote": "Die Prüfung läuft im Hintergrund. Sie können diese Seite verlassen.",
+  "reports.searchPlaceholder": "Berichte nach Dateinamen suchen",
 
 };
 
@@ -660,9 +688,6 @@ const NL: Dict = {
   "settings.billingHelp": "Betaalmethode wijzigen, facturen bekijken of abonnement beheren.",
   "settings.manageBilling": "Facturatie beheren",
   "settings.prefsHelp": "Kies welke automatische Effluxa-e-mails u ontvangt.",
-  "settings.prefsMonthly": "Maandelijkse samenvattingen",
-  "settings.prefsReminders": "Controleherinneringen",
-  "settings.prefsUpdates": "Productupdates",
   "settings.savePrefs": "E-mailvoorkeuren opslaan",
   "settings.passwordHelp": "Wachtwoord van uw account veilig wijzigen.",
   "notif.subtitle": "Recente activiteit in de werkruimte, automatisering en accountwijzigingen.",
@@ -699,6 +724,23 @@ const NL: Dict = {
   "dash.unlocked": "Ontgrendeld",
   "dash.previewLabel": "Voorbeeld",
 
+  "share.file": "Bestand",
+  "share.confidence": "Betrouwbaarheid",
+  "share.ctaTitle": "Dezelfde controle op uw eigen bestanden?",
+  "share.ctaBody": "Upload een PDF-, CSV- of Excel-bestand en krijg binnen ongeveer een minuut een onderbouwd voorbeeld. Voor de eerste controle is geen account nodig.",
+  "share.ctaPrimary": "Gratis controle starten",
+  "share.ctaClients": "Dit voor klanten doen",
+  "settings.planUsage": "{plan}-gebruik",
+  "settings.openBilling": "Facturatie beheren",
+  "settings.opening": "Openen…",
+  "settings.prefsMonthly": "Maandelijkse samenvattingen",
+  "settings.prefsReminders": "Controleherinneringen",
+  "settings.prefsUpdates": "Productupdates",
+  "settings.save": "E-mailvoorkeuren opslaan",
+  "upload.viewReports": "Rapporten bekijken",
+  "upload.backgroundNote": "De controle loopt op de achtergrond. U kunt deze pagina verlaten.",
+  "reports.searchPlaceholder": "Rapporten zoeken op bestandsnaam",
+
 };
 
 const DICTS: Record<AppLocale, Dict> = { en: EN, de: DE, nl: NL };
@@ -724,4 +766,29 @@ export function resolveAccountLocale({
 }): AppLocale {
   if (isAppLocale(cookieLocale)) return cookieLocale;
   return normalizeAppLocale(accountLanguage);
+}
+
+const RISK_LEVELS: Record<string, { de: string; nl: string }> = {
+  Low: { de: "Niedrig", nl: "Laag" },
+  Medium: { de: "Mittel", nl: "Gemiddeld" },
+  High: { de: "Hoch", nl: "Hoog" },
+  Critical: { de: "Kritisch", nl: "Kritiek" },
+  "Insufficient data": { de: "Unzureichende Daten", nl: "Onvoldoende data" },
+};
+
+const CONFIDENCE_LEVELS: Record<string, { de: string; nl: string }> = {
+  Low: { de: "Niedrig", nl: "Laag" },
+  Medium: { de: "Mittel", nl: "Gemiddeld" },
+  High: { de: "Hoch", nl: "Hoog" },
+  "Insufficient data": { de: "Unzureichende Daten", nl: "Onvoldoende data" },
+};
+
+export function translateRiskLevel(locale: AppLocale, value: string) {
+  if (locale === "en") return value;
+  return RISK_LEVELS[value]?.[locale] || value;
+}
+
+export function translateConfidenceLevel(locale: AppLocale, value: string) {
+  if (locale === "en") return value;
+  return CONFIDENCE_LEVELS[value]?.[locale] || value;
 }

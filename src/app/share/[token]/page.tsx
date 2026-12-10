@@ -14,7 +14,7 @@ import Link from "next/link";
 import ShareGrowthCta from "@/components/ShareGrowthCta";
 import EffluxaBrand from "@/components/EffluxaBrand";
 import { getReportBranding } from "@/lib/partner";
-import { resolveAccountLocale, t as shareT, type AppLocale } from "@/lib/i18n";
+import { resolveAccountLocale, t as shareT, translateRiskLevel, translateConfidenceLevel, type AppLocale } from "@/lib/i18n";
 import { hasActiveAgencyAccess } from "@/lib/complimentaryAccess";
 
 type ReportData = Record<string, unknown>;
@@ -182,7 +182,7 @@ export default async function SharedReportPage({
           </h1>
 
           <p style={{ marginTop: "12px", color: "#64748b" }}>
-            File: {report.fileUrl}
+            {shareT(locale, "share.file")}: {report.fileUrl}
           </p>
 
           <p style={{ marginTop: "6px", color: "#64748b" }}>
@@ -254,10 +254,7 @@ export default async function SharedReportPage({
           <section style={{ marginTop: "34px" }}>
             <h2>{shareT(locale, "share.riskLevel")}</h2>
             <p style={{ marginTop: "12px", lineHeight: 1.8 }}>
-              {getText(data.risk_level, "Insufficient data")} — Confidence: {getText(
-                data.confidence_level,
-                "Insufficient data"
-              )}
+              {translateRiskLevel(locale, getText(data.risk_level, "Insufficient data"))} — {shareT(locale, "share.confidence")}: {translateConfidenceLevel(locale, getText(data.confidence_level, "Insufficient data"))}
             </p>
           </section>
 
@@ -313,7 +310,7 @@ export default async function SharedReportPage({
           </div>
         </div>
 
-        {branding.isPartner ? null : <ShareGrowthCta variant="report" />}
+        {branding.isPartner ? null : <ShareGrowthCta variant="report" locale={locale} />}
       </div>
     </main>
   );

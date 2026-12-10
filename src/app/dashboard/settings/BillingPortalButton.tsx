@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function BillingPortalButton() {
+export default function BillingPortalButton({ labels }: { labels?: { idle?: string; loading?: string } } = {}) {
   const [loading, setLoading] = useState(false);
 
   async function openBillingPortal() {
@@ -41,7 +41,7 @@ export default function BillingPortalButton() {
       className="primary-button"
       style={{ marginTop: "18px" }}
     >
-      {loading ? "Opening..." : "Manage Billing"}
+      {loading ? (labels?.loading || "Opening...") : (labels?.idle || "Manage Billing")}
     </button>
   );
 }

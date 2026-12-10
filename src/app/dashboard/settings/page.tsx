@@ -123,19 +123,19 @@ export default async function SettingsPage() {
           <div className="card-title">
             {!hasBusinessAccess && user.role !== "PRO"
               ? "Free Audit Usage"
-              : `${displayPlan} Usage`}
+              : appT(locale, "settings.planUsage", { plan: displayPlan })}
           </div>
           <div className="metric-value">
             {!hasBusinessAccess && user.role !== "PRO"
               ? `${user.weeklyUploadCount}/3`
-              : "Unlimited"}
+              : appT(locale, "settings.unlimited")}
           </div>
         </div>
 
         <div className="card">
           <div className="card-title">{appT(locale, "settings.support")}</div>
           <p className="gray" style={{ lineHeight: 1.7 }}>
-            Need help with upload, checkout, report access, or billing?
+            {appT(locale, "settings.supportHelp")}
           </p>
 
           <Link href="/contact">
@@ -164,7 +164,7 @@ export default async function SettingsPage() {
             <p className="gray" style={{ lineHeight: 1.7 }}>
               {appT(locale, "settings.billingHelp")}
             </p>
-            <BillingPortalButton />
+            <BillingPortalButton labels={{ idle: appT(locale, "settings.openBilling"), loading: appT(locale, "settings.opening") }} />
           </div>
         )}
 
@@ -186,7 +186,7 @@ export default async function SettingsPage() {
           <p className="gray">
             {appT(locale, "settings.passwordHelp")}
           </p>
-          <ChangePasswordForm />
+          <ChangePasswordForm labels={{ idle: appT(locale, "settings.password"), loading: appT(locale, "settings.opening") }} />
         </div>
 
         <div className="card full-width account-danger-card">
@@ -199,7 +199,7 @@ export default async function SettingsPage() {
         </div>
 
         <div className="card full-width">
-          <div className="card-title">Privacy & Legal</div>
+          <div className="card-title">{appT(locale, "settings.legal")}</div>
 
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
             <Link href="/privacy">

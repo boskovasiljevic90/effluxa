@@ -6,10 +6,12 @@ export default function EmailPreferencesForm({
   defaultMonthlySummary,
   defaultProductUpdates,
   defaultAuditReminders,
+  labels,
 }: {
   defaultMonthlySummary: boolean;
   defaultProductUpdates: boolean;
   defaultAuditReminders: boolean;
+  labels?: { monthly?: string; reminders?: string; updates?: string; save?: string; saving?: string };
 }) {
   const [emailMonthlySummary, setEmailMonthlySummary] = useState(defaultMonthlySummary);
   const [emailProductUpdates, setEmailProductUpdates] = useState(defaultProductUpdates);
@@ -60,7 +62,7 @@ export default function EmailPreferencesForm({
           onChange={(e) => setEmailMonthlySummary(e.target.checked)}
           style={{ marginRight: "10px" }}
         />
-        Monthly executive summaries
+        {labels?.monthly || "Monthly executive summaries"}
       </label>
 
       <label style={rowStyle}>
@@ -70,7 +72,7 @@ export default function EmailPreferencesForm({
           onChange={(e) => setEmailAuditReminders(e.target.checked)}
           style={{ marginRight: "10px" }}
         />
-        Audit reminders
+        {labels?.reminders || "Audit reminders"}
       </label>
 
       <label style={rowStyle}>
@@ -80,7 +82,7 @@ export default function EmailPreferencesForm({
           onChange={(e) => setEmailProductUpdates(e.target.checked)}
           style={{ marginRight: "10px" }}
         />
-        Product updates
+        {labels?.updates || "Product updates"}
       </label>
 
       <button
@@ -89,7 +91,7 @@ export default function EmailPreferencesForm({
         className="primary-button"
         style={{ marginTop: "16px" }}
       >
-        {loading ? "Saving..." : "Save Email Preferences"}
+        {loading ? (labels?.saving || "Saving...") : (labels?.save || "Save Email Preferences")}
       </button>
     </div>
   );

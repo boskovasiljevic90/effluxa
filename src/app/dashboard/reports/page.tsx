@@ -191,7 +191,7 @@ export default async function ReportsPage({
           <input
             name="q"
             defaultValue={q}
-            placeholder="Search reports by file name"
+            placeholder={appT(locale, "reports.searchPlaceholder")}
             style={{ flex: "1 1 260px", minWidth: 0 }}
           />
           {status !== "all" && <input type="hidden" name="status" value={status} />}
@@ -233,7 +233,7 @@ export default async function ReportsPage({
       <section className="dash-card">
         <div className="dash-card-head">
           <h2 className="dash-card-title">All reports</h2>
-          <span className="dash-meta">{reports.length} total</span>
+          <span className="dash-meta">{appT(locale, "reports.total", { count: String(reports.length) })}</span>
         </div>
 
         {reports.length === 0 ? (
@@ -249,10 +249,10 @@ export default async function ReportsPage({
           <table className="dash-table">
             <thead>
               <tr>
-                <th>File</th>
-                <th>Date</th>
-                <th>Score</th>
-                <th>Status</th>
+                <th>{appT(locale, "dash.table.file")}</th>
+                <th>{appT(locale, "dash.table.date")}</th>
+                <th>{appT(locale, "dash.table.score")}</th>
+                <th>{appT(locale, "dash.table.status")}</th>
               </tr>
             </thead>
             <tbody>
@@ -269,7 +269,7 @@ export default async function ReportsPage({
                       <Link href={`/dashboard/reports/${report.id}`} style={{ textDecoration: "none" }}>
                         <div className="dash-file">{friendlyName(report)}</div>
                         <div className="dash-meta">
-                          {client ? client.name : "Own file"}
+                          {client ? client.name : appT(locale, "dash.ownFile")}
                           {isFallbackReport(data) ? " · limited data" : ""}
                           {report.internalNote ? " · internal note" : ""}
                         </div>

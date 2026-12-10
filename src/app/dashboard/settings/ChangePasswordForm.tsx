@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function ChangePasswordForm() {
+export default function ChangePasswordForm({ labels }: { labels?: { idle?: string; loading?: string } } = {}) {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -64,7 +64,7 @@ export default function ChangePasswordForm() {
         className="primary-button"
         style={{ marginTop: "14px" }}
       >
-        {loading ? "Updating..." : "Change Password"}
+        {loading ? (labels?.loading || "Updating...") : (labels?.idle || "Change Password")}
       </button>
     </form>
   );

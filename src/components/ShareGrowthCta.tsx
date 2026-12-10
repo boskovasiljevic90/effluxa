@@ -5,6 +5,7 @@ import { trackClientEvent } from "@/lib/clientAnalytics";
 
 type ShareGrowthCtaProps = {
   variant: "report" | "client_portfolio";
+  locale?: "en" | "de" | "nl";
 };
 
 const copy = {
@@ -28,7 +29,14 @@ const copy = {
   },
 } as const;
 
-export default function ShareGrowthCta({ variant }: ShareGrowthCtaProps) {
+export default function ShareGrowthCta({ variant, locale = "en" }: ShareGrowthCtaProps) {
+  const L = locale;
+  const L10N = {
+    en: { title: "Want the same check on your own files?", body: "Upload one PDF, CSV or Excel file and get a ranked, evidence-backed preview in about a minute. No account is needed for the first check.", primary: "Run a free check", secondary: "Do this for clients" },
+    de: { title: "Dieselbe Prüfung für Ihre eigenen Dateien?", body: "Laden Sie eine PDF-, CSV- oder Excel-Datei hoch und erhalten Sie in etwa einer Minute eine belegte Vorschau. Für die erste Prüfung ist kein Konto nötig.", primary: "Kostenlose Prüfung starten", secondary: "Das für Mandanten anbieten" },
+    nl: { title: "Dezelfde controle op uw eigen bestanden?", body: "Upload een PDF-, CSV- of Excel-bestand en krijg binnen ongeveer een minuut een onderbouwd voorbeeld. Voor de eerste controle is geen account nodig.", primary: "Gratis controle starten", secondary: "Dit voor klanten doen" },
+  } as const;
+  const t = L10N[L] || L10N.en;
   const content = copy[variant];
   const checkHref = `/instant?utm_source=${content.source}&utm_medium=referral&utm_campaign=shared_financial_audit&utm_content=${variant}`;
 
@@ -45,10 +53,10 @@ export default function ShareGrowthCta({ variant }: ShareGrowthCtaProps) {
       }}
     >
       <h2 id={`${variant}-growth-cta-title`} style={{ fontSize: "26px", fontWeight: 900 }}>
-        {content.title}
+        {L === "en" ? content.title : t.title}
       </h2>
       <p style={{ marginTop: "10px", color: "#dbeafe", lineHeight: 1.7 }}>
-        {content.description}
+        {L === "en" ? content.description : t.body}
       </p>
       <Link
         href={checkHref}
@@ -63,7 +71,7 @@ export default function ShareGrowthCta({ variant }: ShareGrowthCtaProps) {
           fontWeight: 900,
         }}
       >
-        Run a free check
+        {L === "en" ? "Run a free check" : t.primary}
       </Link>
 
       <Link
@@ -77,7 +85,7 @@ export default function ShareGrowthCta({ variant }: ShareGrowthCtaProps) {
           fontSize: "14px",
         }}
       >
-        {content.secondaryLabel}
+        {L === "en" ? content.secondaryLabel : t.secondary}
       </Link>
     </section>
   );

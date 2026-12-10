@@ -373,7 +373,7 @@ export default async function DashboardPage({
             {reports.length > 0 ? `${averageLeakageScore}/100` : "—"}
           </div>
           <div className="dash-metric-hint">
-            {reports.length > 0 ? "Across all files" : "No audits yet"}
+            {reports.length > 0 ? appT(appLocale, "dash.metric.acrossAll") : appT(appLocale, "dash.metric.noAudits")}
           </div>
         </div>
         <div className="dash-metric">
@@ -384,7 +384,7 @@ export default async function DashboardPage({
           <div className="dash-metric-hint">Review estimates, not recovered cash</div>
         </div>
         <div className="dash-metric">
-          <div className="dash-metric-label">Plan usage</div>
+          <div className="dash-metric-label">{appT(appLocale, "dash.planUsage")}</div>
           <div className="dash-metric-value">{unlimited ? appT(appLocale, "dash.unlimited") : `${weeklyUsed}/3`}</div>
           <div className="dash-metric-hint">
             {unlimited ? planLabel : "Free audits this week"}
