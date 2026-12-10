@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
 import { getReportBranding } from "@/lib/partner";
+import { resolveAccountLocale, t as appT, type AppLocale } from "@/lib/i18n";
 import { cookies } from "next/headers";
 import jwt from "jsonwebtoken";
 import { redirect } from "next/navigation";
@@ -78,6 +79,10 @@ export default async function ReportPage({ params }: Props) {
     },
   });
   const branding = getReportBranding(ownerBrandingSource, Boolean(workspace.hasBusinessAccess));
+  const locale: AppLocale = resolveAccountLocale({
+    cookieLocale: cookies().get("effluxa_locale")?.value,
+    accountLanguage: (ownerBrandingSource as { preferredLanguage?: string | null } | null)?.preferredLanguage || user?.preferredLanguage,
+  });
 
   const data = report.parsedData as any;
   const isUnlocked = canAccessFullReport({ report, user, workspace });
@@ -287,20 +292,20 @@ export default async function ReportPage({ params }: Props) {
       <div className="audit-report-shell">
         <div className="audit-report-header">
           <div>
-            <div className="audit-eyebrow">Financial leakage audit</div>
+            <div className="audit-eyebrow">{appT(locale, "report.eyebrow")}</div>
             <h1 className="audit-report-title">{branding.brandName} AI Financial Leak Audit</h1>
             <div className="audit-report-meta">
               <span>{reportFileName}</span>
               <span>{new Date(report.createdAt).toLocaleString()}</span>
-              {report.client && <span>Client: {report.client.name}</span>}
+              {report.client && <span>{appT(locale, "report.client")}: {report.client.name}</span>}
             </div>
           </div>
 
           <div className="audit-report-actions">
             <span className={`audit-status-badge ${isUnlocked ? "is-unlocked" : "is-preview"}`}>
-              {isUnlocked ? "Full audit" : "Preview"}
+              {isUnlocked ? appT(locale, "report.fullAudit") : appT(locale, "report.preview")}
             </span>
-            <DeleteReportButton reportId={report.id} />
+            <DeleteReportButton reportId={report.id} label={appT(locale, "report.delete")} />
           </div>
         </div>
 
@@ -341,30 +346,30 @@ export default async function ReportPage({ params }: Props) {
 
         <div className="audit-summary-grid">
           <div className="audit-metric-card audit-metric-score">
-            <span>Leakage score</span>
+            <span>{appT(locale, "report.leakageScore")}</span>
             <strong>{leakageScore}<small>/100</small></strong>
-            <p>Higher scores indicate more leakage risk to review.</p>
+            <p>{appT(locale, "report.leakageScoreHelp")}</p>
           </div>
           <div className="audit-metric-card audit-metric-savings">
-            <span>Estimated savings</span>
-            <strong>{visibleSavings === null ? "Locked" : `€${visibleSavings.toLocaleString()}`}</strong>
-            <p>{visibleSavings === null ? "Unlock the full audit to reveal the opportunity." : "Conservative opportunity identified in this file."}</p>
+            <span>{appT(locale, "report.estimatedSavings")}</span>
+            <strong>{visibleSavings === null ? appT(locale, "report.locked") : `€${visibleSavings.toLocaleString()}`}</strong>
+            <p>{visibleSavings === null ? appT(locale, "report.unlockToReveal") : appT(locale, "report.conservativeOpportunity")}</p>
           </div>
           <div className="audit-metric-card">
-            <span>Risk level</span>
+            <span>{appT(locale, "report.riskLevel")}</span>
             <strong>{visibleRiskLevel}</strong>
-            <p>Confidence: {visibleConfidence}</p>
+            <p>{appT(locale, "report.confidence")}: {visibleConfidence}</p>
           </div>
           <div className="audit-metric-card">
-            <span>Report access</span>
-            <strong>{isUnlocked ? "Full" : "Preview"}</strong>
-            <p>{isUnlocked ? "All available findings are visible." : "Unlock the full audit to continue."}</p>
+            <span>{appT(locale, "report.reportAccess")}</span>
+            <strong>{isUnlocked ? appT(locale, "report.full") : appT(locale, "report.preview")}</strong>
+            <p>{isUnlocked ? appT(locale, "report.allVisible") : appT(locale, "report.unlockToContinue")}</p>
           </div>
         </div>
 
         <div className="audit-card audit-summary-card">
-          <div className="audit-section-kicker">Executive overview</div>
-          <h2>What {branding.brandName} found</h2>
+          <div className="audit-section-kicker">{appT(locale, "report.executiveOverview")}</div>
+          <h2>{appT(locale, "report.whatFound", { brand: branding.brandName })}</h2>
           <p style={{ marginTop: "16px", lineHeight: 1.8 }}>
             {executiveSummary}
           </p>
@@ -384,8 +389,8 @@ export default async function ReportPage({ params }: Props) {
 
         {isUnlocked && isStructuredAudit && (
           <div className="audit-card" style={{ marginTop: "28px" }}>
-            <div className="audit-section-kicker">Quantified review map</div>
-            <h2>What the rules quantified</h2>
+            <div className="audit-section-kicker">{appT(locale, "report.quantifiedMap")}</div>
+            <h2>{appT(locale, "report.whatRulesQuantified")}</h2>
             <p className="gray" style={{ marginTop: "10px", lineHeight: 1.7 }}>
               These figures are exposures and review signals. They are not confirmed loss or realised savings.
             </p>
@@ -398,10 +403,10 @@ export default async function ReportPage({ params }: Props) {
               }}
             >
               {[
-                ["Potential duplicate exposure", auditMetrics.potentialDuplicateExposure],
-                ["Avoidable-cost run-rate", auditMetrics.avoidableCostRunRate],
-                ["Working-capital exposure", auditMetrics.workingCapitalExposure],
-                ["Control-risk exposure", auditMetrics.controlRiskExposure],
+                [appT(locale, "report.metrics.potentialDuplicate"), auditMetrics.potentialDuplicateExposure],
+                [appT(locale, "report.metrics.avoidableCost"), auditMetrics.avoidableCostRunRate],
+                [appT(locale, "report.metrics.workingCapital"), auditMetrics.workingCapitalExposure],
+                [appT(locale, "report.metrics.controlRisk"), auditMetrics.controlRiskExposure],
               ].map(([label, amount]) => (
                 <div
                   key={String(label)}
@@ -424,8 +429,8 @@ export default async function ReportPage({ params }: Props) {
 
         {isUnlocked && isStructuredAudit && (
           <div className="audit-card" style={{ marginTop: "28px" }}>
-            <div className="audit-section-kicker">Evidence-backed findings</div>
-            <h2>Verified control findings</h2>
+            <div className="audit-section-kicker">{appT(locale, "report.evidenceKicker")}</div>
+            <h2>{appT(locale, "report.verifiedFindings")}</h2>
             <p className="gray" style={{ marginTop: "10px", lineHeight: 1.7 }}>
               Each item below is linked to extracted source evidence. “Potential fraud indicator” describes a control signal, not a confirmed conclusion.
             </p>
@@ -482,7 +487,7 @@ export default async function ReportPage({ params }: Props) {
                       </span>
                       <strong style={{ flex: "1 1 auto" }}>{finding.title || "Untitled finding"}</strong>
                       {finding._count > 1 && (
-                        <span className="finding-count">{finding._count} instances</span>
+                        <span className="finding-count">{appT(locale, "report.instances", { count: String(finding._count) })}</span>
                       )}
                       {finding._totalAmount >= 100 && (
                         <span className="finding-amount">
@@ -811,7 +816,7 @@ export default async function ReportPage({ params }: Props) {
 
             <div className="savings-card" style={{ marginTop: "28px" }}>
               <div className="audit-section-kicker">Commercial opportunity</div>
-              <h2>Estimated Savings Opportunity</h2>
+              <h2>{appT(locale, "report.savingsTitle")}</h2>
               <p className="savings-value">€{estimatedSavings.toLocaleString()}</p>
               <p style={{ marginTop: "12px", color: "#166534", lineHeight: 1.7 }}>
                 Use this as a prioritisation signal, then validate the underlying transactions before taking action.
@@ -819,7 +824,7 @@ export default async function ReportPage({ params }: Props) {
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>Quick Wins</h2>
+              <h2>{appT(locale, "report.quickWins")}</h2>
               <ul style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {quickWins.map((item: string, index: number) => (
                   <li key={index}>{item}</li>
@@ -828,7 +833,7 @@ export default async function ReportPage({ params }: Props) {
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>High Cost Categories</h2>
+              <h2>{appT(locale, "report.highCostCategories")}</h2>
               <ul style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {highCostCategories.map((item: any, index: number) => (
                   <li key={index}>
@@ -855,7 +860,7 @@ export default async function ReportPage({ params }: Props) {
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>Cash Flow Observations</h2>
+              <h2>{appT(locale, "report.cashFlow")}</h2>
               <ul style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {cashflowObservations.map((item: string, index: number) => (
                   <li key={index}>{item}</li>
@@ -864,14 +869,14 @@ export default async function ReportPage({ params }: Props) {
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>CFO Summary</h2>
+              <h2>{appT(locale, "report.cfoSummary")}</h2>
               <p style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {cfoSummary}
               </p>
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>Key Findings</h2>
+              <h2>{appT(locale, "report.keyFindings")}</h2>
               <ul style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {keyFindings.map(
                   (item: string, index: number) => (
@@ -882,7 +887,7 @@ export default async function ReportPage({ params }: Props) {
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>Top Vendors</h2>
+              <h2>{appT(locale, "report.topVendors")}</h2>
               <ul style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {topVendors.map((vendor: any, index: number) => (
                   <li key={index}>
@@ -893,7 +898,7 @@ export default async function ReportPage({ params }: Props) {
             </div>
 
             <div className="audit-card" style={{ marginTop: "28px" }}>
-              <h2>AI Recommendations</h2>
+              <h2>{appT(locale, "report.recommendations")}</h2>
               <ul style={{ marginTop: "16px", lineHeight: 1.8 }}>
                 {recommendations.map(
                   (item: string, index: number) => (
@@ -906,11 +911,11 @@ export default async function ReportPage({ params }: Props) {
             <div style={{ marginTop: "28px" }}>
               <a href={`/api/reports/${report.id}/download`}>
                 <button className="primary-button">
-                  Download Full Audit PDF
+                  {appT(locale, "report.downloadPdf")}
                 </button>
               </a>
 
-              <ShareReportButton reportId={report.id} />
+              <ShareReportButton reportId={report.id} label={appT(locale, "report.share")} />
             </div>
 
             {nextAuditHref && (

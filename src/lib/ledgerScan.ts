@@ -15,6 +15,55 @@ const INVOICE_HINTS = ["invoice", "inv no", "reference", "ref", "bill", "documen
 const DATE_HINTS = ["invoice date", "date", "posting", "value date", "due"];
 const AMOUNT_HINTS = ["amount", "total", "gross", "value", "debit"];
 
+
+type LedgerLanguage = "en" | "de" | "nl";
+
+function ledgerLanguage(value?: string | null): LedgerLanguage {
+  const lower = (value || "").toLowerCase();
+  if (lower.startsWith("german") || lower.startsWith("de")) return "de";
+  if (lower.startsWith("dutch") || lower.startsWith("nl")) return "nl";
+  return "en";
+}
+
+const LEDGER_COPY: Record<LedgerLanguage, {
+  exactTitle: string; exactDescription: (rows: number) => string; exactAction: string; exactEvidence: string;
+  nearTitle: string; nearDescription: string; nearAction: string; nearFirst: string; nearSecond: string;
+}> = {
+  en: {
+    exactTitle: "Duplicate invoice rows in the source file",
+    exactDescription: (rows) => `${rows} ledger rows share the same vendor, invoice reference and amount. This is a row-level duplicate in the uploaded file, independent of any AI reading.`,
+    exactAction: "Check payment status and credit notes for these rows before paying again. Treat it as a duplicate only after the source documents confirm it.",
+    exactEvidence: "Matching vendor, invoice reference and amount.",
+    nearTitle: "Possible near-duplicate invoice",
+    nearDescription: "Two ledger rows share the same vendor and an amount within 1%, with a different invoice reference. This is a review signal, not a confirmed duplicate.",
+    nearAction: "Compare both documents and confirm whether the second payment was intended.",
+    nearFirst: "First row in the matching pair.",
+    nearSecond: "Second row in the matching pair.",
+  },
+  de: {
+    exactTitle: "Doppelte Rechnungszeilen in der Quelldatei",
+    exactDescription: (rows) => `${rows} Buchungszeilen haben denselben Lieferanten, dieselbe Rechnungsreferenz und denselben Betrag. Das ist ein Zeilenduplikat in der hochgeladenen Datei, unabhängig von der KI-Lesung.`,
+    exactAction: "Prüfen Sie Zahlungsstatus und Gutschriften dieser Zeilen, bevor Sie erneut zahlen. Als Duplikat gilt es erst, wenn die Belege es bestätigen.",
+    exactEvidence: "Übereinstimmender Lieferant, Rechnungsreferenz und Betrag.",
+    nearTitle: "Mögliche nahezu doppelte Rechnung",
+    nearDescription: "Zwei Buchungszeilen haben denselben Lieferanten und einen Betrag innerhalb 1 %, aber eine andere Rechnungsreferenz. Das ist ein Prüfsignal, kein bestätigtes Duplikat.",
+    nearAction: "Vergleichen Sie beide Belege und bestätigen Sie, ob die zweite Zahlung beabsichtigt war.",
+    nearFirst: "Erste Zeile des Paares.",
+    nearSecond: "Zweite Zeile des Paares.",
+  },
+  nl: {
+    exactTitle: "Dubbele factuurregels in het bronbestand",
+    exactDescription: (rows) => `${rows} boekingsregels hebben dezelfde leverancier, dezelfde factuurreferentie en hetzelfde bedrag. Dit is een rijduplicaat in het geüploade bestand, onafhankelijk van de AI-lezing.`,
+    exactAction: "Controleer betaalstatus en creditnota's van deze regels voordat u opnieuw betaalt. Behandel het pas als duplicaat als de documenten het bevestigen.",
+    exactEvidence: "Overeenkomende leverancier, factuurreferentie en bedrag.",
+    nearTitle: "Mogelijke bijna-dubbele factuur",
+    nearDescription: "Twee boekingsregels hebben dezelfde leverancier en een bedrag binnen 1%, maar een andere factuurreferentie. Dit is een signaal, geen bevestigd duplicaat.",
+    nearAction: "Vergelijk beide documenten en bevestig of de tweede betaling bedoeld was.",
+    nearFirst: "Eerste regel van het paar.",
+    nearSecond: "Tweede regel van het paar.",
+  },
+};
+
 const MAX_ROWS = 8000;
 const MAX_FINDINGS = 25;
 
@@ -127,13 +176,16 @@ function normaliseInvoice(value: string) {
 }
 
 export function scanLedgerRows({
+  language,
   financialText,
   fileName,
 }: {
+  language?: string | null;
   financialText: string;
   fileName: string;
 }): AuditFinding[] {
   if (!financialText || financialText.length < 40) return [];
+  const copy = LEDGER_COPY[ledgerLanguage(language)];
 
   const lines = financialText
     .split(/\r?\n/)
@@ -209,16 +261,15 @@ export function scanLedgerRows({
       createFinding({
         ruleId: "LEDGER_EXACT_DUPLICATE",
         category: "DUPLICATE_PAYMENT",
-        title: "Duplicate invoice rows in the source file",
+        title: copy.exactTitle,
         severity: "CRITICAL",
         confidence: 0.98,
-        description: `${bucket.length} ledger rows share the same vendor, invoice reference and amount. This is a row-level duplicate in the uploaded file, independent of any AI reading.`,
-        evidence: bucket.map((row) => evidence(row, source, "Matching vendor, invoice reference and amount.")),
+        description: copy.exactDescription(bucket.length),
+        evidence: bucket.map((row) => evidence(row, source, copy.exactEvidence)),
         amount: first.amount,
         currency: "EUR",
         quantificationType: "POTENTIAL_DUPLICATE",
-        recommendedAction:
-          "Check payment status and credit notes for these rows before paying again. Treat it as a duplicate only after the source documents confirm it.",
+        recommendedAction: copy.exactAction,
       })
     );
   }
@@ -264,14 +315,13 @@ export function scanLedgerRows({
           createFinding({
             ruleId: "LEDGER_NEAR_DUPLICATE",
             category: "DUPLICATE_PAYMENT",
-            title: "Possible near-duplicate invoice",
+            title: copy.nearTitle,
             severity: "HIGH",
             confidence: 0.82,
-            description:
-              "Two ledger rows share the same vendor and an amount within 1%, with a different invoice reference. This is a review signal, not a confirmed duplicate.",
+            description: copy.nearDescription,
             evidence: [
-              evidence(first, source, "First row in the matching pair."),
-              evidence(second, source, "Second row in the matching pair."),
+              evidence(first, source, copy.nearFirst),
+              evidence(second, source, copy.nearSecond),
             ],
             amount: first.amount,
             currency: "EUR",

@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { normalizeAppLocale, reportLanguageName } from "@/lib/i18n";
 import { safeVerifyToken } from "@/lib/auth";
 import OpenAI from "openai";
 import * as XLSX from "xlsx";
@@ -288,7 +289,7 @@ export async function POST(req: NextRequest) {
             fileSize: file.size,
             fileHash,
             idempotencyKey,
-            language: user.preferredLanguage === "sr" ? "Serbian" : "English",
+            language: user.preferredLanguage === "sr" ? "Serbian" : reportLanguageName(normalizeAppLocale(user.preferredLanguage)),
             status: "QUEUED",
             sourceBytes,
           },
@@ -609,14 +610,14 @@ async function legacySynchronousUpload(req: NextRequest) {
           file,
           fileName: file.name,
           financialText,
-          language: user.preferredLanguage === "sr" ? "Serbian" : "English",
+          language: user.preferredLanguage === "sr" ? "Serbian" : reportLanguageName(normalizeAppLocale(user.preferredLanguage)),
         });
       } else if (auditEngine === "v2") {
         parsedData = await analyzeAuditV2({
           file,
           fileName: file.name,
           financialText,
-          language: user.preferredLanguage === "sr" ? "Serbian" : "English",
+          language: user.preferredLanguage === "sr" ? "Serbian" : reportLanguageName(normalizeAppLocale(user.preferredLanguage)),
         });
       } else {
         parsedData = normalizeAuditReport(

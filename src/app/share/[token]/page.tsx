@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
+import { cookies } from "next/headers";
 import {
   asCategoryItems,
   asRiskItems,
@@ -13,6 +14,7 @@ import Link from "next/link";
 import ShareGrowthCta from "@/components/ShareGrowthCta";
 import EffluxaBrand from "@/components/EffluxaBrand";
 import { getReportBranding } from "@/lib/partner";
+import { resolveAccountLocale, t as shareT, type AppLocale } from "@/lib/i18n";
 import { hasActiveAgencyAccess } from "@/lib/complimentaryAccess";
 
 type ReportData = Record<string, unknown>;
@@ -54,6 +56,7 @@ export default async function SharedReportPage({
 }: {
   params: { token: string };
 }) {
+  const pageLocale: AppLocale = resolveAccountLocale({ cookieLocale: cookies().get("effluxa_locale")?.value });
   const report = await prisma.upload.findUnique({
     where: {
       shareToken: params.token,
@@ -68,6 +71,7 @@ export default async function SharedReportPage({
           partnerLogoUrl: true,
           companyName: true,
           reportFooter: true,
+          preferredLanguage: true,
           paddleSubscriptionId: true,
           subscriptionStatus: true,
           subscriptionEndDate: true,
@@ -81,14 +85,15 @@ export default async function SharedReportPage({
   if (!report) {
     return (
       <div className="public-dark-page" style={{ padding: "60px", fontFamily: "Arial" }}>
-        <h1>Shared report not found</h1>
-        <p>This link may be invalid or no longer available.</p>
+        <h1>{shareT(pageLocale, "share.notFound")}</h1>
+        <p>{shareT(pageLocale, "share.notFoundHelp")}</p>
       </div>
     );
   }
 
   const agencyWhiteLabel = report.user ? hasActiveAgencyAccess(report.user) : false;
   const branding = getReportBranding(report.user, agencyWhiteLabel);
+  const locale: AppLocale = resolveAccountLocale({ accountLanguage: report.user?.preferredLanguage });
   const brandify = (value: string) =>
     branding.isPartner ? value.replace(/Effluxa/g, branding.brandName) : value;
 
@@ -214,7 +219,7 @@ export default async function SharedReportPage({
           )}
 
           <section style={{ marginTop: "34px" }}>
-            <h2>Executive Summary</h2>
+            <h2>{shareT(locale, "share.executiveSummary")}</h2>
             <p style={{ marginTop: "12px", lineHeight: 1.8 }}>
               {brandify(
                 getText(
@@ -226,14 +231,14 @@ export default async function SharedReportPage({
           </section>
 
           <section style={{ marginTop: "34px" }}>
-            <h2>Leakage Score</h2>
+            <h2>{shareT(locale, "share.leakageScore")}</h2>
             <div style={{ fontSize: "44px", fontWeight: 900, marginTop: "12px" }}>
               {getNumber(data.leakage_score)}/100
             </div>
           </section>
 
           <section style={{ marginTop: "34px" }}>
-            <h2>Estimated Savings Opportunity</h2>
+            <h2>{shareT(locale, "share.estimatedSavings")}</h2>
             <div
               style={{
                 fontSize: "40px",
@@ -247,7 +252,7 @@ export default async function SharedReportPage({
           </section>
 
           <section style={{ marginTop: "34px" }}>
-            <h2>Risk Level</h2>
+            <h2>{shareT(locale, "share.riskLevel")}</h2>
             <p style={{ marginTop: "12px", lineHeight: 1.8 }}>
               {getText(data.risk_level, "Insufficient data")} — Confidence: {getText(
                 data.confidence_level,
@@ -256,39 +261,39 @@ export default async function SharedReportPage({
             </p>
           </section>
 
-          <ReportListSection title="Quick Wins" items={quickWins} />
+          <ReportListSection title={shareT(locale, "share.quickWins")} items={quickWins} />
 
           <ReportListSection
-            title="High Cost Categories"
+            title={shareT(locale, "share.highCostCategories")}
             items={highCostCategories.map(
               (item) => `${item.category} — €${formatAmount(item.amount)} — ${item.reason}`
             )}
           />
 
           <ReportListSection
-            title="Duplicate Payment Risks"
+            title={shareT(locale, "share.duplicateRisks")}
             items={duplicatePaymentRisks.map((item) => `${item.item} — ${item.reason}`)}
           />
 
-          <ReportListSection title="Cash Flow Observations" items={cashflowObservations} />
+          <ReportListSection title={shareT(locale, "share.cashFlow")} items={cashflowObservations} />
 
           <section style={{ marginTop: "34px" }}>
-            <h2>CFO Summary</h2>
+            <h2>{shareT(locale, "share.cfoSummary")}</h2>
             <p style={{ marginTop: "12px", lineHeight: 1.8 }}>
               {brandify(getText(data.cfo_summary, "Insufficient data"))}
             </p>
           </section>
 
-          <ReportListSection title="Key Findings" items={keyFindings} />
+          <ReportListSection title={shareT(locale, "share.keyFindings")} items={keyFindings} />
 
           <ReportListSection
-            title="Top Vendors"
+            title={shareT(locale, "share.topVendors")}
             items={topVendors.map(
               (item) => `${item.vendor} — €${formatAmount(item.amount)} — ${item.reason}`
             )}
           />
 
-          <ReportListSection title="AI Recommendations" items={recommendations} />
+          <ReportListSection title={shareT(locale, "share.recommendations")} items={recommendations} />
 
           <div
             style={{
@@ -302,8 +307,8 @@ export default async function SharedReportPage({
           >
             {branding.isPartner
               ? `This report was prepared by ${branding.brandName} for informational purposes only. It is not financial, legal, accounting, tax, or investment advice.`
-              : "This shared report is AI-generated by Effluxa and provided for informational purposes only. It is not financial, legal, accounting, tax, or investment advice."}
-            {branding.showEffluxaCredit ? " Generated with the Effluxa audit engine." : ""}
+              : shareT(locale, "report.disclaimer")}
+            {branding.showEffluxaCredit ?  " " + shareT(locale, "report.generatedWith") : ""}
             {branding.footerNote ? ` ${branding.footerNote}` : ""}
           </div>
         </div>

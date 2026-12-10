@@ -175,7 +175,8 @@ export async function POST(req: NextRequest) {
     }
 
     try {
-      await sendWelcomeEmail({ to: email });
+      const preferredLanguage = typeof body?.language === "string" ? body.language : (req.headers.get("accept-language") || "en");
+      await sendWelcomeEmail({ to: email, language: preferredLanguage });
     } catch (error) {
       console.error("WELCOME EMAIL ERROR:", error);
     }

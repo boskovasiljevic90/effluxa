@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function ShareReportButton({ reportId }: { reportId: string }) {
+export default function ShareReportButton({ reportId, label = "Share report" }: { reportId: string; label?: string }) {
   const [shareUrl, setShareUrl] = useState("");
   const [loading, setLoading] = useState(false);
 

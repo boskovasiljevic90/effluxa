@@ -7,6 +7,7 @@ import { getWorkspaceOwner } from "@/lib/workspace";
 import MobileDashboardNav from "./MobileDashboardNav";
 import SidebarMenu, { type SidebarItem } from "./SidebarMenu";
 import { displayPlanLabel } from "@/lib/planDisplay";
+import { resolveAccountLocale, t, type AppLocale } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -34,6 +35,11 @@ export default async function DashboardLayout({
 }) {
   const user = await getUser();
   const workspace = user ? await getWorkspaceOwner(user) : null;
+  const cookieLocale = cookies().get("effluxa_locale")?.value;
+  const locale: AppLocale = resolveAccountLocale({
+    cookieLocale,
+    accountLanguage: user?.preferredLanguage,
+  });
   const isAdmin = user?.email === process.env.ADMIN_EMAIL;
   const displayPlan = workspace?.hasBusinessAccess
     ? "AGENCY"
@@ -66,23 +72,23 @@ export default async function DashboardLayout({
   }
 
   const navItems: SidebarItem[] = [
-    { href: "/dashboard", label: "Dashboard" },
-    { href: "/dashboard/reports", label: "Reports" },
+    { href: "/dashboard", label: t(locale, "nav.dashboard") },
+    { href: "/dashboard/reports", label: t(locale, "nav.reports") },
     ...(workspace?.hasBusinessAccess
       ? [
-          { href: "/dashboard/clients", label: "Clients" },
+          { href: "/dashboard/clients", label: t(locale, "nav.clients") },
           { href: "/dashboard/portfolio", label: "Portfolio" },
-          { href: "/dashboard/controls", label: "Controls" },
+          { href: "/dashboard/controls", label: t(locale, "nav.controls") },
         ]
       : []),
-    { href: "/dashboard/upload", label: "Upload Audit" },
+    { href: "/dashboard/upload", label: t(locale, "nav.upload") },
     {
       href: "/dashboard/notifications",
-      label: unreadNotificationsCount > 0 ? `Notifications (${unreadNotificationsCount})` : "Notifications",
+      label: unreadNotificationsCount > 0 ? `${t(locale, "nav.notifications")} (${unreadNotificationsCount})` : t(locale, "nav.notifications"),
     },
-    { href: "/dashboard/settings", label: "Settings" },
+    { href: "/dashboard/settings", label: t(locale, "nav.settings") },
     ...(user?.referralCode ? [{ href: "/dashboard/partner", label: "Partner Launchpad" }] : []),
-    ...(workspace?.hasBusinessAccess && workspace?.isOwner ? [{ href: "/dashboard/team", label: "Team" }] : []),
+    ...(workspace?.hasBusinessAccess && workspace?.isOwner ? [{ href: "/dashboard/team", label: t(locale, "nav.team") }] : []),
     ...(isAdmin ? [{ href: "/dashboard/admin", label: "Admin" }] : []),
   ];
 
@@ -130,6 +136,25 @@ export default async function DashboardLayout({
               {user?.email}
             </div>
 
+            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "10px", fontSize: "12px" }}>
+              {(["en", "de", "nl"] as const).map((code) => (
+                <a
+                  key={code}
+                  href={`/api/locale?lang=${code}&next=/dashboard`}
+                  style={{
+                    padding: "5px 9px",
+                    borderRadius: "8px",
+                    border: "1px solid rgba(148,163,184,0.3)",
+                    color: locale === code ? "#ffffff" : "#94a3b8",
+                    background: locale === code ? "rgba(37,99,235,0.35)" : "transparent",
+                    textDecoration: "none",
+                    fontWeight: 700,
+                  }}
+                >
+                  {code.toUpperCase()}
+                </a>
+              ))}
+            </div>
             <LogoutButton />
         </aside>
 

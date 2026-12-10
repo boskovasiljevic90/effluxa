@@ -51,6 +51,7 @@ export async function GET(req: NextRequest) {
 
       await sendFirstAuditReminderEmail({
         to: user.email,
+        language: user.preferredLanguage,
       });
 
       await trackEvent({

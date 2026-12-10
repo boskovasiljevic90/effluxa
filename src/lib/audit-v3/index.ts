@@ -1,6 +1,7 @@
 import { buildLegacyReport } from "../audit-v2/build-report";
 import { extractFinancialData } from "../audit-v2/extractor";
 import { runReasoningCrossCheck } from "../audit-v2/reasoning";
+import { localizeReportData } from "@/lib/reportLocalizer";
 import { runDeterministicRules } from "../audit-v2/rules";
 import { scoreFindings } from "../audit-v2/scoring";
 import { verifyFindings } from "../audit-v2/verifier";
@@ -48,7 +49,7 @@ export async function runAuditV3({
   const engineFindings = verifyFindings(runDeterministicRules(extractedData));
   // Deterministic re-check of the raw rows catches duplicate invoices that the
   // extraction pass may have collapsed into a single record.
-  const scannedFindings = scanLedgerRows({ financialText: financialText || "", fileName });
+  const scannedFindings = scanLedgerRows({ language, financialText: financialText || "", fileName });
   const mergedFindings = mergeLedgerFindings(engineFindings, scannedFindings);
   const findings = verifyFindings(mergedFindings);
   const deterministicScan = {
@@ -86,10 +87,11 @@ export async function analyzeAuditV3(args: {
   language?: string;
 }) {
   const result = await runAuditV3(args);
-  return buildLegacyReport(result, {
+  const report = buildLegacyReport(result, {
     fileName: args.fileName,
     financialText: args.financialText,
   });
+  return localizeReportData(report as unknown as Record<string, unknown>, args.language || "English") as unknown as typeof report;
 }
 
 export { createV3ExtractionOptions, getV3RoutingStats, routeFinancialTextV3 } from "./routing";

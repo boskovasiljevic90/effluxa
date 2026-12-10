@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { mailCopy, mailLocale, type MailLocale } from "@/lib/emailI18n";
 
 function escapeHtml(value: string) {
   return value
@@ -17,10 +18,13 @@ function getResendClient() {
 export async function sendPasswordResetEmail({
   to,
   resetUrl,
+  language,
 }: {
   to: string;
   resetUrl: string;
+  language?: string | null;
 }) {
+  const copy = mailCopy(mailLocale(language));
   const resend = getResendClient();
 
   if (!resend) {
@@ -33,18 +37,18 @@ export async function sendPasswordResetEmail({
   await resend.emails.send({
     from: fromEmail,
     to,
-    subject: "Reset your Effluxa password",
+    subject: copy.resetSubject,
     html: `
       <div style="font-family: Arial, sans-serif; line-height: 1.6;">
-        <h2>Reset your Effluxa password</h2>
-        <p>Click the button below to create a new password.</p>
+        <h2>${copy.resetTitle}</h2>
+        <p>${copy.resetBody}</p>
         <p>
           <a href="${resetUrl}" style="display:inline-block;background:#0f172a;color:white;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">
-            Reset Password
+            ${copy.resetButton}
           </a>
         </p>
-        <p>This link expires in 30 minutes.</p>
-        <p>If you did not request this, you can ignore this email.</p>
+        <p>${copy.resetExpiry}</p>
+        <p>${copy.resetIgnore}</p>
       </div>
     `,
   });
@@ -102,10 +106,13 @@ export async function sendContactNotificationEmail({
 export async function sendTeamInviteEmail({
   to,
   ownerEmail,
+  language,
 }: {
   to: string;
   ownerEmail: string;
+  language?: string | null;
 }) {
+  const copy = mailCopy(mailLocale(language));
   const resend = getResendClient();
   if (!resend) return;
 
@@ -118,15 +125,15 @@ export async function sendTeamInviteEmail({
   await resend.emails.send({
     from: fromEmail,
     to,
-    subject: "You have been invited to an Effluxa Business workspace",
+    subject: copy.inviteSubject,
     html: `
       <div style="font-family: Arial, sans-serif; line-height: 1.6;">
-        <h2>You're invited to Effluxa</h2>
-        <p>${escapeHtml(ownerEmail)} invited you to join their Effluxa Business workspace.</p>
-        <p>Use this same email address to create your account or log in.</p>
+        <h2>${copy.inviteTitle}</h2>
+        <p>${escapeHtml(ownerEmail)} ${copy.inviteBody}</p>
+        <p>${copy.inviteBody2}</p>
         <p>
           <a href="${appUrl}/signup" style="display:inline-block;background:#0f172a;color:white;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">
-            Join Workspace
+            ${copy.inviteButton}
           </a>
         </p>
       </div>
@@ -277,9 +284,12 @@ export async function sendControlActionReminderEmail({
 
 export async function sendWelcomeEmail({
   to,
+  language,
 }: {
   to: string;
+  language?: string | null;
 }) {
+  const copy = mailCopy(mailLocale(language));
   const resend = getResendClient();
   if (!resend) return;
 
@@ -292,25 +302,19 @@ export async function sendWelcomeEmail({
   await resend.emails.send({
     from: fromEmail,
     to,
-    subject: "Welcome to Effluxa",
+    subject: copy.welcomeSubject,
     html: `
       <div style="font-family: Arial, sans-serif; line-height: 1.6; color:#0f172a;">
-        <h2>Welcome to Effluxa</h2>
-
-        <p>Your AI financial intelligence workspace is ready.</p>
-
-        <p>Start by uploading a financial file such as an invoice, statement, CSV export, or Excel report.</p>
-
+        <h2>${copy.welcomeTitle}</h2>
+        <p>${copy.welcomeBody}</p>
+        <p>${copy.welcomeBody2}</p>
         <p>
           <a href="${appUrl}/dashboard/upload"
              style="display:inline-block;background:#0f172a;color:white;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">
-            Upload Your First Audit
+            ${copy.welcomeButton}
           </a>
         </p>
-
-        <p style="font-size:12px;color:#64748b;margin-top:30px;">
-          Effluxa reports are AI-generated and provided for informational purposes only.
-        </p>
+        <p style="font-size:12px;color:#64748b;margin-top:30px;">${copy.welcomeNote}</p>
       </div>
     `,
   });
@@ -319,9 +323,12 @@ export async function sendWelcomeEmail({
 
 export async function sendFirstAuditReminderEmail({
   to,
+  language,
 }: {
   to: string;
+  language?: string | null;
 }) {
+  const copy = mailCopy(mailLocale(language));
   const resend = getResendClient();
   if (!resend) return;
 
@@ -334,25 +341,18 @@ export async function sendFirstAuditReminderEmail({
   await resend.emails.send({
     from: fromEmail,
     to,
-    subject: "Your first Effluxa audit is waiting",
+    subject: copy.reminderSubject,
     html: `
       <div style="font-family: Arial, sans-serif; line-height: 1.6; color:#0f172a;">
-        <h2>Ready to find hidden financial leakage?</h2>
-
-        <p>You created your Effluxa account, but haven’t uploaded your first financial file yet.</p>
-
-        <p>Upload an invoice, statement, CSV export, or Excel report and Effluxa will generate your first AI financial leak audit.</p>
-
+        <h2>${copy.reminderTitle}</h2>
+        <p>${copy.reminderBody}</p>
         <p>
           <a href="${appUrl}/dashboard/upload"
              style="display:inline-block;background:#0f172a;color:white;padding:14px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">
-            Upload First Audit
+            ${copy.reminderButton}
           </a>
         </p>
-
-        <p style="font-size:12px;color:#64748b;margin-top:30px;">
-          Effluxa reports are AI-generated and provided for informational purposes only.
-        </p>
+        <p style="font-size:12px;color:#64748b;margin-top:30px;">${copy.welcomeNote}</p>
       </div>
     `,
   });

@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import BusinessUpgradeButton from "./BusinessUpgradeButton";
 import { getWorkspaceOwner } from "@/lib/workspace";
 import { displayPlanLabel } from "@/lib/planDisplay";
+import { resolveAccountLocale, t as appT, type AppLocale } from "@/lib/i18n";
 import type { SubscriptionPlan } from "@/components/subscription/SubscriptionButton";
 
 export const dynamic = "force-dynamic";
@@ -48,6 +49,10 @@ export default async function DashboardPage({
   searchParams?: { plan?: string };
 }) {
   const user = await getUser();
+  const appLocale: AppLocale = resolveAccountLocale({
+    cookieLocale: cookies().get("effluxa_locale")?.value,
+    accountLanguage: user?.preferredLanguage,
+  });
 
   if (!user) redirect("/login");
 
@@ -291,10 +296,10 @@ export default async function DashboardPage({
     <div className="dash">
       <div className="dash-head">
         <div>
-          <p className="dash-eyebrow">Workspace overview</p>
-          <h1 className="dash-title">Welcome back</h1>
+          <p className="dash-eyebrow">{appT(appLocale, "dash.eyebrow")}</p>
+          <h1 className="dash-title">{appT(appLocale, "dash.welcome")}</h1>
           <p className="dash-sub">
-            Run a leakage review, see what changed since the last period, and keep every file in one place.
+            {appT(appLocale, "dash.subtitle")}
           </p>
         </div>
         <div className="dash-head-actions">
@@ -321,8 +326,8 @@ export default async function DashboardPage({
 
       {totalAudits === 0 && (
         <section className="dash-hero">
-          <p className="dash-eyebrow">First audit</p>
-          <h2>Run your first audit in about two minutes</h2>
+          <p className="dash-eyebrow">{appT(appLocale, "dash.firstAudit")}</p>
+          <h2>{appT(appLocale, "dash.firstAuditTitle")}</h2>
           <p>
             Upload one financial file. Effluxa extracts the records, applies 32 control rules and returns a ranked
             list of what to review first, with source evidence for each finding.
@@ -330,12 +335,12 @@ export default async function DashboardPage({
           <div className="dash-hero-steps">
             <div className="dash-hero-step">
               <div className="dash-hero-step-index">01</div>
-              <div className="dash-hero-step-title">Upload</div>
-              <p>PDF invoices, bank statement, CSV or Excel export.</p>
+              <div className="dash-hero-step-title">{appT(appLocale, "dash.step1")}</div>
+              <p>{appT(appLocale, "dash.step1Body")}</p>
             </div>
             <div className="dash-hero-step">
               <div className="dash-hero-step-index">02</div>
-              <div className="dash-hero-step-title">Review</div>
+              <div className="dash-hero-step-title">{appT(appLocale, "dash.step2")}</div>
               <p>Start with the top findings. Every one carries evidence and confidence.</p>
             </div>
             <div className="dash-hero-step">
@@ -358,12 +363,12 @@ export default async function DashboardPage({
       {totalAudits > 0 && (
       <div className="dash-metrics">
         <div className="dash-metric">
-          <div className="dash-metric-label">Audits</div>
+          <div className="dash-metric-label">{appT(appLocale, "dash.metric.audits")}</div>
           <div className="dash-metric-value">{totalAudits}</div>
           <div className="dash-metric-hint">{unlockedAudits} unlocked</div>
         </div>
         <div className="dash-metric">
-          <div className="dash-metric-label">Average score</div>
+          <div className="dash-metric-label">{appT(appLocale, "dash.metric.avgScore")}</div>
           <div className="dash-metric-value">
             {reports.length > 0 ? `${averageLeakageScore}/100` : "—"}
           </div>
@@ -372,7 +377,7 @@ export default async function DashboardPage({
           </div>
         </div>
         <div className="dash-metric">
-          <div className="dash-metric-label">Savings identified</div>
+          <div className="dash-metric-label">{appT(appLocale, "dash.metric.savings")}</div>
           <div className="dash-metric-value">
             {totalEstimatedSavings > 0 ? eur(Math.round(totalEstimatedSavings)) : "—"}
           </div>
@@ -392,7 +397,7 @@ export default async function DashboardPage({
         <div className="dash-main">
           <section className="dash-card">
             <div className="dash-card-head">
-              <h2 className="dash-card-title">Recent audits</h2>
+              <h2 className="dash-card-title">{appT(appLocale, "dash.recent")}</h2>
               <Link href="/dashboard/reports" className="dash-link">
                 View all
               </Link>
@@ -511,7 +516,7 @@ export default async function DashboardPage({
 
           <section className="dash-card">
             <div className="dash-card-head">
-              <h2 className="dash-card-title">Getting started</h2>
+              <h2 className="dash-card-title">{appT(appLocale, "dash.gettingStarted")}</h2>
               <span className="dash-meta">
                 {onboardingCompleted}/{onboardingSteps.length}
               </span>
@@ -541,7 +546,7 @@ export default async function DashboardPage({
 
           <section className="dash-card">
             <div className="dash-card-head">
-              <h2 className="dash-card-title">New audit</h2>
+              <h2 className="dash-card-title">{appT(appLocale, "dash.newAudit")}</h2>
             </div>
             <p className="dash-upgrade-note" style={{ marginTop: 0 }}>
               Upload an invoice batch, statement, CSV or Excel export. Every finding carries source evidence.
@@ -552,7 +557,7 @@ export default async function DashboardPage({
                 className="dash-btn dash-btn-primary"
                 style={{ width: "100%" }}
               >
-                Upload financial file
+                {appT(appLocale, "dash.uploadFile")}
               </Link>
             </div>
           </section>

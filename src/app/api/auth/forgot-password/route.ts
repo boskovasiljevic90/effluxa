@@ -56,6 +56,7 @@ export async function POST(req: NextRequest) {
     await sendPasswordResetEmail({
       to: email,
       resetUrl,
+      language: (user as { preferredLanguage?: string | null } | null)?.preferredLanguage,
     });
 
     return NextResponse.json({

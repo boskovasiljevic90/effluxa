@@ -101,6 +101,7 @@ export async function POST(req: NextRequest) {
     await sendTeamInviteEmail({
       to: normalizedEmail,
       ownerEmail: workspace.owner.email,
+      language: user.preferredLanguage,
     });
 
     await trackEvent({

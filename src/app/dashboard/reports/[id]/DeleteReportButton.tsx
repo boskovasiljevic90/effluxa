@@ -1,6 +1,6 @@
 "use client";
 
-export default function DeleteReportButton({ reportId }: { reportId: string }) {
+export default function DeleteReportButton({ reportId, label = "Delete Report" }: { reportId: string; label?: string }) {
   async function handleDelete() {
     const confirmed = window.confirm(
       "Are you sure you want to delete this report? This action cannot be undone."
@@ -34,7 +34,7 @@ export default function DeleteReportButton({ reportId }: { reportId: string }) {
         cursor: "pointer",
       }}
     >
-      Delete Report
+      {label}
     </button>
   );
 }
