@@ -108,7 +108,7 @@ export default function SignupPage() {
 
   return (
     <div className="page-container">
-      <PublicHeader />
+      <PublicHeader locale={locale} />
       <div
         className="auth-grid"
         style={{

@@ -41,7 +41,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="public-dark-page" style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a" }}>
-      <PublicHeader />
+      <PublicHeader locale={locale} />
 
       <main style={{ maxWidth: "520px", margin: "0 auto", padding: "80px 24px" }}>
         <h1 style={{ fontSize: "42px", fontWeight: 900 }}>

@@ -39,7 +39,7 @@ export default async function PartnerPage() {
     return (
       <main className="public-dark-page" style={{ background: "#0b1020", color: "#f8fafc", minHeight: "100vh" }}>
         <section style={{ maxWidth: "860px", margin: "0 auto", padding: "32px 24px 80px" }}>
-          <PublicHeader />
+          <PublicHeader locale={locale} />
           <div style={{ marginTop: "60px" }}>
             <h1 style={{ fontSize: "40px", fontWeight: 950, letterSpacing: "-1.4px" }}>{appT(locale, "partner.inactive")}</h1>
             <p style={{ marginTop: "16px", color: "#cbd5e1", lineHeight: 1.7 }}>
@@ -51,7 +51,7 @@ export default async function PartnerPage() {
             </Link>
           </div>
         </section>
-        <PublicFooter />
+        <PublicFooter locale={locale} />
       </main>
     );
   }

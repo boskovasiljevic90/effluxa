@@ -63,7 +63,7 @@ export default function LoginPage() {
 
   return (
     <div className="page-container">
-      <PublicHeader />
+      <PublicHeader locale={locale} />
       <div
         className="auth-grid"
         style={{
