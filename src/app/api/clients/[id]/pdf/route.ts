@@ -161,21 +161,21 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
     );
 
     if (client.notes) {
-      section("Client Notes");
+      section(L.clientNotes);
       paragraph(client.notes);
     }
 
-    section("Portfolio Metrics");
+    section(L.portfolioMetrics);
     text(`${L.totalAudits}: ${totalAudits}`, 12, true);
     text(`${L.potentialSavings}: EUR ${totalSavings.toLocaleString()}`, 12, true, rgb(0, 0.45, 0.15));
     text(`${L.averageScore}: ${averageLeakage}/100`, 12, true);
     text(`${L.highestRisk}: ${highestRisk}/100`, 12, true);
     text(`${L.clientHealth}: ${healthStatus}`, 12, true);
 
-    section("Recent Audits");
+    section(L.recentAudits);
 
     if (client.uploads.length === 0) {
-      paragraph("No audits attached to this client yet.");
+      paragraph(L.noClientAudits);
     } else {
       for (const upload of client.uploads.slice(0, 20)) {
         const data = upload.parsedData as any;
