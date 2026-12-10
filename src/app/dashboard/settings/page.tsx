@@ -57,7 +57,7 @@ export default async function SettingsPage() {
         <div>
           <div className="page-title">{appT(locale, "settings.title")}</div>
           <p className="gray" style={{ marginTop: "8px" }}>
-            Manage your Effluxa account, plan, and support access.
+            {appT(locale, "settings.subtitle")}
           </p>
         </div>
       </div>
@@ -140,7 +140,7 @@ export default async function SettingsPage() {
 
           <Link href="/contact">
             <button className="primary-button" style={{ marginTop: "18px" }}>
-              Contact Support
+              {appT(locale, "settings.contactSupport")}
             </button>
           </Link>
         </div>
@@ -162,7 +162,7 @@ export default async function SettingsPage() {
           <div className="card full-width">
             <div className="card-title">{appT(locale, "settings.manage")}</div>
             <p className="gray" style={{ lineHeight: 1.7 }}>
-              Update payment method, view invoices, or manage your subscription.
+              {appT(locale, "settings.billingHelp")}
             </p>
             <BillingPortalButton />
           </div>
@@ -171,7 +171,7 @@ export default async function SettingsPage() {
         <div className="card full-width">
           <div className="card-title">{appT(locale, "settings.preferences")}</div>
           <p className="gray">
-            Choose which automated Effluxa emails you want to receive.
+            {appT(locale, "settings.prefsHelp")}
           </p>
 
           <EmailPreferencesForm
@@ -184,7 +184,7 @@ export default async function SettingsPage() {
         <div className="card full-width">
           <div className="card-title">{appT(locale, "settings.password")}</div>
           <p className="gray">
-            Update your account password securely.
+            {appT(locale, "settings.passwordHelp")}
           </p>
           <ChangePasswordForm />
         </div>

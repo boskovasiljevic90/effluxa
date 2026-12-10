@@ -8,6 +8,8 @@ import { redirect } from "next/navigation";
 import { getWorkspaceOwner } from "@/lib/workspace";
 import { isFallbackReport } from "@/lib/reportDisplay";
 import AuditJobCard from "./AuditJobCard";
+import { getUiLocale } from "@/lib/locale.server";
+import { t as appT } from "@/lib/i18n";
 
 async function getUser() {
   const token = cookies().get("token")?.value;
@@ -38,6 +40,8 @@ export default async function ReportsPage({
   const user = await getUser();
 
   if (!user) redirect("/login");
+
+  const locale = getUiLocale(user?.preferredLanguage);
 
   const workspace = await getWorkspaceOwner(user);
 
@@ -139,19 +143,19 @@ export default async function ReportsPage({
     <div className="dash">
       <div className="dash-head">
         <div>
-          <p className="dash-eyebrow">Reports</p>
-          <h1 className="dash-title">Audit reports</h1>
-          <p className="dash-sub">Search, filter and open previous Effluxa financial leak audits.</p>
+          <p className="dash-eyebrow">{appT(locale, "nav.reports")}</p>
+          <h1 className="dash-title">{appT(locale, "reports.title")}</h1>
+          <p className="dash-sub">{appT(locale, "reports.subtitle")}</p>
         </div>
         <div className="dash-head-actions">
           <a href="/api/reports/pdf" className="dash-btn dash-btn-ghost">
-            Export PDF
+            {appT(locale, "reports.exportPdf")}
           </a>
           <a href="/api/reports/export" className="dash-btn dash-btn-ghost">
-            Export CSV
+            {appT(locale, "reports.exportCsv")}
           </a>
           <Link href="/dashboard/upload" className="dash-btn dash-btn-primary">
-            New audit
+            {appT(locale, "reports.newAudit")}
           </Link>
         </div>
       </div>

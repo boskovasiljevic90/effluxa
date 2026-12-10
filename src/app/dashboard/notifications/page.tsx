@@ -65,7 +65,7 @@ export default async function NotificationsPage() {
         <div>
           <div className="page-title">{appT(locale, "notif.title")}</div>
           <p className="gray" style={{ marginTop: "10px" }}>
-            Recent workspace activity, automation events, and account updates.
+            {appT(locale, "notif.subtitle")}
           </p>
         </div>
 
@@ -103,7 +103,7 @@ export default async function NotificationsPage() {
                   {event.reportId && (
                     <div style={{ marginTop: "10px" }}>
                       <Link href={`/dashboard/reports/${event.reportId}`} style={{ color: "#60a5fa" }}>
-                        Open related report
+                        {appT(locale, "notif.openReport")}
                       </Link>
                     </div>
                   )}
