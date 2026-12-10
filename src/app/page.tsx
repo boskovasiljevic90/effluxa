@@ -253,7 +253,7 @@ export default function HomePage() {
         >
           <div>
             <div className="eyebrow" style={{ color: "#c7d2fe" }}>Video tutorial · no account needed</div>
-            <h3 style={{ marginTop: "8px", fontSize: "24px", fontWeight: 950, color: "#f8fafc" }}>Watch how every plan works, in two minutes</h3>
+            <h3 style={{ marginTop: "8px", fontSize: "24px", fontWeight: 950, color: "#f8fafc" }}>Watch how every plan works, in 21 minutes</h3>
             <p style={{ marginTop: "8px", color: "#cbd5e1", lineHeight: 1.65, maxWidth: "640px" }}>
               A narrated walkthrough of the free check, the full audit, the Pro dashboard, Agency client workspaces and partner white-label credits — in English, German and Dutch.
             </p>

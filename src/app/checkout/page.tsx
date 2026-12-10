@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import EffluxaBrand from "@/components/EffluxaBrand";
+import { useAppLocale } from "@/lib/i18n/useAppLocale";
 
 type PaddleCheckoutEvent = {
   name?: string;
@@ -22,13 +23,21 @@ declare global {
         eventCallback?: (event: PaddleCheckoutEvent) => void;
       }) => void;
       Checkout: {
-        open: (options: { transactionId: string }) => void;
+        open: (options: { transactionId: string; settings?: { locale?: string } }) => void;
       };
     };
   }
 }
 
+const CHECKOUT_COPY = {
+  en: { secure: "Secure checkout", title: "Complete your payment", body: "{copy.body}", loading: "Loading checkout…", error: "Checkout is temporarily unavailable. Please try again later." },
+  de: { secure: "Sichere Zahlung", title: "Zahlung abschließen", body: "Paddle übernimmt sicher Zahlung, Steuern, Belege und Aboverwaltung.", loading: "Checkout wird geladen…", error: "Checkout ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut." },
+  nl: { secure: "Veilige betaling", title: "Rond uw betaling af", body: "Paddle verwerkt veilig betaling, belasting, bonnen en abonnementsbeheer.", loading: "Checkout wordt geladen…", error: "Checkout is tijdelijk niet beschikbaar. Probeer het later opnieuw." },
+} as const;
+
 export default function CheckoutPage() {
+  const locale = useAppLocale();
+  const copy = CHECKOUT_COPY[locale];
   const [error, setError] = useState<string | null>(null);
   const initialized = useRef(false);
   const token = process.env.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN?.replace(/\\[rn]/g, "").trim();
@@ -43,7 +52,7 @@ export default function CheckoutPage() {
     }
 
     if (!token || !window.Paddle?.Checkout) {
-      setError("Checkout is temporarily unavailable. Please try again later.");
+      setError(copy.error);
       return;
     }
 
@@ -58,7 +67,7 @@ export default function CheckoutPage() {
         token,
         eventCallback: (event) => {
           if (event.name === "checkout.error") {
-            setError("Checkout is temporarily unavailable. Please try again later.");
+            setError(copy.error);
             return;
           }
 
@@ -80,11 +89,11 @@ export default function CheckoutPage() {
       const transactionId = new URLSearchParams(window.location.search).get("_ptxn");
 
       if (transactionId) {
-        window.Paddle.Checkout.open({ transactionId });
+        window.Paddle.Checkout.open({ transactionId, settings: { locale } });
       }
     } catch {
       initialized.current = false;
-      setError("Checkout is temporarily unavailable. Please try again later.");
+      setError(copy.error);
     }
   }
 
@@ -101,7 +110,7 @@ export default function CheckoutPage() {
 
     const timeout = window.setTimeout(() => {
       if (!initialized.current && !error) {
-        setError("Checkout is temporarily unavailable. Please try again later.");
+        setError(copy.error);
       }
     }, 10000);
 
@@ -122,12 +131,12 @@ export default function CheckoutPage() {
 
       <div style={{ maxWidth: "760px", margin: "0 auto", textAlign: "center" }}>
         <EffluxaBrand className="checkout-brand" />
-        <p style={{ color: "#2563eb", fontWeight: 700 }}>Secure checkout</p>
-        <h1 style={{ fontSize: "40px", margin: "16px 0" }}>Complete your payment</h1>
+        <p style={{ color: "#2563eb", fontWeight: 700 }}>{copy.secure}</p>
+        <h1 style={{ fontSize: "40px", margin: "16px 0" }}>{copy.title}</h1>
         <p style={{ color: "#475569", lineHeight: 1.7 }}>
           Paddle securely handles payment, tax, receipts and subscription management.
         </p>
-        {!error && <p style={{ marginTop: "32px", color: "#64748b" }}>Loading checkout…</p>}
+        {!error && <p style={{ marginTop: "32px", color: "#64748b" }}>{copy.loading}</p>}
         {error && <p style={{ marginTop: "32px", color: "#b91c1c" }}>{error}</p>}
       </div>
     </main>
