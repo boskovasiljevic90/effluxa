@@ -330,6 +330,18 @@ Prvi talas: **20 poslato**, 0 hard bounce, 0 spam; 3 otvaranja. Preostalih 80 za
 
 Napomena: 8 mejlova iz prvog pokušaja palo je na **401** jer se javna IP menja a Brevo ima IP allowlist; ponovljeni pokušaj je prošao. Sender sada ima automatski retry (3 pokušaja). Preporuka ostaje da se IP restrikcija u Brevu isključi.
 
+## Partner outreach: talas 2 (10.12.2026)
+
+Talas 2: **39 pokušaja, 38 poslato, 1 hard bounce**. Ukupno **58/100** kontaktirano.
+
+- 1 hard bounce (`bookkeeping@mdcpaccountancy.co.uk`, 550 mailbox not found) → dodat u suppression, status `hard_bounce`.
+- 1 soft bounce (`contact@systematicbooks.com`, timeout) → ostaje u listi.
+- 0 spam prijava; 20 jedinstvenih otvaranja; **2 klika na `/partners/white-label` i `/methodology`**.
+- Brevo je na startu talasa imao ispad (503); sender sada ima retry za 5xx i fail-fast posle 3 uzastopne greške.
+- Nema novih partner naloga u bazi.
+
+Topli lead: `enquiries@cfwaccountants.co.uk` otvorio je i kliknuo white-label stranicu više puta.
+
 ## Ograničenja trenutnog stanja
 
 - Vercel je sada **Pro**: cron radi na 2 minuta (job recovery) i 1 sat (nurture).
