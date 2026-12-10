@@ -1,5 +1,6 @@
 import OpenAI from "openai";
 import * as XLSX from "xlsx";
+import { normalizeAccountingText } from "@/lib/accountingFormats";
 import { buildFallbackAuditReport, normalizeAuditReport, shouldUseFallbackReport } from "@/lib/reportQuality";
 import { extractText } from "@/lib/fileParser";
 import { analyzeAuditV2 } from "@/lib/audit-v2";
@@ -133,17 +134,19 @@ async function extractFinancialText(file: File) {
   const lowerName = file.name.toLowerCase();
 
   if (lowerName.endsWith(".csv")) {
-    return file.text();
+    const raw = await file.text();
+    return normalizeAccountingText(raw).text;
   }
 
   if (lowerName.endsWith(".xlsx") || lowerName.endsWith(".xls")) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const workbook = XLSX.read(buffer, { type: "buffer" });
 
-    return workbook.SheetNames.map((sheetName) => {
+    const raw = workbook.SheetNames.map((sheetName) => {
       const sheet = workbook.Sheets[sheetName];
       return `Sheet: ${sheetName}\n${XLSX.utils.sheet_to_csv(sheet)}`;
     }).join("\n\n");
+    return normalizeAccountingText(raw).text;
   }
 
   if (lowerName.endsWith(".pdf")) {
