@@ -86,7 +86,7 @@ export default function InstantAuditPage() {
             <a href="/sample-audit">See a sample report instead</a>
           </video>
           <p style={{ marginTop: "10px", color: "#94a3b8", fontSize: "13px" }}>
-            40-second silent demo: upload one file, read the findings, follow the evidence.
+            40-second walkthrough with narration: upload one file, read the findings, follow the evidence.
           </p>
         </div>
 
