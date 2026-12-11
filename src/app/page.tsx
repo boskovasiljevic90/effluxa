@@ -375,8 +375,8 @@ export default function HomePage() {
       <section style={{ maxWidth: "1100px", margin: "0 auto", padding: "10px 24px 40px" }}>
   <Link href="/how-it-works" style={{ display: "block", padding: "26px 28px", borderRadius: "22px", border: "1px solid rgba(148,163,184,0.22)", background: "rgba(255,255,255,0.045)", textDecoration: "none", color: "#f8fafc" }}>
     <div className="eyebrow" style={{ color: "#93c5fd" }}>Video tutorial</div>
-    <h3 style={{ marginTop: "8px", fontSize: "24px", fontWeight: 950, color: "#f8fafc" }}>Watch how every feature works, in 7 minutes</h3>
-    <p style={{ marginTop: "8px", color: "#cbd5e1" }}>11 chapters in English, German and Dutch: the free check, the full report, sharing, Agency workspaces, partner credits and the Advisor.</p>
+    <h3 style={{ marginTop: "8px", fontSize: "24px", fontWeight: 950, color: "#f8fafc" }}>Watch how every feature works, in 8 minutes</h3>
+    <p style={{ marginTop: "8px", color: "#cbd5e1" }}>14 chapters in English, German and Dutch: the free check, the full report, sharing, Agency workspaces, partner credits and the Advisor.</p>
     <span style={{ display: "inline-block", marginTop: "14px", color: "#93c5fd", fontWeight: 800 }}>Open the tutorial →</span>
   </Link>
 </section>

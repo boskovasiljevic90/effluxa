@@ -24,6 +24,9 @@ const CHAPTERS: Record<string, TutorialChapter[]> = {
     { start: 310.9, title: 'Agency client workspaces' },
     { start: 343.0, title: 'Partner credits and white-label' },
     { start: 376.9, title: 'Notifications, formats and mobile' },
+    { start: 410.5, title: 'Team and roles' },
+    { start: 428.1, title: 'On a phone' },
+    { start: 445.8, title: 'Formats and controls' },
   ],
   de: [
     { start: 0, title: 'Die kostenlose Prüfung' },
@@ -37,6 +40,9 @@ const CHAPTERS: Record<string, TutorialChapter[]> = {
     { start: 314.0, title: 'Agentur-Kundenarbeitsbereiche' },
     { start: 346.6, title: 'Partner-Credits und White-Label' },
     { start: 380.8, title: 'Benachrichtigungen, Formate und Mobil' },
+    { start: 414.8, title: 'Team und Rollen' },
+    { start: 432.8, title: 'Auf dem Telefon' },
+    { start: 450.9, title: 'Formate und Kontrollen' },
   ],
   nl: [
     { start: 0, title: 'De gratis controle' },
@@ -50,6 +56,9 @@ const CHAPTERS: Record<string, TutorialChapter[]> = {
     { start: 314.0, title: 'Agency-klantwerkruimtes' },
     { start: 346.6, title: 'Partnercredits en white-label' },
     { start: 380.8, title: 'Meldingen, formaten en mobiel' },
+    { start: 414.8, title: 'Team en rollen' },
+    { start: 432.8, title: 'Op de telefoon' },
+    { start: 450.9, title: 'Formaten en controles' },
   ],
 };
 
@@ -57,7 +66,7 @@ const COPY = {
   en: {
     eyebrow: "Video tutorial",
     title: "Every feature, screen by screen.",
-    lead: "11 chapters, 7 minutes. The free check, the full audit with every report section, exports and sharing, plans, Agency client workspaces, partner credits, free tools and the Advisor. Narration in English, German and Dutch.",
+    lead: "14 chapters, 8 minutes. The free check, the full audit with every report section, exports and sharing, plans, Agency client workspaces, partner credits, free tools and the Advisor. Narration in English, German and Dutch.",
     chapters: "Chapters",
     note: "Each chapter is a separate recording of the real product. Click a chapter to jump to that point.",
     cta: "Run the free check",
@@ -65,7 +74,7 @@ const COPY = {
   de: {
     eyebrow: "Video-Tutorial",
     title: "Jede Funktion, Bildschirm für Bildschirm.",
-    lead: "11 Kapitel, 7 Minuten. Kostenlose Prüfung, vollständige Prüfung mit allen Berichtsabschnitten, Export und Teilen, Tarife, Agentur-Kundenarbeitsbereiche, Partner-Credits, kostenlose Werkzeuge und der Advisor. Narration auf Englisch, Deutsch und Niederländisch.",
+    lead: "14 Kapitel, 8 Minuten. Kostenlose Prüfung, vollständige Prüfung mit allen Berichtsabschnitten, Export und Teilen, Tarife, Agentur-Kundenarbeitsbereiche, Partner-Credits, kostenlose Werkzeuge und der Advisor. Narration auf Englisch, Deutsch und Niederländisch.",
     chapters: "Kapitel",
     note: "Jedes Kapitel ist eine eigene Aufnahme des echten Produkts. Klicken Sie ein Kapitel an, um dorthin zu springen.",
     cta: "Kostenlose Prüfung starten",
@@ -73,14 +82,14 @@ const COPY = {
   nl: {
     eyebrow: "Video-tutorial",
     title: "Elke functie, scherm voor scherm.",
-    lead: "11 hoofdstukken, 7 minuten. Gratis controle, volledige controle met alle rapportsecties, export en delen, plannen, Agency-klantwerkruimtes, partnercredits, gratis instrumenten en de Advisor. Narratie in Engels, Duits en Nederlands.",
+    lead: "14 hoofdstukken, 8 minuten. Gratis controle, volledige controle met alle rapportsecties, export en delen, plannen, Agency-klantwerkruimtes, partnercredits, gratis instrumenten en de Advisor. Narratie in Engels, Duits en Nederlands.",
     chapters: "Hoofdstukken",
     note: "Elk hoofdstuk is een aparte opname van het echte product. Klik op een hoofdstuk om daarheen te springen.",
     cta: "Gratis controle starten",
   },
 } as const;
 
-const TOTAL: Record<string, string> = { en: "6:50", de: "6:55", nl: "6:55" };
+const TOTAL: Record<string, string> = { en: "7:46", de: "7:51", nl: "7:51" };
 
 export default function HowItWorksPage({ searchParams }: { searchParams?: { lang?: string } }) {
   const locale = getUiLocale();
