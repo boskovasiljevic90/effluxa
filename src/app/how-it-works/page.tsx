@@ -70,6 +70,7 @@ const COPY = {
     chapters: "Chapters",
     note: "Each chapter is a separate recording of the real product. Click a chapter to jump to that point.",
     cta: "Run the free check",
+    sample: "Sample audit report", tools: "Free tools", whiteLabel: "White-label for firms",
   },
   de: {
     eyebrow: "Video-Tutorial",
@@ -78,6 +79,7 @@ const COPY = {
     chapters: "Kapitel",
     note: "Jedes Kapitel ist eine eigene Aufnahme des echten Produkts. Klicken Sie ein Kapitel an, um dorthin zu springen.",
     cta: "Kostenlose Prüfung starten",
+    sample: "Beispielbericht", tools: "Kostenlose Werkzeuge", whiteLabel: "White-Label für Kanzleien",
   },
   nl: {
     eyebrow: "Video-tutorial",
@@ -86,6 +88,7 @@ const COPY = {
     chapters: "Hoofdstukken",
     note: "Elk hoofdstuk is een aparte opname van het echte product. Klik op een hoofdstuk om daarheen te springen.",
     cta: "Gratis controle starten",
+    sample: "Voorbeeldrapport", tools: "Gratis instrumenten", whiteLabel: "White-label voor kantoren",
   },
 } as const;
 
@@ -113,11 +116,11 @@ export default function HowItWorksPage({ searchParams }: { searchParams?: { lang
         <div style={{ marginTop: "30px", maxWidth: "900px" }}>
           <TutorialPlayer lang={lang} chapters={CHAPTERS[lang]} captions={{ chapters: copy.chapters, note: copy.note, cta: copy.cta }} />
           <p style={{ marginTop: "22px", color: "#94a3b8", fontSize: "13.5px" }}>
-            <Link href="/sample-audit" style={{ color: "#93c5fd" }}>Sample audit report</Link>
+            <Link href={lang === "de" ? "/de/sample-audit" : lang === "nl" ? "/nl/sample-audit" : "/sample-audit"} style={{ color: "#93c5fd" }}>{copy.sample}</Link>
             {" · "}
-            <Link href="/tools" style={{ color: "#93c5fd" }}>Free tools</Link>
+            <Link href="/tools" style={{ color: "#93c5fd" }}>{copy.tools}</Link>
             {" · "}
-            <Link href="/partners/white-label" style={{ color: "#93c5fd" }}>White-label for firms</Link>
+            <Link href="/partners/white-label" style={{ color: "#93c5fd" }}>{copy.whiteLabel}</Link>
           </p>
         </div>
 
