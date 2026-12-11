@@ -336,6 +336,8 @@ const EN: Dict = {
   "settings.deleteMine": "Delete my account",
   "settings.deleting": "Deleting account...",
 
+  "report.generateShare": "Generate Share Link",
+
 };
 
 const DE: Dict = {
@@ -642,6 +644,8 @@ const DE: Dict = {
   "settings.deleteMine": "Mein Konto löschen",
   "settings.deleting": "Konto wird gelöscht…",
 
+  "report.generateShare": "Freigabelink erstellen",
+
 };
 
 const NL: Dict = {
@@ -947,6 +951,8 @@ const NL: Dict = {
 
   "settings.deleteMine": "Mijn account verwijderen",
   "settings.deleting": "Account wordt verwijderd…",
+
+  "report.generateShare": "Deellink aanmaken",
 
 };
 

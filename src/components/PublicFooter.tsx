@@ -6,7 +6,7 @@ const FOOTER_COPY = {
     whiteLabel: "White-label for firms", tools: "Free tools", duplicate: "Duplicate invoice finder",
     priceCreep: "Price creep checker", overlap: "Software overlap scanner", compare: "Comparisons",
     useCases: "Use cases", security: "Security & DPA", privacy: "Privacy Policy", terms: "Terms of Service",
-    contact: "Contact", login: "Login", legalNote: "", stayConnected: "Stay connected", follow: "Follow Effluxa on LinkedIn", socialNote: "{copy.socialNote}",
+    contact: "Contact", login: "Login", legalNote: "", stayConnected: "Stay connected", follow: "Follow Effluxa on LinkedIn", socialNote: "Product news, financial insights and practical guidance.",
   },
   de: {
     whiteLabel: "White-Label für Kanzleien", tools: "Kostenlose Werkzeuge", duplicate: "Doppelte Rechnungen finden",
@@ -74,7 +74,7 @@ export default function PublicFooter({ locale = "en" }: { locale?: keyof typeof 
 
       <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
         <Link href="/partners/white-label">{copy.whiteLabel}</Link>
-        <Link href="/#how-it-works">How it works</Link>
+        <Link href="/how-it-works">Video tutorial</Link>
         <Link href="/tools">{copy.tools}</Link>
         <Link href="/tools/duplicate-invoice-finder">{copy.duplicate}</Link>
         <Link href="/tools/vendor-price-creep-checker">{copy.priceCreep}</Link>

@@ -2,78 +2,116 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
+import TutorialPlayer, { type TutorialChapter } from "@/components/TutorialPlayer";
 import { getUiLocale } from "@/lib/locale.server";
 
 export const metadata: Metadata = {
-  title: "Video tutorial — in production | Effluxa",
-  description: "The Effluxa video tutorial is being re-recorded with scene-accurate highlights and narration. It is not published yet.",
-  robots: { index: false, follow: false },
+  title: "Video tutorial — every Effluxa feature | Effluxa",
+  description:
+    "A chapter-by-chapter walkthrough of Effluxa: the free check, the full audit, every report section, exports and sharing, plans, Agency client workspaces, partner credits, free tools and the Advisor. English, German and Dutch.",
+};
+
+const CHAPTERS: Record<string, TutorialChapter[]> = {
+  en: [
+    { start: 0, title: 'The free check' },
+    { start: 48.8, title: 'Account and dashboard' },
+    { start: 93.5, title: 'Export and share a report' },
+    { start: 133.9, title: 'Findings, evidence and actions' },
+    { start: 173.2, title: 'Plans and billing' },
+    { start: 212.7, title: 'Free tools' },
+    { start: 251.6, title: 'The Advisor' },
+    { start: 278.0, title: 'Security, billing and next step' },
+    { start: 310.9, title: 'Agency client workspaces' },
+    { start: 343.0, title: 'Partner credits and white-label' },
+    { start: 376.9, title: 'Notifications, formats and mobile' },
+  ],
+  de: [
+    { start: 0, title: 'Die kostenlose Prüfung' },
+    { start: 49.1, title: 'Konto und Dashboard' },
+    { start: 94.2, title: 'Bericht exportieren und teilen' },
+    { start: 135.1, title: 'Befunde, Belege und Maßnahmen' },
+    { start: 174.7, title: 'Tarife und Abrechnung' },
+    { start: 214.7, title: 'Kostenlose Werkzeuge' },
+    { start: 254.0, title: 'Der Advisor' },
+    { start: 280.8, title: 'Sicherheit, Abrechnung und nächster Schritt' },
+    { start: 314.0, title: 'Agentur-Kundenarbeitsbereiche' },
+    { start: 346.6, title: 'Partner-Credits und White-Label' },
+    { start: 380.8, title: 'Benachrichtigungen, Formate und Mobil' },
+  ],
+  nl: [
+    { start: 0, title: 'De gratis controle' },
+    { start: 49.1, title: 'Account en dashboard' },
+    { start: 94.2, title: 'Rapport exporteren en delen' },
+    { start: 135.1, title: 'Bevindingen, bewijs en acties' },
+    { start: 174.7, title: 'Plannen en facturatie' },
+    { start: 214.7, title: 'Gratis instrumenten' },
+    { start: 254.0, title: 'De Advisor' },
+    { start: 280.8, title: 'Beveiliging, facturatie en volgende stap' },
+    { start: 314.0, title: 'Agency-klantwerkruimtes' },
+    { start: 346.6, title: 'Partnercredits en white-label' },
+    { start: 380.8, title: 'Meldingen, formaten en mobiel' },
+  ],
 };
 
 const COPY = {
   en: {
     eyebrow: "Video tutorial",
-    title: "The tutorial is being re-recorded.",
-    body: "We are rebuilding the walkthrough so that every screen matches the sentence being spoken, with accurate highlights and a slower, clearer voice. It will be published here once each scene passes review.",
-    meanwhile: "In the meantime you can use the product directly:",
-    links: [
-      ["Run a free check on one file", "/instant"],
-      ["Open the sample report", "/sample-audit"],
-      ["See pricing and plans", "/#pricing"],
-      ["Partner programme", "/partners/white-label"],
-    ],
-    note: "No account is needed for the first check.",
+    title: "Every feature, screen by screen.",
+    lead: "11 chapters, 7 minutes. The free check, the full audit with every report section, exports and sharing, plans, Agency client workspaces, partner credits, free tools and the Advisor. Narration in English, German and Dutch.",
+    chapters: "Chapters",
+    note: "Each chapter is a separate recording of the real product. Click a chapter to jump to that point.",
+    cta: "Run the free check",
   },
   de: {
     eyebrow: "Video-Tutorial",
-    title: "Das Tutorial wird neu aufgenommen.",
-    body: "Wir bauen den Durchlauf neu, damit jede Szene genau zu dem Satz passt, der gesprochen wird — mit präzisen Markierungen und einer ruhigeren, klareren Stimme. Es wird hier veröffentlicht, sobald jede Szene geprüft ist.",
-    meanwhile: "Bis dahin können Sie das Produkt direkt nutzen:",
-    links: [
-      ["Kostenlose Prüfung für eine Datei", "/instant"],
-      ["Beispielbericht ansehen", "/de/sample-audit"],
-      ["Preise und Tarife", "/#pricing"],
-      ["Partnerprogramm", "/partners/white-label"],
-    ],
-    note: "Für die erste Prüfung ist kein Konto nötig.",
+    title: "Jede Funktion, Bildschirm für Bildschirm.",
+    lead: "11 Kapitel, 7 Minuten. Kostenlose Prüfung, vollständige Prüfung mit allen Berichtsabschnitten, Export und Teilen, Tarife, Agentur-Kundenarbeitsbereiche, Partner-Credits, kostenlose Werkzeuge und der Advisor. Narration auf Englisch, Deutsch und Niederländisch.",
+    chapters: "Kapitel",
+    note: "Jedes Kapitel ist eine eigene Aufnahme des echten Produkts. Klicken Sie ein Kapitel an, um dorthin zu springen.",
+    cta: "Kostenlose Prüfung starten",
   },
   nl: {
     eyebrow: "Video-tutorial",
-    title: "De tutorial wordt opnieuw opgenomen.",
-    body: "We bouwen de uitleg opnieuw op, zodat elk scherm precies past bij de zin die wordt gesproken — met nauwkeurige markeringen en een rustigere, duidelijkere stem. De tutorial verschijnt hier zodra elke scène is beoordeeld.",
-    meanwhile: "In de tussentijd kunt u het product direct gebruiken:",
-    links: [
-      ["Gratis controle op één bestand", "/instant"],
-      ["Voorbeeldrapport bekijken", "/nl/sample-audit"],
-      ["Prijzen en plannen", "/#pricing"],
-      ["Partnerprogramma", "/partners/white-label"],
-    ],
-    note: "Voor de eerste controle is geen account nodig.",
+    title: "Elke functie, scherm voor scherm.",
+    lead: "11 hoofdstukken, 7 minuten. Gratis controle, volledige controle met alle rapportsecties, export en delen, plannen, Agency-klantwerkruimtes, partnercredits, gratis instrumenten en de Advisor. Narratie in Engels, Duits en Nederlands.",
+    chapters: "Hoofdstukken",
+    note: "Elk hoofdstuk is een aparte opname van het echte product. Klik op een hoofdstuk om daarheen te springen.",
+    cta: "Gratis controle starten",
   },
 } as const;
 
-export default function HowItWorksPage() {
+const TOTAL: Record<string, string> = { en: "6:50", de: "6:55", nl: "6:55" };
+
+export default function HowItWorksPage({ searchParams }: { searchParams?: { lang?: string } }) {
   const locale = getUiLocale();
-  const copy = COPY[locale];
+  const requested = searchParams?.lang;
+  const lang = requested === "de" || requested === "nl" ? requested : locale;
+  const copy = COPY[lang];
 
   return (
     <main className="public-dark-page" style={{ background: "#0b1020", color: "#f8fafc", minHeight: "100vh" }}>
-      <section style={{ maxWidth: "900px", margin: "0 auto", padding: "32px 24px 90px" }}>
+      <section style={{ maxWidth: "1060px", margin: "0 auto", padding: "32px 24px 90px" }}>
         <PublicHeader locale={locale} />
-        <div style={{ marginTop: "64px" }}>
+        <div style={{ maxWidth: "820px", marginTop: "54px" }}>
           <div className="eyebrow" style={{ color: "#c7d2fe" }}>{copy.eyebrow}</div>
-          <h1 style={{ marginTop: "14px", fontSize: "48px", lineHeight: 1.05, letterSpacing: "-1.8px", fontWeight: 950 }}>
+          <h1 className="landing-hero-title" style={{ marginTop: "14px", fontSize: "52px", lineHeight: 1.04, letterSpacing: "-1.8px", fontWeight: 950 }}>
             {copy.title}
           </h1>
-          <p style={{ marginTop: "18px", fontSize: "19px", lineHeight: 1.7, color: "#cbd5e1" }}>{copy.body}</p>
-          <p style={{ marginTop: "34px", fontWeight: 800 }}>{copy.meanwhile}</p>
-          <ul style={{ marginTop: "14px", paddingLeft: "20px", lineHeight: 2, color: "#cbd5e1" }}>
-            {copy.links.map(([label, href]) => (
-              <li key={href}><Link href={href} style={{ color: "#93c5fd" }}>{label}</Link></li>
-            ))}
-          </ul>
-          <p style={{ marginTop: "24px", color: "#94a3b8", fontSize: "13.5px" }}>{copy.note}</p>
+          <p style={{ marginTop: "18px", fontSize: "19px", lineHeight: 1.7, color: "#cbd5e1" }}>{copy.lead}</p>
+          <p style={{ marginTop: "8px", color: "#93c5fd", fontWeight: 800, fontSize: "13.5px" }}>{TOTAL[lang]}</p>
         </div>
+
+        <div style={{ marginTop: "30px", maxWidth: "900px" }}>
+          <TutorialPlayer lang={lang} chapters={CHAPTERS[lang]} captions={{ chapters: copy.chapters, note: copy.note, cta: copy.cta }} />
+          <p style={{ marginTop: "22px", color: "#94a3b8", fontSize: "13.5px" }}>
+            <Link href="/sample-audit" style={{ color: "#93c5fd" }}>Sample audit report</Link>
+            {" · "}
+            <Link href="/tools" style={{ color: "#93c5fd" }}>Free tools</Link>
+            {" · "}
+            <Link href="/partners/white-label" style={{ color: "#93c5fd" }}>White-label for firms</Link>
+          </p>
+        </div>
+
         <PublicFooter locale={locale} />
       </section>
     </main>
