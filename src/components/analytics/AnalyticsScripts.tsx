@@ -17,6 +17,25 @@ export default function AnalyticsScripts() {
   const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
+    // Internal-traffic opt-out without GA admin access:
+    //   visit any page once with ?analytics=off (or ?analytics=on to clear).
+    // Stored in a first-party cookie so it sticks for this browser.
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const flag = params.get("analytics");
+      if (flag === "off") {
+        document.cookie = "effluxa_analytics_optout=1; path=/; max-age=31536000; samesite=lax";
+      } else if (flag === "on") {
+        document.cookie = "effluxa_analytics_optout=; path=/; max-age=0; samesite=lax";
+      }
+    } catch {
+      // ignore
+    }
+    const optedOut = document.cookie.split(";").some((part) => part.trim() === "effluxa_analytics_optout=1");
+    if (optedOut) {
+      setEnabled(false);
+      return;
+    }
     setEnabled(localStorage.getItem("effluxa_cookie_consent") === "accepted");
   }, []);
 
@@ -38,7 +57,8 @@ export default function AnalyticsScripts() {
               window.gtag = gtag;
               gtag('js', new Date());
               gtag('config', '${gaId}', {
-                anonymize_ip: true
+                anonymize_ip: true,
+                send_page_view: false
               });
             `}
           </Script>

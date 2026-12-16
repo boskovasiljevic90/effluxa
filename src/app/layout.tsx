@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import AnalyticsScripts from "@/components/analytics/AnalyticsScripts";
+import RoutePageViews from "@/components/analytics/RoutePageViews";
 import CookieConsent from "@/components/analytics/CookieConsent";
 import ReferralCapture from "@/components/ReferralCapture";
 import AcquisitionCapture from "@/components/AcquisitionCapture";
@@ -43,6 +44,7 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AnalyticsScripts />
+        <RoutePageViews />
         <ReferralCapture />
         <AcquisitionCapture />
         {children}
