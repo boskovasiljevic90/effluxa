@@ -106,15 +106,27 @@ export default function ResourcePage({ params }: { params: { slug: string } }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: resource.title,
-            description: resource.description,
-            author: { "@type": "Organization", name: "Effluxa" },
-            publisher: { "@type": "Organization", name: "Effluxa" },
-            mainEntityOfPage: `https://www.effluxa.com/resources/${resource.slug}`,
-          }),
+          __html: JSON.stringify([
+            {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: resource.title,
+              description: resource.description,
+              author: { "@type": "Organization", name: "Effluxa", url: "https://www.effluxa.com" },
+              publisher: { "@type": "Organization", name: "Effluxa", url: "https://www.effluxa.com" },
+              mainEntityOfPage: `https://www.effluxa.com/resources/${resource.slug}`,
+              inLanguage: "en",
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Effluxa", item: "https://www.effluxa.com/" },
+                { "@type": "ListItem", position: 2, name: "Resources", item: "https://www.effluxa.com/resources" },
+                { "@type": "ListItem", position: 3, name: resource.title, item: `https://www.effluxa.com/resources/${resource.slug}` },
+              ],
+            },
+          ]),
         }}
       />
 

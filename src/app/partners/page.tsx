@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   description:
     "Offer a client-file leakage review under your own brand. 25% recurring revenue share or wholesale pricing, self-serve, no calls and no minimum commitments.",
   alternates: { canonical: "https://www.effluxa.com/partners" },
+  openGraph: {
+    title: "Partner programme for accounting and CFO firms",
+    description: "Offer a client-file leakage review under your own brand. 25% recurring revenue share or wholesale pricing, self-serve, no calls and no minimum commitments.",
+    url: "https://www.effluxa.com/partners",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 const models = [

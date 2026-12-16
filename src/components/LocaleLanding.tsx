@@ -2,6 +2,7 @@ import Link from "next/link";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
 import { DISPLAY_PRICE, eur } from "@/lib/pricingDisplay";
+import LocaleHtmlLang from "@/components/LocaleHtmlLang";
 
 export type LocaleContent = {
   lang: string;
@@ -43,6 +44,7 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
 
   return (
     <>
+      <LocaleHtmlLang lang={content.lang} />
       <main className="public-dark-page" style={{ background: "#0b1020", color: "#f8fafc", minHeight: "100vh" }}>
         <section style={{ maxWidth: "1200px", margin: "0 auto", padding: "32px 24px 70px" }}>
           <PublicHeader locale={content.lang === "de" ? "de" : content.lang === "nl" ? "nl" : "en"} />

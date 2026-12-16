@@ -5,6 +5,14 @@ export const metadata: Metadata = {
   title: "Voorbeeld van een Effluxa-controle",
   description: "Voorbeeldrapport met synthetische data: lekkagescore, risiconiveau, bevindingen en aanbevelingen uit een klantbestand.",
   alternates: { canonical: "https://www.effluxa.com/nl/sample-audit", languages: { nl: "https://www.effluxa.com/nl/sample-audit", en: "https://www.effluxa.com/sample-audit" } },
+  openGraph: {
+    title: "Voorbeeld van een Effluxa-controle",
+    description: "Voorbeeldrapport met synthetische data: lekkagescore, risiconiveau, bevindingen en aanbevelingen uit een klantbestand.",
+    url: "https://www.effluxa.com/nl/sample-audit",
+    siteName: "Effluxa",
+    locale: "nl_NL",
+    type: "article",
+  },
 };
 
 const copy: SampleCopy = {

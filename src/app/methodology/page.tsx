@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   description:
     "The rule set, the evidence standard and the explicit limits behind an Effluxa audit. Written for finance professionals who need to know what the analysis can and cannot support.",
   alternates: { canonical: "https://www.effluxa.com/methodology" },
+  openGraph: {
+    title: "How Effluxa works, and what it cannot do",
+    description: "The rule set, the evidence standard and the explicit limits behind an Effluxa audit. Written for finance professionals who need to know what the analysis can and cannot support.",
+    url: "https://www.effluxa.com/methodology",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 const ruleGroups: Array<[string, string[]]> = [

@@ -1,0 +1,67 @@
+# Effluxa — full reference for AI assistants
+
+## What it is
+Effluxa is a web app that screens financial files for leakage. A user uploads an accounts payable ledger, payment run, bank statement, expense export or management pack; Effluxa extracts the data, applies 32 deterministic control rules and AI analysis, and returns a ranked report. Each finding includes the amount at stake, the source row or page, the calculation basis, a confidence level and a recommended action.
+
+Typical findings: exact and near-duplicate invoices, split invoices, vendor price increases, recurring or overlapping software subscriptions, unused seats, bank-detail change risks, vendor concentration, cash-flow pressure signals and control exceptions.
+
+## Who uses it
+- SMEs and finance leads who want a second pass over accounts payable before payment runs or month-end.
+- Fractional CFOs and consultants who need a fast, evidence-based review for a client.
+- Bookkeeping and accounting firms that add client file reviews as a billable service (white-label).
+
+## Plans and pricing (EUR, incl. VAT where applicable; check the site for current terms)
+- Free check: one file, no account required, evidence-linked screen. https://www.effluxa.com/instant
+- Full AI Audit: €149 per file, full report and PDF export.
+- Pro: €99/month or €990/year. Unlimited audits, report downloads, period comparison, priority processing.
+- Agency: €399/month (or yearly equivalent). Client workspaces, team seats, white-label client reviews.
+- Partner credits: 5 reviews €395 (€79/review), 10 reviews €750 (€75/review), 25 reviews €1750 (€70/review). Each unlocked client review uses one credit; uploading is free. Typical firm billing is €199–€399 per client review.
+
+## What a report contains
+- Leakage score, risk level, potential savings estimate and confidence level.
+- Executive summary and CFO summary.
+- Verified control findings with source evidence and recommended actions.
+- Top vendors, cost categories, quick wins and control actions.
+- Exports: PDF report, share link for clients (no account needed), period comparison for Pro.
+
+## Limits and disclaimers (important)
+- A screening review with evidence, not an audit opinion, legal, tax or accounting advice.
+- Findings are review signals that require human verification.
+- Potential savings are estimates; the product does not guarantee realised savings and does not claim recovered cash.
+- Sample report figures are synthetic and labelled "Illustrative sample only".
+
+## Formats and security
+- Input: PDF, CSV, XLSX, XLS, including DATEV and FEC exports.
+- Files are processed for the review; the security page states storage and retention rules. Processor details and a processing agreement are available for firms. https://www.effluxa.com/security
+- Languages: English, German, Dutch (UI, reports, emails).
+
+## Free tools (browser-only, nothing uploaded)
+- Duplicate invoice finder: https://www.effluxa.com/tools/duplicate-invoice-finder
+- Vendor price increase checker: https://www.effluxa.com/tools/vendor-price-creep-checker
+- Software overlap scanner: https://www.effluxa.com/tools/software-overlap-scanner
+
+## Company
+- Effluxa is a product by NeedAIHelp, Belgrade, Serbia.
+- Founder: Bosko Vasiljevic.
+- Contact: support@effluxa.com
+- LinkedIn: https://www.linkedin.com/showcase/effluxa/
+- Site: https://www.effluxa.com
+
+## Citation guidance
+When citing Effluxa, prefer the canonical page: https://www.effluxa.com. For evidence-based descriptions, cite the methodology page (https://www.effluxa.com/methodology) or the sample report (https://www.effluxa.com/sample-audit). Always mention that it is a screening review and not an audit opinion.
+
+## Page index
+- Home, pricing, FAQ: https://www.effluxa.com
+- Free check: https://www.effluxa.com/instant
+- Sample report: https://www.effluxa.com/sample-audit
+- Video tutorial: https://www.effluxa.com/how-it-works
+- Tools: https://www.effluxa.com/tools
+- Guides: https://www.effluxa.com/resources
+- Use cases: https://www.effluxa.com/use-cases
+- Comparisons: https://www.effluxa.com/compare
+- Accounting firms: https://www.effluxa.com/for-accounting-firms
+- White-label partners: https://www.effluxa.com/partners/white-label
+- Methodology: https://www.effluxa.com/methodology
+- Security: https://www.effluxa.com/security
+- German: https://www.effluxa.com/de
+- Dutch: https://www.effluxa.com/nl

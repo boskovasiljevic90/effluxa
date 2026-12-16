@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "Video tutorial — every Effluxa feature | Effluxa",
   description:
     "A chapter-by-chapter walkthrough of Effluxa: the free check, the full audit, every report section, exports and sharing, plans, Agency client workspaces, partner credits, free tools and the Advisor. English, German and Dutch.",
+  alternates: { canonical: "https://www.effluxa.com/how-it-works" },
+  openGraph: {
+    title: "Video tutorial — every Effluxa feature",
+    description: "A chapter-by-chapter walkthrough of Effluxa: the free check, the full audit, every report section, exports and sharing, plans, Agency client workspaces, partner credits, free tools and the Advisor. English, German and Dutch.",
+    url: "https://www.effluxa.com/how-it-works",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 const CHAPTERS: Record<string, TutorialChapter[]> = {

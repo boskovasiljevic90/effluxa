@@ -77,7 +77,39 @@ export default function Page() {
             {locale === "de" ? "KI-Prüfung für die ganze Datei starten" : locale === "nl" ? "AI-controle op het hele bestand starten" : "Run an AI screen on the whole file"}
           </Link>
         </div>
-      </section>
+      
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "WebApplication",
+                name: copy.card?.name || "Duplicate invoice finder",
+                url: "https://www.effluxa.com/tools/duplicate-invoice-finder",
+                applicationCategory: "FinanceApplication",
+                operatingSystem: "Any (browser)",
+                browserRequirements: "Runs entirely in the browser; no upload",
+                description: copy.lead,
+                offers: { "@type": "Offer", price: "0", priceCurrency: "EUR", name: "Free tool" },
+                isPartOf: { "@type": "WebSite", name: "Effluxa", url: "https://www.effluxa.com" },
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "HowTo",
+                name: copy.title,
+                description: copy.lead,
+                step: copy.steps.map(([stepName, stepText], index) => ({
+                  "@type": "HowToStep",
+                  position: index + 1,
+                  name: stepName,
+                  text: stepText,
+                })),
+              },
+            ]),
+          }}
+        />
+</section>
 
       <PublicFooter locale={locale} />
     </main>

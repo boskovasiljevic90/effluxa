@@ -10,15 +10,26 @@ export default function SeoPageView({
   page: SeoPage & { quickAnswer?: string };
   hub: { href: string; label: string };
 }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: page.faq.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: { "@type": "Answer", text: item.a },
-    })),
-  };
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: page.faq.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Effluxa", item: "https://www.effluxa.com/" },
+        { "@type": "ListItem", position: 2, name: hub.label, item: `https://www.effluxa.com${hub.href}` },
+        { "@type": "ListItem", position: 3, name: page.h1, item: `https://www.effluxa.com${hub.href}/${page.slug}` },
+      ],
+    },
+  ];
 
   return (
     <main className="public-dark-page" style={{ background: "#0b1020", color: "#f8fafc", minHeight: "100vh" }}>

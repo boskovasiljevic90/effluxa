@@ -11,6 +11,14 @@ export const metadata: Metadata = {
   description:
     "Run financial leakage reviews on client files under your own brand. You bill the client, we deliver the evidence-linked report the same day. No setup, no software for your team to learn.",
   alternates: { canonical: "https://www.effluxa.com/partners/white-label" },
+  openGraph: {
+    title: "White-label client reviews for accounting firms",
+    description: "Run financial leakage reviews on client files under your own brand. You bill the client, we deliver the evidence-linked report the same day. No setup, no software for your team to learn.",
+    url: "https://www.effluxa.com/partners/white-label",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 type Copy = {

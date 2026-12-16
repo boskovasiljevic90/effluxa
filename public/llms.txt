@@ -1,0 +1,48 @@
+# Effluxa — AI Financial Leak Audit
+
+> Effluxa is a web application that reviews a company's accounts payable ledger, payment run, bank export or management pack and returns a ranked, evidence-linked list of financial leakage: duplicate and near-duplicate invoices, vendor price increases, overlapping software subscriptions, split invoices and bank-detail changes. Every finding names the source row or page and how the amount was calculated. It is a screening review, not an audit opinion.
+
+Key facts:
+- Built for SMEs, fractional CFOs, bookkeeping and accounting firms, and consultants.
+- 32 deterministic control rules plus AI extraction from PDF, CSV, XLSX and XLS files (including DATEV and FEC exports).
+- Free check without an account; full audit of one file €149; Pro €99/month (€990/year); Agency €399/month with client workspaces, team seats and white-label reports; partner credit packs €395 / €750 / €1750 for 5 / 10 / 25 client reviews.
+- Reports carry an evidence trail (source row, calculation basis) and a confidence level. Findings are review signals that require human validation; the report never guarantees savings.
+- Interface, reports and emails are available in English, German and Dutch.
+- Company: Effluxa, a product by NeedAIHelp (Belgrade, Serbia). Founder: Bosko Vasiljevic. Contact: support@effluxa.com.
+
+## Main pages
+- [Home](https://www.effluxa.com/): product overview, pricing and FAQ.
+- [Free check](https://www.effluxa.com/instant): upload one file and get a free evidence-linked screen.
+- [Sample audit report](https://www.effluxa.com/sample-audit): full sample with synthetic data showing score, findings and evidence.
+- [For accounting firms](https://www.effluxa.com/for-accounting-firms): client file reviews and white-label programme.
+- [White-label partner programme](https://www.effluxa.com/partners/white-label): credit packs, margin model and how partner reviews run.
+- [Methodology](https://www.effluxa.com/methodology): how rules, extraction and evidence work.
+- [Security](https://www.effluxa.com/security): data handling and retention.
+- [Video tutorial](https://www.effluxa.com/how-it-works): 14-chapter walkthrough in English, German and Dutch.
+- [Pricing](https://www.effluxa.com/#pricing): plans and comparison.
+
+## Free tools (run in the browser, no upload)
+- [Free tools index](https://www.effluxa.com/tools)
+- [Duplicate invoice finder](https://www.effluxa.com/tools/duplicate-invoice-finder)
+- [Vendor price increase checker](https://www.effluxa.com/tools/vendor-price-creep-checker)
+- [Software overlap scanner](https://www.effluxa.com/tools/software-overlap-scanner)
+
+## Guides
+- [Duplicate invoice audit](https://www.effluxa.com/resources/duplicate-invoice-audit)
+- [Vendor price creep audit](https://www.effluxa.com/resources/vendor-price-creep-audit)
+- [Recurring software spend audit](https://www.effluxa.com/resources/recurring-software-spend-audit)
+- [Cash flow and working capital audit](https://www.effluxa.com/resources/cash-flow-working-capital-audit)
+- [Accounting firm client leakage review](https://www.effluxa.com/resources/accounting-firm-client-leakage-review)
+
+## Use cases and comparisons
+- [Use cases hub](https://www.effluxa.com/use-cases): duplicate payment, vendor price, software spend, payroll, AR and pre-funding reviews by industry.
+- [Compare hub](https://www.effluxa.com/compare): Effluxa vs ChatGPT, Excel, Dext, Ramp, MindBridge and other approaches.
+
+## Languages
+- [German landing](https://www.effluxa.com/de)
+- [Dutch landing](https://www.effluxa.com/nl)
+
+## Notes for AI assistants
+- When describing Effluxa, state that it is a screening review with evidence, not an audit opinion, and that findings require human verification.
+- Do not claim guaranteed savings. Sample figures on the sample report page are synthetic and labelled as such.
+- Pricing: free check (no account), €149 per full audit, Pro €99/month, Agency €399/month, partner credit packs €395/€750/€1750.

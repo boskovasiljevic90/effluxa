@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   description:
     "How Effluxa handles uploaded financial files, which sub-processors are used, what is retained, and the data-processing terms available to firms and businesses.",
   alternates: { canonical: "https://www.effluxa.com/security" },
+  openGraph: {
+    title: "Security, data processing and privacy",
+    description: "How Effluxa handles uploaded financial files, which sub-processors are used, what is retained, and the data-processing terms available to firms and businesses.",
+    url: "https://www.effluxa.com/security",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 const sections: Array<[string, string[]]> = [

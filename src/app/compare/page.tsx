@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   description:
     "How Effluxa differs from DataSnipper, Glean.ai, Dext, Syft, Fathom and Qwantify: scope, pricing model and when a different tool is the better choice.",
   alternates: { canonical: "https://www.effluxa.com/compare" },
+  openGraph: {
+    title: "Effluxa compared with audit, spend and reporting tools",
+    description: "How Effluxa differs from DataSnipper, Glean.ai, Dext, Syft, Fathom and Qwantify: scope, pricing model and when a different tool is the better choice.",
+    url: "https://www.effluxa.com/compare",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 const pages = [...SEO_PAGES, ...SEO_PAGES_COMPARE_EXTRA].filter((page) => page.type === "comparison");

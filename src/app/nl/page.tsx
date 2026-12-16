@@ -9,6 +9,14 @@ export const metadata: Metadata = {
     canonical: "https://www.effluxa.com/nl",
     languages: { en: "https://www.effluxa.com/", de: "https://www.effluxa.com/de", nl: "https://www.effluxa.com/nl" },
   },
+  openGraph: {
+    title: "Effluxa — financiële lekken in klantbestanden vinden",
+    description: "Upload één klantbestand en krijg een onderbouwde lijst van financiële lekken: dubbele facturen, prijsstijgingen, gewijzigde bankgegevens.",
+    url: "https://www.effluxa.com/nl",
+    siteName: "Effluxa",
+    locale: "nl_NL",
+    type: "website",
+  },
 };
 
 const content: LocaleContent = {

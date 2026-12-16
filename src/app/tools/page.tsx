@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "Free finance file tools — duplicate invoices, vendor prices, leakage | Effluxa",
   description:
     "Free browser tools for finance teams: duplicate invoice finder, vendor price increase checker, software overlap scanner and a financial file leakage check. No account, nothing uploaded.",
+  alternates: { canonical: "https://www.effluxa.com/tools" },
+  openGraph: {
+    title: "Free finance file tools — duplicate invoices, vendor prices, leakage",
+    description: "Free browser tools for finance teams: duplicate invoice finder, vendor price increase checker, software overlap scanner and a financial file leakage check. No account, nothing uploaded.",
+    url: "https://www.effluxa.com/tools",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 export default function ToolsPage() {

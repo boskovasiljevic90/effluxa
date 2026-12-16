@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   description:
     "Leakage review by industry and file type: what to upload, which patterns matter and how to review the output.",
   alternates: { canonical: "https://www.effluxa.com/use-cases" },
+  openGraph: {
+    title: "Financial leakage audits by industry and file type",
+    description: "Leakage review by industry and file type: what to upload, which patterns matter and how to review the output.",
+    url: "https://www.effluxa.com/use-cases",
+    siteName: "Effluxa",
+    locale: "en_US",
+    type: "website",
+  },
 };
 
 const pages = [...SEO_PAGES, ...SEO_PAGES_EXTRA].filter((page) => page.type === "use-case");
