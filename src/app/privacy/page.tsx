@@ -21,6 +21,16 @@ export default function PrivacyPage() {
             AI-powered financial audit reports.
           </p>
 
+
+          <h2 style={{ marginTop: "30px" }}>Analytics and Cookies</h2>
+          <p style={{ marginTop: "10px" }}>
+            We use Google Analytics 4 (with Google Consent Mode v2) and Microsoft Clarity to understand how the
+            website and product are used. Before you consent, analytics runs in cookieless mode: events are sent
+            to Google without cookies and without identifiers. If you accept analytics in the privacy banner,
+            Google Analytics and Microsoft Clarity may set cookies and identifiers to measure usage. You can
+            decline analytics and still use the site; internal opt-out is available with the <code>?analytics=off</code>{" "}
+            URL parameter, which stores a first-party opt-out cookie in your browser.
+          </p>
           <h2 style={{ marginTop: "30px" }}>Data We Collect</h2>
           <p>
             We collect account email addresses, uploaded document names, AI-generated analysis results,
