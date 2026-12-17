@@ -34,6 +34,7 @@ export type LocaleContent = {
   partnerTitle: string;
   partnerBody: string;
   partnerCta: string;
+  guides?: { title: string; links: Array<[string, string]> };
   faqTitle: string;
   faq: Array<[string, string]>;
   disclaimer: string;
@@ -217,6 +218,17 @@ export default function LocaleLanding({ content }: { content: LocaleContent }) {
         </section>
 
         <section style={{ maxWidth: "1000px", margin: "0 auto", padding: "0 24px 80px" }}>
+          {content.guides ? (
+            <div style={{ marginTop: "40px", padding: "26px", borderRadius: "20px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.2)" }}>
+              <h2 style={{ fontSize: "24px", fontWeight: 950 }}>{content.guides.title}</h2>
+              <div style={{ marginTop: "12px", display: "grid", gap: "8px" }}>
+                {content.guides.links.map(([label, href]) => (
+                  <Link key={href} href={href} style={{ color: "#93c5fd", fontWeight: 700 }}>{label} →</Link>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           <h2 style={{ fontSize: "34px", fontWeight: 950, letterSpacing: "-1px" }}>{content.faqTitle}</h2>
           <div style={{ marginTop: "20px", display: "grid", gap: "14px" }}>
             {content.faq.map(([question, answer]) => (

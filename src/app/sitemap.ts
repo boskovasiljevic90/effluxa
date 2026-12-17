@@ -4,6 +4,8 @@ import { SEO_PAGES } from "@/content/seoPages";
 import { SEO_PAGES_EXTRA } from "@/content/seoPagesExtra";
 import { SEO_PAGES_COMPARE_EXTRA } from "@/content/seoPagesCompareExtra";
 import { RESOURCE_SLUGS } from "@/app/resources/content";
+import { DE_GUIDE_SLUGS } from "@/content/deGuides";
+import { NL_GUIDE_SLUGS } from "@/content/nlGuides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.effluxa.com";
@@ -111,6 +113,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
+    { url: `${baseUrl}/de/ratgeber`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/nl/gids`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+    ...DE_GUIDE_SLUGS.map((slug) => ({ url: `${baseUrl}/de/ratgeber/${slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.75 })),
+    ...NL_GUIDE_SLUGS.map((slug) => ({ url: `${baseUrl}/nl/gids/${slug}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.75 })),
     { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/press`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     {

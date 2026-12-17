@@ -70,6 +70,13 @@ const content: LocaleContent = {
   partnerBody:
     "Dieselbe Prüfung unter Ihrem Kanzleinamen. Ihr Mandant sieht unsere Marke nicht, Sie stellen die Rechnung — ab 79 € pro Prüfung, ohne Abonnement.",
   partnerCta: "White-Label-Programm ansehen",
+  guides: {
+    title: "Ratgeber: Leckagen in Kundendateien finden",
+    links: [
+      ["Doppelte Rechnungen finden: 7 Prüfschritte für Kreditoren", "/de/ratgeber/doppelte-rechnungen-finden"],
+      ["Finanzleckage-Audit: was es ist, wie es funktioniert und was es nicht kann", "/de/ratgeber/finanzleckage-audit"],
+    ],
+  },
   faqTitle: "Häufige Fragen",
   faq: [
     ["Ist das ein Prüfungsurteil?", "Nein. Es ist eine Screening-Prüfung mit Belegen, kein Prüfungsurteil und keine Steuer- oder Rechtsberatung."],

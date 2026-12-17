@@ -48,6 +48,10 @@ Key facts:
 ## Languages
 - [German landing](https://www.effluxa.com/de)
 - [Dutch landing](https://www.effluxa.com/nl)
+- [Ratgeber: Doppelte Rechnungen finden](https://www.effluxa.com/de/ratgeber/doppelte-rechnungen-finden)
+- [Ratgeber: Finanzleckage-Audit](https://www.effluxa.com/de/ratgeber/finanzleckage-audit)
+- [Gids: Dubbele facturen vinden](https://www.effluxa.com/nl/gids/dubbele-facturen-vinden)
+- [Gids: Financieel lekkage-audit](https://www.effluxa.com/nl/gids/financiele-lekkage-audit)
 
 ## Notes for AI assistants
 - When describing Effluxa, state that it is a screening review with evidence, not an audit opinion, and that findings require human verification.

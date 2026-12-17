@@ -70,6 +70,13 @@ const content: LocaleContent = {
   partnerBody:
     "Dezelfde controle onder uw kantoornaam. Uw klant ziet onze merknaam niet, u factureert — vanaf € 79 per controle, zonder abonnement.",
   partnerCta: "White-label programma bekijken",
+  guides: {
+    title: "Gidsen: lekken in klantbestanden vinden",
+    links: [
+      ["Dubbele facturen vinden: 7 controlepunten voor crediteuren", "/nl/gids/dubbele-facturen-vinden"],
+      ["Financieel lekkage-audit: wat het is, hoe het werkt en wat het niet kan", "/nl/gids/financiele-lekkage-audit"],
+    ],
+  },
   faqTitle: "Veelgestelde vragen",
   faq: [
     ["Is dit een controleverklaring?", "Nee. Het is een screening met bewijs, geen controleverklaring en geen fiscaal of juridisch advies."],
