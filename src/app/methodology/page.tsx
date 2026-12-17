@@ -56,7 +56,7 @@ export default function MethodologyPage() {
         <div className="dash-card" style={{ marginTop: "34px", background: "rgba(255,255,255,0.045)", border: "1px solid rgba(148,163,184,0.18)" }}>
           <h2 style={{ fontSize: "22px", fontWeight: 950 }}>The rule set</h2>
           <p style={{ marginTop: "10px", color: "#cbd5e1", lineHeight: 1.7 }}>
-            The engine applies 32 deterministic rules. The language model reads the file; the rules decide the findings.
+            The engine applies 32 deterministic rules across six areas; the main checks in each area are listed below. The language model reads the file; the rules decide the findings.
             That split is deliberate: a rule either matches the extracted records or it does not, and every match has to
             carry evidence.
           </p>

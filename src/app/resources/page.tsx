@@ -7,7 +7,7 @@ import { RESOURCE_CONTENT } from "./content";
 export const metadata: Metadata = {
   title: "Financial Leakage Audit Guides | Effluxa",
   description:
-    "Practical, evidence-first guides for duplicate invoices, vendor price creep, recurring software spend, cash flow and client portfolio audits.",
+    "Evidence-first guides to financial leakage audits, duplicate invoices, accounts payable controls, duplicate payment software and white-label client reviews.",
   alternates: {
     canonical: "https://www.effluxa.com/resources",
   },

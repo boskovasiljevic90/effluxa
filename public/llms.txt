@@ -20,6 +20,8 @@ Key facts:
 - [Security](https://www.effluxa.com/security): data handling and retention.
 - [Video tutorial](https://www.effluxa.com/how-it-works): 14-chapter walkthrough in English, German and Dutch.
 - [Pricing](https://www.effluxa.com/#pricing): plans and comparison.
+- [About Effluxa](https://www.effluxa.com/about): company, founder and what the product does not do.
+- [Press and media kit](https://www.effluxa.com/press): boilerplate, key facts, brand assets and citation guidance.
 
 ## Free tools (run in the browser, no upload)
 - [Free tools index](https://www.effluxa.com/tools)
@@ -33,6 +35,11 @@ Key facts:
 - [Recurring software spend audit](https://www.effluxa.com/resources/recurring-software-spend-audit)
 - [Cash flow and working capital audit](https://www.effluxa.com/resources/cash-flow-working-capital-audit)
 - [Accounting firm client leakage review](https://www.effluxa.com/resources/accounting-firm-client-leakage-review)
+- [What is a financial leakage audit?](https://www.effluxa.com/resources/what-is-a-financial-leakage-audit)
+- [How to detect duplicate invoices in CSV and Excel](https://www.effluxa.com/resources/how-to-detect-duplicate-invoices-in-csv-and-excel)
+- [Accounts payable audit checklist (32 controls)](https://www.effluxa.com/resources/accounts-payable-audit-checklist)
+- [Duplicate payment detection software: buyer's guide](https://www.effluxa.com/resources/duplicate-payment-detection-software-buyers-guide)
+- [White-label client file reviews for accounting firms](https://www.effluxa.com/resources/white-label-client-review-for-accounting-firms)
 
 ## Use cases and comparisons
 - [Use cases hub](https://www.effluxa.com/use-cases): duplicate payment, vendor price, software spend, payroll, AR and pre-funding reviews by industry.

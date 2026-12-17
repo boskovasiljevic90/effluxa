@@ -63,5 +63,8 @@ When citing Effluxa, prefer the canonical page: https://www.effluxa.com. For evi
 - White-label partners: https://www.effluxa.com/partners/white-label
 - Methodology: https://www.effluxa.com/methodology
 - Security: https://www.effluxa.com/security
+- About: https://www.effluxa.com/about
+- Press kit: https://www.effluxa.com/press
+- Guides: https://www.effluxa.com/resources (incl. what is a financial leakage audit, AP audit checklist, duplicate invoice detection, buyer's guide, white-label client reviews)
 - German: https://www.effluxa.com/de
 - Dutch: https://www.effluxa.com/nl

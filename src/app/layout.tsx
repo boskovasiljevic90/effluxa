@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     url: "https://www.effluxa.com",
     siteName: "Effluxa",
     type: "website",
-    images: [{ url: "/brand/effluxa-wordmark-light.png", width: 1200, height: 630, alt: "Effluxa — AI Financial Leak Audit" }],
+    images: [{ url: "/brand/og-home.png", width: 1200, height: 630, alt: "Effluxa — AI Financial Leak Audit" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -63,7 +63,7 @@ export default function RootLayout({
                 name: "Effluxa",
                 legalName: "Effluxa (a product by NeedAIHelp)",
                 url: "https://www.effluxa.com",
-                logo: "https://www.effluxa.com/brand/effluxa-wordmark-light.png",
+                logo: "https://www.effluxa.com/brand/effluxa-mark.png",
                 description:
                   "Effluxa is an AI financial leak audit that finds duplicate payments, vendor overcharging and wasted spend in accounts payable and management files, with source evidence for every finding.",
                 email: "support@effluxa.com",

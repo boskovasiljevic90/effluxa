@@ -3,6 +3,7 @@ import type { MetadataRoute } from "next";
 import { SEO_PAGES } from "@/content/seoPages";
 import { SEO_PAGES_EXTRA } from "@/content/seoPagesExtra";
 import { SEO_PAGES_COMPARE_EXTRA } from "@/content/seoPagesCompareExtra";
+import { RESOURCE_SLUGS } from "@/app/resources/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.effluxa.com";
@@ -104,18 +105,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
-    ...[
-      "duplicate-invoice-audit",
-      "vendor-price-creep-audit",
-      "recurring-software-spend-audit",
-      "cash-flow-working-capital-audit",
-      "accounting-firm-client-leakage-review",
-    ].map((slug) => ({
+    ...RESOURCE_SLUGS.map((slug) => ({
       url: `${baseUrl}/resources/${slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
       priority: 0.85,
     })),
+    { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/press`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.5 },
     {
       url: `${baseUrl}/signup`,
       lastModified: new Date(),
