@@ -19,7 +19,7 @@ Key facts:
 - [Methodology](https://www.effluxa.com/methodology): how rules, extraction and evidence work.
 - [Security](https://www.effluxa.com/security): data handling and retention.
 - [Video tutorial](https://www.effluxa.com/how-it-works): 14-chapter walkthrough in English, German and Dutch.
-- [Pricing](https://www.effluxa.com/#pricing): plans and comparison.
+- [Pricing](https://www.effluxa.com/pricing): plans, prices and FAQ.
 - [About Effluxa](https://www.effluxa.com/about): company, founder and what the product does not do.
 - [Press and media kit](https://www.effluxa.com/press): boilerplate, key facts, brand assets and citation guidance.
 

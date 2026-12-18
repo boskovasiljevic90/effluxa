@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PublicHeader from "@/components/PublicHeader";
 import PublicFooter from "@/components/PublicFooter";
-import { getResource, RESOURCE_SLUGS } from "../content";
+import { getResource, RESOURCE_CONTENT, RESOURCE_SLUGS } from "../content";
 
 export function generateStaticParams() {
   return RESOURCE_SLUGS.map((slug) => ({ slug }));

@@ -80,6 +80,7 @@ export default function PublicFooter({ locale = "en" }: { locale?: keyof typeof 
         <Link href="/tools/vendor-price-creep-checker">{copy.priceCreep}</Link>
         <Link href="/tools/software-overlap-scanner">{copy.overlap}</Link>
         <Link href="/resources">{copy.resources}</Link>
+        <Link href="/pricing">Pricing</Link>
         <Link href="/compare">{copy.compare}</Link>
         <Link href="/about">{copy.about}</Link>
         <Link href="/press">{copy.press}</Link>

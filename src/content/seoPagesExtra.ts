@@ -1138,4 +1138,434 @@ export const SEO_PAGES_EXTRA: SeoPage[] = [
       },
     ],
   },
+  {
+    slug: "duplicate-payment-audit-for-care-homes",
+    type: "use-case",
+    title: "Duplicate Payment Audit for Care Homes | Effluxa",
+    description:
+      "Care homes pay agency staff, suppliers and utilities from residents' funds and fee accounts. Pull AP ledger CSVs, payment runs and invoices to catch duplicate payments.",
+    h1: "Duplicate payment audit for care homes",
+    intro: [
+      "A duplicate payment audit for care homes is a review of the accounts payable files a care provider already holds, matched across the home's own accounts, residents' funds and supplier invoices to find costs paid more than once. Care homes run several ledgers at once: operating costs, residents' personal funds, agency staffing and property maintenance, so one invoice can be paid from two of them without either payment being noticed.",
+      "The review works from exports, not from the care management system. This page covers the files a care home finance team already holds, the duplicate patterns specific to the sector, a manual procedure and where Effluxa fits.",
+    ],
+    sections: [
+      {
+        heading: "The files a care home finance team already holds",
+        body: [
+          "Start with 12 months of the AP ledger as CSV or XLSX, the payment run or BACS listing and the vendor master with bank details and payment terms. Add agency staff invoices and timesheets, utility invoices, food and consumables invoices, and the residents' funds or personal allowance ledger.",
+          "The residents' funds ledger is the part most homes skip, and it is where cross-account duplicates hide: a chiropody, hairdressing or transport invoice paid from the operating account and again from a resident's funds.",
+        ],
+        bullets: [
+          "AP ledger for 12 months as CSV or XLSX",
+          "Payment run or BACS listing",
+          "Vendor master with bank details and payment terms",
+          "Agency staff invoices and timesheets",
+          "Utility, food and consumables invoices as PDF",
+          "Residents' funds or personal allowance ledger",
+          "Credit notes and supplier statements",
+        ],
+      },
+      {
+        heading: "Where duplicate payments appear in care homes",
+        body: [
+          "Agency staffing is the first pattern: the same week's hours paid through the agency invoice and again through a manual payment when the invoice was thought missing. The bank listing shows whether the money left twice.",
+          "The second is a supplier invoice paid from two accounts: the operating account and a residents' funds account, or the home's account and the group head office for multi-site operators. Monthly utility and consumables invoices mean a missed posting one month gets paid again in the next run.",
+          "Split invoices below an approval threshold, duplicate vendor records after a supplier changes name, and bank-detail changes shortly before a large agency payment round out the list.",
+        ],
+      },
+      {
+        heading: "A manual duplicate payment audit a finance lead can run",
+        body: [
+          "Export 12 months of payments and normalise supplier names. Match on invoice reference, then amount within 30 days, then supplier name and period. Keep the source account in the row, because a cross-account duplicate costs most.",
+          "Take the top 20 suppliers by spend and reconcile the payment run to the ledger. For agency staffing, compare invoice lines with the timesheet export and flag any week paid twice. Confirm every credit note has been applied.",
+          "Finish with residents' funds: list every supplier payment in both the operating and funds ledgers, and ask for the recharge or refund. Record each exception with the invoice number, account, amount and evidence.",
+        ],
+      },
+      {
+        heading: "Where Effluxa fits, and where it does not",
+        body: [
+          "Effluxa runs 32 deterministic rules on uploaded PDF, CSV, XLSX and XLS files, with no integration and no bank connection. The rules include duplicate payments, split invoices, bank-detail changes before payment and vendor price increases. Findings are ranked with the top 3 actions first, each with source page or row, amount, confidence, calculation basis and a recommended action.",
+          "Effluxa cannot decide whether a residents' funds payment was properly authorised, because that depends on the fund policy and the resident's consent. It is a screening review, not an audit opinion or legal, tax or accounting advice; it does not confirm fraud and does not guarantee recovered money. Every finding needs human verification.",
+          "For a single ledger export, the duplicate invoice finder at /tools/duplicate-invoice-finder runs in the browser, and /sample-audit shows the report format on synthetic figures. Whether the payables file warrants a full review starts with the free check at /instant. The Full AI Audit is €149 one-off, Pro is €99 per month and Agency is €399 per month, priced per firm.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does Effluxa need access to our care management system?",
+        a: "No. Export the ledger, payment run and vendor master as PDF, CSV, XLSX or XLS and upload them. There is no integration, bank connection or onboarding project, and the free check at /instant runs without an account.",
+      },
+      {
+        q: "Can it match payments across residents' funds and the home's operating account?",
+        a: "Yes, when both ledgers are uploaded. The finding shows the source rows for each payment, so a reviewer can confirm whether the second payment was a recharge or a duplicate.",
+      },
+      {
+        q: "What about agency staff invoices?",
+        a: "Upload the agency invoices with the timesheet export. The duplicate rule compares them with the payment run, which is where a week paid through both shows up.",
+      },
+      {
+        q: "How far back should the review go?",
+        a: "Twelve months covers a full year of fees, agency usage and utility renewals. Two years is better where the home changed suppliers or operators, because repeats cluster at the same point each year.",
+      },
+    ],
+  },
+  {
+    slug: "vendor-price-creep-audit-for-restaurants",
+    type: "use-case",
+    title: "Vendor Price Creep Audit for Restaurants | Effluxa",
+    description:
+      "Restaurant suppliers drift above agreed prices via pack sizes, delivery charges or substitutions. Pull invoice CSVs, purchase orders and price lists to audit the drift.",
+    h1: "Vendor price creep audit for restaurants",
+    intro: [
+      "A vendor price creep audit for restaurants compares the prices suppliers agreed to charge with what invoices and payment runs show, line by line across food, drink, disposables and services. Restaurants buy on tight margins, order frequently and change menus, so a price increase can hide in a pack-size change, a delivery surcharge or a substituted product.",
+      "The evidence sits in files the restaurant already holds: supplier price lists, purchase orders, delivery notes and invoice history. This page covers those files, the price patterns, a manual review and where Effluxa fits.",
+    ],
+    sections: [
+      {
+        heading: "The files a restaurant finance team already holds",
+        body: [
+          "Pull 12 months of the purchase ledger as CSV or XLSX, supplier price lists or agreed contracts as PDF, purchase orders and delivery notes. Add invoices for the top 50 suppliers by spend, the vendor master and any group or head office agreements for multi-site operators.",
+          "Keep recipe and costing sheets out of the first pass. The audit runs on what was contracted against what was charged; menu costing is a separate question.",
+        ],
+        bullets: [
+          "Purchase ledger for 12 months as CSV or XLSX",
+          "Supplier price lists and contracts as PDF",
+          "Purchase orders and delivery notes",
+          "Invoices for the top 50 suppliers by spend",
+          "Vendor master with payment terms and bank details",
+          "Group or head office agreements for multi-site operators",
+        ],
+      },
+      {
+        heading: "Where price creep appears in restaurant purchasing",
+        body: [
+          "The plainest pattern is an invoice price above the agreed list, applied with no contract amendment. The second is a pack-size change: a case moves from 24 to 20, or a kilo pack becomes 900 grams, while the price holds, so the cost per portion rises without a visible price change.",
+          "Delivery and fuel surcharges are the third pattern, added quietly after a quote and never challenged. Substitutions are the fourth: the agreed product is out of stock and the substitute is billed higher, or a premium line arrives against a standard order.",
+          "Off-list buying by kitchen or bar staff, unit-of-measure changes such as a price per kilogram charged per pack, and promo prices that stay on the invoice after the promotion ends round out the list.",
+        ],
+      },
+      {
+        heading: "A manual price creep review a finance lead can run",
+        body: [
+          "Choose the top 50 purchased items by annual spend and build one row per invoice: delivery date, supplier, item, quantity, unit, unit price and any surcharge line. Compare each change against the supplier price list and the agreed uplift.",
+          "Recalculate the price per unit where pack sizes differ, because the case price hides the movement. Check surcharge lines against the quote; a delivery charge on every invoice is a price increase by another name. Flag substitutions with no amendment and promo prices that outlived the promotion.",
+          "Record each exception with the invoice reference, the item and the price list or quote. Without a written reference, the supplier conversation becomes an opinion.",
+        ],
+      },
+      {
+        heading: "Where Effluxa fits, and where it does not",
+        body: [
+          "Effluxa runs 32 deterministic rules on uploaded PDF, CSV, XLSX and XLS files, with no integration and no bank connection. The rules include vendor price increases, related-party price changes, duplicate payments, split invoices and margin compression. Findings are ranked with the top 3 actions first, each with source page or row, amount, confidence, calculation basis and a recommended action.",
+          "Effluxa cannot judge agreements it cannot see. If the price list or the uplift clause is missing, a finding can only show the price changed and by how much. It is a screening review, not an audit opinion or legal, tax or accounting advice; it does not confirm fraud and does not guarantee savings. Findings are review signals that need human verification against the price list and invoice.",
+          "For two price exports, the vendor price creep checker at /tools/vendor-price-creep-checker runs in the browser, and /methodology explains each rule. Whether the supplier file warrants a full review starts with the free check at /instant. The Full AI Audit is €149 one-off, Pro is €99 per month and Agency is €399 per month, priced per firm.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Do we need a written price list?",
+        a: "It makes the review conclusive. Without one, a finding can show that a price changed and by how much, but not whether the change was agreed. Save emailed price confirmations as PDF and upload them.",
+      },
+      {
+        q: "Can Effluxa handle pack-size changes?",
+        a: "Yes, where the invoice carries quantity and unit of measure. The review compares prices per unit, so a case moving from 24 to 20 pieces at the same price shows up as a rate increase.",
+      },
+      {
+        q: "What about suppliers we only use occasionally?",
+        a: "Include them in the ledger export. The rules run across the whole file, so a one-off supplier invoicing above the quoted rate is flagged like a weekly supplier.",
+      },
+      {
+        q: "Does this replace our menu costing or stocktake?",
+        a: "No. Effluxa screens payable and price signals. Recipe costing, waste, portion control and stocktakes stay with kitchen and finance, and Effluxa does not produce accounts or an audit opinion.",
+      },
+    ],
+  },
+  {
+    slug: "software-spend-audit-for-fitness-studios",
+    type: "use-case",
+    title: "Software Spend Audit for Fitness Studios | Effluxa",
+    description:
+      "Fitness studios pay for booking, payment, marketing and member apps that overlap or sit unused. Pull invoice CSVs, card spend and user lists, then reconcile the stack.",
+    h1: "Software spend audit for fitness studios",
+    intro: [
+      "A software spend audit for fitness studios reviews what the studio pays for booking, payments, member management, marketing and back-office tools against who uses each product and what the contract requires. A studio's stack builds quickly: a booking platform, a payment processor, a member app, an email and SMS tool, a website builder, accounting software and the add-on modules each vendor sells, often bought by different people over time.",
+      "The files sit in finance and the admin consoles: invoices, card statements, the subscription register and the user or seat exports. This page covers what to pull, where spend leaks, a manual review and where Effluxa fits.",
+    ],
+    sections: [
+      {
+        heading: "The files a fitness studio already holds",
+        body: [
+          "Pull 12 months of software invoices, contracts and renewal notices as PDF, and company card or direct debit spend as CSV or XLSX. Add the subscription tracker, the vendor master and, from the booking or membership platform, an export of staff logins and active members by plan.",
+          "The user export is the part studios skip. Licence counts and per-member fees mean nothing without active staff and member numbers beside them, and a trainer who left last quarter may still hold a seat.",
+        ],
+        bullets: [
+          "Software invoices, contracts and renewal notices as PDF",
+          "Company card and direct debit spend for 12 months",
+          "Subscription tracker or software register",
+          "Staff login or seat export from the booking platform",
+          "Active member counts by plan",
+          "Vendor master and renewal dates",
+        ],
+      },
+      {
+        heading: "Where software spend leaks in fitness studios",
+        body: [
+          "Overlap is the first pattern: two booking tools kept running after a migration, two payment processors, or an email, SMS and push tool bought for the same campaign list. Add-on modules are the studio-specific version: a marketing or waitlist module billed every month but never switched on.",
+          "Orphaned seats are the second: trainers and reception staff leave, and their seats renew at the next annual cycle. Tier drift is the third, where a plan was bought for a busy season and never renegotiated when member numbers settled lower.",
+          "Auto-renewals above the agreed rate, duplicate subscriptions after a studio was acquired, and software on the owner's personal card that never reaches the register complete the list.",
+        ],
+      },
+      {
+        heading: "A manual software spend review a studio owner can run",
+        body: [
+          "Group 12 months of software invoices and card spend by vendor, normalise names and list every tool with annual cost, owner, renewal date and licensed seats. Compare licensed seats and per-member fees with active staff logins and member counts from the platform export.",
+          "List tools by function rather than by vendor: booking, payments, member app, marketing, scheduling, accounting. Overlap appears when the list is organised by job. Check the top 20 contracts against the invoice history for a price above the agreed rate or a tier above usage.",
+          "Finish with renewals due in the next 90 days sorted by annual value, and licences whose only users have left. Those are decisions to make before the invoice arrives.",
+        ],
+      },
+      {
+        heading: "Where Effluxa fits, and where it does not",
+        body: [
+          "Effluxa runs 32 deterministic rules on uploaded PDF, CSV, XLSX and XLS files, with no integration and no bank connection. The rules include software licence waste, software tool overlap, legacy system cost, duplicate payments and split invoices. Findings are ranked with the top 3 actions first, each with source page or row, amount, confidence, calculation basis and a recommended action.",
+          "Effluxa cannot tell whether a tool improves the member experience or whether a module is needed for a specific class format. It is a screening review, not an audit opinion or legal, tax or accounting advice; it does not confirm fraud and does not guarantee savings. Check seat counts in the vendor's admin console before cancelling a contract.",
+          "For a quick estate check, the software overlap scanner at /tools/software-overlap-scanner runs in the browser. Whether the stack warrants a full review starts with the free check at /instant. The Full AI Audit is €149 one-off, Pro is €99 per month and Agency is €399 per month, priced per firm.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can Effluxa tell which licences are unused?",
+        a: "It compares the licensed quantity and spend in your files with the staff login or seat export. A finding shows the seats and evidence; confirm in the admin console before cancelling.",
+      },
+      {
+        q: "What if software is bought on the owner's personal card?",
+        a: "Include that card export in the upload. Any export with vendor, date and amount works, but the register is only complete when owner and manager card spend is in it.",
+      },
+      {
+        q: "Can it check per-member fees from our booking platform?",
+        a: "It compares the fees and member counts you upload with the invoice charges. The finding shows the rows behind the difference; the platform's billing terms decide what is recoverable.",
+      },
+      {
+        q: "How often should a studio review software spend?",
+        a: "Annually before the main renewal cycle, and after any expansion, class programme change or staff turnover. A quarterly check of seats catches drift sooner.",
+      },
+    ],
+  },
+  {
+    slug: "accounts-payable-audit-for-independent-schools",
+    type: "use-case",
+    title: "Accounts Payable Audit for Independent Schools | Effluxa",
+    description:
+      "Independent schools pay staff, trips, suppliers and bursaries across budgets and terms. Pull the AP ledger as CSV, payment runs and invoices, then audit the exceptions.",
+    h1: "Accounts payable audit for independent schools",
+    intro: [
+      "An accounts payable audit for independent schools reviews the payment files the bursar's office already holds, matched against invoices, purchase orders and budget codes to find costs paid twice, paid without authorisation or booked to the wrong budget. An independent school runs several spending streams in parallel: teaching resources, estates, catering, trips, lettings and bursaries, each with its own budget holder.",
+      "The audit works from exports, not from the school management system. This page covers the files a school finance office holds, the patterns specific to schools, a manual procedure and where Effluxa fits.",
+    ],
+    sections: [
+      {
+        heading: "The files an independent school finance office already holds",
+        body: [
+          "Start with 12 months of the AP ledger as CSV or XLSX, the payment run or BACS listing and the vendor master with bank details and payment terms. Add supplier invoices as PDF, purchase orders, and the budget or cost centre mapping used by budget holders.",
+          "Trips and lettings records matter beyond the main ledger: a trip deposit, a balance payment and a supplier invoice for the same trip can all sit in different spreadsheets. A DATEV or FEC export can be uploaded directly.",
+        ],
+        bullets: [
+          "AP ledger for 12 months as CSV or XLSX",
+          "Payment run or BACS listing",
+          "Vendor master with bank details and payment terms",
+          "Supplier invoices and purchase orders as PDF",
+          "Budget or cost centre mapping",
+          "Trip and lettings income and expenditure records",
+          "Petty cash and school card statements",
+        ],
+      },
+      {
+        heading: "Where payables leak in independent schools",
+        body: [
+          "Duplicate supplier payments are the first pattern: the same invoice paid in consecutive terms because the first was never cleared, or paid from the main account and again from a trip or lettings account. Agency and supply teacher invoices are a second, where the same placement can be billed by the agency and paid through a manual payment.",
+          "Trips are school-specific: a deposit and balance both paid, a supplier invoice paid alongside a staff member's card payment for the same booking, and refunds to parents issued before the supplier credit arrived.",
+          "Split invoices below a budget holder's approval limit, utilities booked across two sites, and bank-detail changes before a large payment complete the list.",
+        ],
+      },
+      {
+        heading: "A manual accounts payable audit a bursar can run",
+        body: [
+          "Export 12 months of payments and reconcile the payment run to the AP ledger. Match on invoice reference, then amount with a date within 30 days, keeping the budget code in the row. A duplicate booked to two cost centres hides more easily than one booked to the same code.",
+          "Take the top 20 suppliers by spend and trace a sample of invoices to purchase orders and budget holder sign-off. For trips, reconcile each trip's income and expenditure lines and list every supplier payment without a matching parent refund.",
+          "Finish with the controls: payments within 10 per cent below approval limits, credit notes never applied and bank-detail changes in the last 60 days. Record each exception with reference, budget code and evidence.",
+        ],
+      },
+      {
+        heading: "Where Effluxa fits, and where it does not",
+        body: [
+          "Effluxa runs 32 deterministic rules on uploaded PDF, CSV, XLSX and XLS files, with no integration and no bank connection. The rules include duplicate payments, split invoices, bank-detail changes before payment, vendor price increases and travel and expense policy exceptions. Findings are ranked with the top 3 actions first, each with source page or row, amount, confidence, calculation basis and a recommended action.",
+          "Effluxa does not prepare statutory accounts and does not cover safeguarding, charity or governor reporting requirements. It is a screening review, not an audit opinion or legal, tax or accounting advice; it does not confirm fraud and does not guarantee recovered money. Every finding needs human verification against the school's authorisation rules.",
+          "For the procedure behind the review, /resources/accounts-payable-audit-checklist sets out the file list, and /methodology explains each rule. Accountants reviewing several schools can run the method under their own brand through /partners/white-label. Whether the payables file warrants a full review starts with the free check at /instant. The Full AI Audit is €149 one-off, Pro is €99 per month and Agency is €399 per month, priced per firm.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Does this replace our statutory audit?",
+        a: "No. Effluxa screens payment files for leakage signals before or alongside the statutory audit. It does not produce accounts, an audit opinion or charity or governor reports.",
+      },
+      {
+        q: "Can it check trip and lettings accounts?",
+        a: "Yes, when the trip and lettings records are uploaded with the ledger. The findings show the rows behind each mismatch, and the bursar decides the treatment.",
+      },
+      {
+        q: "Do we need to connect our MIS or finance system?",
+        a: "No. Effluxa is file-first: PDF, CSV, XLSX or XLS. Export what the finance system already holds and upload it; there is no integration or onboarding project.",
+      },
+      {
+        q: "What about petty cash and staff card spend?",
+        a: "Include the statements and reconciliation in the upload. The rules cover expense policy exceptions and duplicate payments, which is where card and cash claims usually sit.",
+      },
+    ],
+  },
+  {
+    slug: "duplicate-payment-review-for-medical-practices",
+    type: "use-case",
+    title: "Duplicate Payment Review for Medical Practices | Effluxa",
+    description:
+      "Medical practices pay suppliers, locums and services twice across lists and sites. Pull the AP ledger as CSV, payment runs and invoices, then review duplicate payments.",
+    h1: "Duplicate payment review for medical practices",
+    intro: [
+      "A duplicate payment review for medical practices checks supplier, locum and service invoices against payment history to find the same cost paid more than once. A practice pays through several channels at once: the practice bank account, a partner's account, a primary care network or federation budget and a premises account, so one invoice can be paid from two of them without either payment being noticed.",
+      "The review works from files the practice manager already holds. This page covers the files, the duplicate patterns specific to practices, a manual procedure and where Effluxa fits.",
+    ],
+    sections: [
+      {
+        heading: "The files a medical practice already holds",
+        body: [
+          "Start with 12 months of the AP ledger as CSV or XLSX, the payment run or BACS listing and the vendor master with bank details. Add supplier invoices for consumables, equipment and services as PDF, locum and agency invoices with session data, and the network or federation cost-share statements.",
+          "Premises and service contracts matter too: waste, laundry, telephony and cleaning bills repeat monthly, and a missed posting one month gets paid again in the next run. A DATEV or FEC export can be uploaded directly.",
+        ],
+        bullets: [
+          "AP ledger for 12 months as CSV or XLSX",
+          "Payment run or BACS listing",
+          "Vendor master with bank details",
+          "Consumables, equipment and service invoices as PDF",
+          "Locum and agency invoices with session data",
+          "Network or federation cost-share statements",
+          "Premises and service contracts",
+        ],
+      },
+      {
+        heading: "Where duplicate payments appear in medical practices",
+        body: [
+          "Locum staffing is the first pattern: the same session paid through the agency invoice and again through a manual payment when the invoice was thought missing. The second is a supplier invoice paid in consecutive runs because the first was never cleared.",
+          "Cost-share duplication is practice-specific: a service or staff cost paid by the practice and claimed again through the network or federation share, or the same invoice paid from the practice account and the premises account.",
+          "Split invoices below an approval threshold, duplicate vendor records after a supplier changes name, and bank-detail changes shortly before a large payment complete the list.",
+        ],
+      },
+      {
+        heading: "A manual duplicate payment review a practice manager can run",
+        body: [
+          "Export 12 months of payments and normalise supplier names, stripping Ltd, LLP and punctuation. Match on three keys in order: invoice reference, amount with a date within 30 days, and supplier name with the same period. Keep the paying account in the row, because a cross-account duplicate costs most.",
+          "Take the top 20 suppliers by spend and reconcile the payment run to the ledger. For locums, compare invoice lines with the session record and flag any session paid twice. Confirm every credit note has been applied.",
+          "Finish with the cost-share statements: list every cost paid by the practice that also appears on a network or federation claim, and ask for the reconciliation. Record each exception with the invoice number, account and evidence.",
+        ],
+      },
+      {
+        heading: "Where Effluxa fits, and where it does not",
+        body: [
+          "Effluxa runs 32 deterministic rules on uploaded PDF, CSV, XLSX and XLS files, with no integration and no bank connection. The rules include duplicate payments, split invoices, bank-detail changes before payment and vendor price increases. Findings are ranked with the top 3 actions first, each with source page or row, amount, confidence, calculation basis and a recommended action.",
+          "Effluxa cannot decide whether a network or federation cost share was correctly allocated, because that depends on the share agreement. It is a screening review, not an audit opinion or legal, tax or accounting advice; it does not confirm fraud and does not guarantee recovered money. Every finding needs human verification.",
+          "For a single ledger export, the duplicate invoice finder at /tools/duplicate-invoice-finder runs in the browser, and /sample-audit shows the report format on synthetic figures. Effluxa is available in English, German and Dutch. Whether the payables file warrants a full review starts with the free check at /instant. The Full AI Audit is €149 one-off, Pro is €99 per month and Agency is €399 per month, priced per firm.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can Effluxa match locum invoices to sessions?",
+        a: "It compares the invoice lines and session data you upload and flags mismatches with evidence. It does not connect to the rota or clinical system, so the files need exporting first.",
+      },
+      {
+        q: "What if a partner pays suppliers from a personal account?",
+        a: "Include that export in the upload with the practice ledger. The duplicate rule then has both sources to compare, which is where the same invoice paid twice shows up.",
+      },
+      {
+        q: "Can it check network or federation cost shares?",
+        a: "It compares the practice payments with the share statements you upload and flags the same cost appearing twice. Whether the share was correctly calculated depends on the agreement.",
+      },
+      {
+        q: "How often should a practice run the review?",
+        a: "Quarterly on the most recent payment run catches duplicates while they are still recoverable. An annual review over 12 months finds repeats and split patterns a single run misses.",
+      },
+    ],
+  },
+  {
+    slug: "vendor-price-audit-for-waste-management-companies",
+    type: "use-case",
+    title: "Vendor Price Audit for Waste Management Companies | Effluxa",
+    description:
+      "Waste firms pay hauliers, disposal sites and plant suppliers whose rates drift from contract. Pull invoice CSVs, rate cards and tonnage reports, then audit the prices.",
+    h1: "Vendor price audit for waste management companies",
+    intro: [
+      "A vendor price audit for waste management companies compares contracted rates for haulage, disposal, tipping, plant and fuel against what invoices and payment runs show. A waste business pays a long chain of suppliers: hauliers, transfer stations, landfill and recycling sites, plant hire firms and repair workshops, and each link prices per load, per tonne, per hour or per site, so a small rate change compounds across hundreds of invoices.",
+      "The evidence sits in files the finance team already holds: rate cards, invoices, weighbridge tickets and payment history. This page covers the files, the price patterns, a manual review and where Effluxa fits.",
+    ],
+    sections: [
+      {
+        heading: "The files a waste management finance team already holds",
+        body: [
+          "Start with 12 months of the AP ledger as CSV or XLSX, the payment run or BACS listing and the vendor master. Add haulier, tipping and disposal invoices as PDF, contract rate cards or price schedules, and weighbridge tickets or tonnage reports.",
+          "Plant and fuel complete the set: plant hire invoices, workshop and parts invoices, and fuel card statements. A DATEV or FEC export can be uploaded directly.",
+        ],
+        bullets: [
+          "AP ledger for 12 months as CSV or XLSX",
+          "Payment run or BACS listing",
+          "Haulier, tipping and disposal invoices as PDF",
+          "Contract rate cards and price schedules",
+          "Weighbridge tickets or tonnage reports",
+          "Plant hire, workshop and parts invoices",
+          "Fuel card statements",
+        ],
+      },
+      {
+        heading: "Where prices drift in waste management payables",
+        body: [
+          "The plainest pattern is a rate above the agreed card, applied quietly from a set invoice date. The second is a shift between pricing bases: a job quoted per load is invoiced per tonne, or a rate per tonne creeps up while the weighbridge ticket stays the same.",
+          "Fuel surcharges are the third pattern, where the surcharge formula is applied to a higher base or continues after the index that triggered it has fallen. Waste classification is the fourth: mixed or construction waste re-billed in a higher disposal band without a reclassification record.",
+          "Plant hire days billed above the hire record, workshop parts marked up beyond the agreed margin and duplicate tipping charges at two sites for one load complete the list.",
+        ],
+      },
+      {
+        heading: "A manual vendor price review a finance lead can run",
+        body: [
+          "Choose the top 30 suppliers by annual spend and build one row per invoice: date, supplier, site, job reference, quantity, unit, rate and any surcharge. Compare each row against the rate card and the agreed uplift.",
+          "Reconcile a sample of invoices to weighbridge tickets and confirm the tonnes and the waste classification match. Recompute the fuel surcharge from the formula and the index, and compare plant hire days with the hire record.",
+          "Record each exception with the invoice reference, the rate card clause and the ticket number. Without those references, the supplier conversation becomes an opinion.",
+        ],
+      },
+      {
+        heading: "Where Effluxa fits, and where it does not",
+        body: [
+          "Effluxa runs 32 deterministic rules on uploaded PDF, CSV, XLSX and XLS files, with no integration and no bank connection. The rules include vendor price increases, related-party price changes, duplicate payments, split invoices and bank-detail changes before payment. Findings are ranked with the top 3 actions first, each with source page or row, amount, confidence, calculation basis and a recommended action.",
+          "Effluxa cannot weigh loads and does not confirm tonnage or waste classification. It cannot judge whether a surcharge formula was applied correctly without the rate card in the files. It is a screening review, not an audit opinion or legal, tax or accounting advice; it does not confirm fraud and does not guarantee savings. Findings are review signals that need human verification against the ticket and the rate card.",
+          "For two price exports, the vendor price creep checker at /tools/vendor-price-creep-checker runs in the browser, and /methodology explains each rule. Whether the payables file warrants a full review starts with the free check at /instant. The Full AI Audit is €149 one-off, Pro is €99 per month and Agency is €399 per month, priced per firm.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can Effluxa check tonnage against weighbridge tickets?",
+        a: "It compares the tickets and tonnage reports you upload with the invoice lines and flags differences with evidence. It does not weigh loads, so the ticket data has to come from your files.",
+      },
+      {
+        q: "Can it handle per-tonne and per-load pricing?",
+        a: "Yes. The review works from the files as exported, keeping the unit, rate and quantity in each row, so a change between pricing bases shows up as a rate change.",
+      },
+      {
+        q: "Do we need the rate cards?",
+        a: "It makes the review conclusive. Without them, a finding can show the rate changed and by how much, but not whether the change was agreed. Upload rate cards as PDF with the ledger.",
+      },
+      {
+        q: "Does this replace our environmental or compliance checks?",
+        a: "No. Effluxa screens payable and price signals. Permits, duty of care, waste transfer notes and environmental compliance stay with your compliance team, and Effluxa is not legal or regulatory advice.",
+      },
+    ],
+  },
 ];
